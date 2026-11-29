@@ -38,6 +38,7 @@ async function solveServer(data, opt, onLog) {
   if (!api || !data.site_kind || typeof fetch === 'undefined') return null;
   onLog(`asking the server CP-SAT engine (${api.replace(/^https?:\/\//, '')}); a sleeping server can take a minute to wake`);
   const ctl = typeof AbortController !== 'undefined' ? new AbortController() : null, tm = ctl && setTimeout(() => ctl.abort(), 100000), t0 = Date.now();
+  const beat = setInterval(() => onLog(`still waiting for the server CP-SAT engine (${Math.round((Date.now() - t0) / 1000)} s)`), 15000);
   try {
     const r = await fetch(`${api}/plan`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: ctl ? ctl.signal : undefined,
       body: JSON.stringify({ site: data.site_kind, generated_utc: data.generated_utc, scenario: { etaShift: opt.etaShift, qgcOutages: opt.qgcOutages, rtgOutages: opt.rtgOutages, icd: opt.icd, occ: opt.occ, tugSets: opt.tugSets } }) });
@@ -46,7 +47,7 @@ async function solveServer(data, opt, onLog) {
     (res.trace || []).forEach((it) => onLog(`server CP-SAT iteration ${it.iteration}: objective ${it.master_objective ?? it.objective ?? '-'}, turnaround ${it.avg_turnaround_days ?? '-'} d${it.cuts_added && Object.keys(it.cuts_added).length ? `, yard cuts ${Object.entries(it.cuts_added).map(([k, v]) => `${k}=${Number(v).toFixed(3)}`).join(' ')}` : ''}`));
     onLog(`server CP-SAT answered in ${((Date.now() - t0) / 1000).toFixed(1)} s (solve ${res.runtime_s} s, data of ${res.data_generated_utc || 'today'})`);
     return res;
-  } catch (e) { onLog(`server CP-SAT unreachable (${(e && e.name) || 'error'}); re-planning in the browser instead`); return null; } finally { if (tm) clearTimeout(tm); }
+  } catch (e) { onLog(`server CP-SAT unreachable (${(e && e.name) || 'error'}); re-planning in the browser instead`); return null; } finally { clearInterval(beat); if (tm) clearTimeout(tm); }
 }
 
 const CSS = `
@@ -514,10 +515,22 @@ Current scenario: ${JSON.stringify(sc)}. Current result: turnaround ${k.turnarou
 If the message is a question rather than a command, return "actions":[] and answer it in "reply" from the figures above. If it is a command, "reply" restates what you understood in one sentence.`;
 
 const TERM_WORDS = { CTB: /\bctb\b|burchardkai/, CTH: /\bcth\b|eurogate|predöhl|predohl/, CTT: /\bctt\b|tollerort/, CTA: /\bcta\b|altenwerder/ };
+// One sentence can hold several commands ("ANINA is 8 hours late and one crane is down"); each part is read on its own,
+// so the 8 hours stay with the delay and the crane gets its own length.
+const KEYWORD = /delay|late|fog|storm|held up|slow|rtg|yard|qgc|quay|crane|sts|gantry|icd|off-?dock|evacuat|depot|rail|barge|occupan|tug|pilot/;
 function offlineParse(text, vessels, HH) {
-  const s = text.toLowerCase(), num = (re, d) => { const m = s.match(re); return m ? Number(m[1]) : d; }, acts = [];
+  const whole = text.toLowerCase();
+  if (/\breset\b|nominal|start over|clear all/.test(whole)) return [{ type: 'reset' }];
+  const parts = whole.replace(/rail\s+and\s+barge|barge\s+and\s+rail/g, 'rail-barge').split(/\s*(?:[,;]|\b(?:and|but|while|then|plus)\b)\s*/).filter((p) => p.trim());
+  const clauses = []; let carry = '';
+  parts.forEach((p) => { if (KEYWORD.test(p)) { clauses.push(`${carry} ${p}`.trim()); carry = ''; } else carry = `${carry} ${p}`.trim(); });   // "ANINA and EDITH are late": names join the next part
+  if (carry && clauses.length) clauses[clauses.length - 1] += ` ${carry}`;
+  const seen = new Set();   // a reason after a comma ("..., fog in the German Bight") must not delay the same ship twice
+  return (clauses.length ? clauses : [whole]).flatMap((c) => parseClause(c, vessels, HH)).filter((a) => a.type !== 'delay' || (!seen.has(a.vessel) && seen.add(a.vessel)));
+}
+function parseClause(s, vessels, HH) {
+  const num = (re, d) => { const m = s.match(re); return m ? Number(m[1]) : d; }, acts = [];
   const words = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6 }, wnum = (re, d) => { const m = s.match(re); return m ? (words[m[1]] ?? Number(m[1])) : d; };
-  if (/\breset\b|nominal|start over|clear all/.test(s)) return [{ type: 'reset' }];
   const hrs = num(/(\d+)\s*-?\s*(?:h\b|hr|hour)/, null);
   if (/delay|late|fog|storm|held up|slow/.test(s)) {
     const inbound = vessels.filter((v) => v.eta_hr > 0).sort((a, b) => a.eta_hr - b.eta_hr);
@@ -695,8 +708,8 @@ function Tower({ data, feed }) {
     await reveal([`parsed: ${said.join('; ')}`]);
     const lines = [], t0 = performance.now();
     const opt = { etaShift: next.etaShift, qgcOutages: next.qgcOutages, rtgOutages: next.rtgOutages, icd: next.icd ?? undefined, occ: next.occ ?? undefined, tugSets: next.tugSets ?? undefined, reps: 8 };
-    const srvLines = [], srv = scChips(next, cfg).length && !(feed && feed.src === 'embedded') ? await solveServer(data, opt, (l) => srvLines.push(l)) : null;   // the server holds only live plans
-    if (srvLines.length) await reveal(srvLines);
+    // the server holds only live plans; its progress lines show at once (a solve can take a minute on the free host)
+    const srv = scChips(next, cfg).length && !(feed && feed.src === 'embedded') ? await solveServer(data, opt, (l) => setLog((x) => [...x.slice(-80), l])) : null;
     const res = srv || await solveAsync(data, opt, (l) => lines.push(l));
     await reveal(lines);
     if (!res.feasible && srv) { await reveal(['no feasible plan: scenario not applied']); say('a', `The CP-SAT engine on the server found no plan that finishes inside the ${cfg.horizon_hrs}-hour horizon with ${said.join(', ')} within its time limit. I kept the previous plan.`); setBusy(false); return; }

@@ -1,5 +1,11 @@
 # Changelog
 
+## 6.7.1 · 29 Nov 2026 · Copilot fixes
+
+- The built-in command parser reads each part of a sentence on its own. "ANINA is 8 hours late and one quay crane is down" used to give the crane an 8-hour outage (the delay's hours); the crane now gets its own length (24 h by default). A reason after a comma ("fog in the German Bight") no longer delays the same ship twice, and "ANINA and EDITH are 6 hours late" delays both.
+- While the server CP-SAT engine solves (up to about a minute on the free host), the log shows "asking the server" at once and "still waiting (15 s, 30 s ...)", instead of staying silent until the answer.
+- New test `web/test_copilot.cjs` (9 checks), run in CI.
+
 ## 6.7.0 · 24 Nov 2026 · Hamburg only: the live Chattogram tower is retired
 
 The live Chattogram tower had found no ship since 17 Nov: no AIS receiver reaches the Bay of Bengal (a week of listening across Sri Lanka to the South China Sea heard no ship declaring Chattogram), the port authority does not allow automated reading of its due list, and the only carrier schedule API with Chattogram calls (Maersk DCSA) is a 30-day trial, then from USD 1,000 a month. The live system now runs for the Port of Hamburg only.
