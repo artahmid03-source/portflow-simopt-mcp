@@ -109,3 +109,32 @@
 {"t":"2026-11-29T02:52:22Z","mmsi":211770140,"imo":0,"name":"MICHAEL","type":99,"len":80,"beam":9,"draught":2.1,"dest":"HAMBURG","eta_utc":null,"bound":false,"src":"near"}
 {"t":"2026-11-29T02:45:50Z","mmsi":232063671,"imo":9780665,"name":"CMA CGM JANE","type":74,"len":178,"beam":31,"draught":7.8,"dest":"DEHAM","eta_utc":"2026-11-30T14:00Z","bound":true,"src":"feeder"}
 {"t":"2026-11-29T02:46:20Z","mmsi":636093159,"imo":9330549,"name":"AS CLAUDIA","type":70,"len":222,"beam":30,"draught":8.1,"dest":"DEHAM-BEANR","eta_utc":"2026-12-01T21:00Z","bound":true,"src":"feeder"}
+{"t":"2026-11-29T03:55:39Z","mmsi":212302000,"imo":9430193,"name":"HERCULES J","type":71,"len":151,"beam":23,"draught":7.3,"dest":"FIHEL VIA NOK","eta_utc":"2026-12-01T09:30Z","bound":false,"src":"near"}
+{"t":"2026-11-29T04:02:03Z","mmsi":218025480,"imo":0,"name":"QUEEN","type":69,"len":63,"beam":12,"draught":0,"dest":"","eta_utc":"2027-01-01T00:00Z","bound":false,"src":"near"}
+{"t":"2026-11-29T03:56:07Z","mmsi":244770477,"imo":0,"name":"RODIE 2","type":99,"len":17,"beam":5,"draught":0.2,"dest":"HAMBURG","eta_utc":"2026-11-23T15:00Z","bound":false,"src":"near"}
+{"t":"2026-11-29T04:02:11Z","mmsi":218028070,"imo":9597367,"name":"VB MERCURY","type":52,"len":24,"beam":12,"draught":5.9,"dest":"HAMBURG ASSIST TUG","eta_utc":null,"bound":false,"src":"near"}
+{"t":"2026-11-29T04:02:39Z","mmsi":218055750,"imo":0,"name":"GRASBROOK","type":69,"len":33,"beam":8,"draught":2,"dest":"HAMBURG","eta_utc":null,"bound":false,"src":"near"}
+{"t":"2026-11-29T03:56:33Z","mmsi":211278240,"imo":9183398,"name":"FAIRPLAY-65","type":52,"len":30,"beam":11,"draught":5.2,"dest":"WHV","eta_utc":"2026-11-17T15:00Z","bound":false,"src":"near"}
+{"t":"2026-11-29T04:02:56Z","mmsi":211676590,"imo":9684756,"name":"VB PERFECT","type":52,"len":24,"beam":11,"draught":5.6,"dest":"HAMBURG","eta_utc":"2027-06-23T18:00Z","bound":false,"src":"near"}
+{"t":"2026-11-29T03:57:20Z","mmsi":308445000,"imo":8913162,"name":"AMADEA","type":60,"len":192,"beam":27,"draught":7.1,"dest":"NOBGO","eta_utc":null,"bound":false,"src":"near"}
+{"t":"2026-11-29T03:57:25Z","mmsi":636093154,"imo":9229843,"name":"NINGBO EXPRESS","type":71,"len":321,"beam":42,"draught":10.9,"dest":"DEHAM","eta_utc":"2026-11-27T02:30Z","bound":true,"src":"near"}
+{"t":"2026-11-29T03:57:31Z","mmsi":211180550,"imo":0,"name":"WS37","type":99,"len":18,"beam":5,"draught":0,"dest":"HAMBURG","eta_utc":null,"bound":false,"src":"near"}
+{"t":"2026-11-29T03:57:39Z","mmsi":538005733,"imo":9698630,"name":"SAN FELIX","type":74,"len":300,"beam":48,"draught":11.7,"dest":"DEBRV","eta_utc":null,"bound":false,"src":"near"}
+{"t":"2026-11-29T03:57:58Z","mmsi":211669950,"imo":0,"name":"MODI","type":33,"len":35,"beam":13,"draught":1.6,"dest":"HAMBURG","eta_utc":null,"bound":false,"src":"near"}
+{"t":"2026-11-29T03:58:18Z","mmsi":563270400,"imo":1053937,"name":"JUNIPER POINT","type":70,"len":199,"beam":32,"draught":7.8,"dest":"HAMBURG","eta_utc":null,"bound":true,"src":"near"}
+{"t":"2026-11-29T03:58:18Z","mmsi":563342800,"imo":1025265,"name":"EVER ECLAT","type":74,"len":369,"beam":54,"draught":12.9,"dest":"DEHAM > NLRTM","eta_utc":"2026-11-25T21:00Z","bound":false,"src":"near"}
+{"t":"2026-11-29T03:58:20Z","mmsi":211770140,"imo":0,"name":"MICHAEL","type":99,"len":80,"beam":9,"draught":2.1,"dest":"HAMBURG","eta_utc":"2027-05-26T13:26Z","bound":false,"src":"near"}
+{"t":"2026-11-29T03:58:31Z","mmsi":477019100,"imo":9633214,"name":"JIN CHENG","type":70,"len":292,"beam":45,"draught":17.9,"dest":"DEWVN","eta_utc":"2026-11-25T01:00Z","bound":false,"src":"near"}
+{"t":"2026-11-29T03:58:35Z","mmsi":211218820,"imo":6513774,"name":"STUBNITZ","type":90,"len":null,"beam":null,"draught":5.2,"dest":"HAMBURG","eta_utc":"2027-08-13T08:00Z","bound":false,"src":"near"}
+{"t":"2026-11-29T03:58:56Z","mmsi":255915667,"imo":9977426,"name":"ELBINSEL","type":70,"len":170,"beam":27,"draught":7.8,"dest":"FIRAU VIA NOK","eta_utc":"2026-12-01T14:00Z","bound":false,"src":"near"}
+{"t":"2026-11-29T03:59:16Z","mmsi":636025327,"imo":9987330,"name":"MSC ALESSIA","type":71,"len":366,"beam":51,"draught":11.1,"dest":"NLRTM","eta_utc":"2026-11-30T06:30Z","bound":false,"src":"near"}
+{"t":"2026-11-29T03:59:20Z","mmsi":218029040,"imo":9701982,"name":"VB BEAR","type":52,"len":24,"beam":12,"draught":5.7,"dest":"HAMBURG","eta_utc":"2026-11-02T12:30Z","bound":false,"src":"near"}
+{"t":"2026-11-29T03:59:38Z","mmsi":477211100,"imo":9355355,"name":"MAERSK BAYETE","type":71,"len":223,"beam":32,"draught":9.4,"dest":"BEANR>>>DEHAM","eta_utc":"2026-11-28T23:15Z","bound":true,"src":"near"}
+{"t":"2026-11-29T03:59:40Z","mmsi":211215180,"imo":0,"name":"NOBILE","type":36,"len":38,"beam":6,"draught":2.9,"dest":"HAMBURG-FINKENWERDER","eta_utc":"2027-09-06T14:00Z","bound":false,"src":"near"}
+{"t":"2026-11-29T03:59:56Z","mmsi":211196560,"imo":1082366,"name":"FAIRPLAY-98","type":52,"len":25,"beam":13,"draught":6.3,"dest":"DEHAM","eta_utc":"2026-11-28T07:30Z","bound":false,"src":"near"}
+{"t":"2026-11-29T04:00:23Z","mmsi":636093197,"imo":9699127,"name":"SCI DELHI","type":71,"len":300,"beam":48,"draught":13.5,"dest":"DEHAM>BEANR","eta_utc":"2026-11-30T17:00Z","bound":false,"src":"near"}
+{"t":"2026-11-29T04:00:53Z","mmsi":211816550,"imo":0,"name":"ENNSTAL","type":69,"len":25,"beam":7,"draught":1.1,"dest":"HAMBURG","eta_utc":"2027-03-01T22:10Z","bound":false,"src":"near"}
+{"t":"2026-11-29T04:01:02Z","mmsi":211105740,"imo":9984780,"name":"BRGM WEICHMANN","type":55,"len":24,"beam":6,"draught":2,"dest":"DECUX","eta_utc":"2027-08-29T02:37Z","bound":false,"src":"near"}
+{"t":"2026-11-29T04:01:12Z","mmsi":211626350,"imo":9647409,"name":"VB PROMPT","type":52,"len":25,"beam":12,"draught":5.6,"dest":"HAMBURG","eta_utc":"2027-04-08T12:30Z","bound":false,"src":"near"}
+{"t":"2026-11-29T04:02:05Z","mmsi":211781030,"imo":0,"name":"MARPOL-TAXI","type":80,"len":29,"beam":6,"draught":0,"dest":"","eta_utc":null,"bound":false,"src":"near"}
+{"t":"2026-11-29T03:56:23Z","mmsi":636022873,"imo":9618305,"name":"MSC ATHENS","type":72,"len":300,"beam":48,"draught":10.6,"dest":"DRIFTING HAMBURG","eta_utc":"2026-11-29T11:45Z","bound":true,"src":"feeder"}
