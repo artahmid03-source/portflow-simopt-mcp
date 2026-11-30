@@ -81,7 +81,7 @@
  },
  "212006000": {
   "first_seen": "2026-11-15T14:14:35Z",
-  "last_seen": "2026-11-30T01:31:53Z",
+  "last_seen": "2026-11-30T01:37:55Z",
   "name": "JUDITH",
   "imo": 9359260,
   "dest": "DEHAM",
@@ -241,13 +241,13 @@
  },
  "219854000": {
   "first_seen": "2026-11-28T05:02:47Z",
-  "last_seen": "2026-11-30T01:35:58Z",
+  "last_seen": "2026-11-30T01:42:02Z",
   "name": "MARSEILLE MAERSK",
   "imo": 9778844,
   "dest": "DEHAM",
   "draught": 14,
   "len": 399,
-  "eta_utc": "2026-11-29T12:30Z"
+  "eta_utc": null
  },
  "228394600": {
   "first_seen": "2026-11-26T14:05:56Z",
@@ -541,7 +541,7 @@
  },
  "255804860": {
   "first_seen": "2026-11-29T18:26:11Z",
-  "last_seen": "2026-11-30T01:32:08Z",
+  "last_seen": "2026-11-30T01:38:08Z",
   "name": "BG RED",
   "imo": 9976965,
   "dest": "DEHAM VIA KIEL",
@@ -551,7 +551,7 @@
  },
  "255805555": {
   "first_seen": "2026-11-17T00:50:17Z",
-  "last_seen": "2026-11-30T01:33:42Z",
+  "last_seen": "2026-11-30T01:39:43Z",
   "name": "AKACIA",
   "imo": 9315020,
   "dest": "DEHAM CTA",
@@ -561,7 +561,7 @@
  },
  "255805775": {
   "first_seen": "2026-11-29T18:18:34Z",
-  "last_seen": "2026-11-29T18:18:34Z",
+  "last_seen": "2026-11-30T01:37:16Z",
   "name": "WEC MONDRIAAN",
   "imo": 9354363,
   "dest": "DEHAM",
@@ -581,7 +581,7 @@
  },
  "255805899": {
   "first_seen": "2026-11-15T14:15:35Z",
-  "last_seen": "2026-11-30T01:27:36Z",
+  "last_seen": "2026-11-30T01:39:36Z",
   "name": "ANINA",
   "imo": 9354351,
   "dest": "DEHAM",
@@ -791,7 +791,7 @@
  },
  "305299000": {
   "first_seen": "2026-11-17T00:54:16Z",
-  "last_seen": "2026-11-30T01:30:36Z",
+  "last_seen": "2026-11-30T01:42:35Z",
   "name": "BJORG",
   "imo": 9231834,
   "dest": "DEHAM",
@@ -861,7 +861,7 @@
  },
  "305978000": {
   "first_seen": "2026-11-22T15:50:10Z",
-  "last_seen": "2026-11-29T19:13:33Z",
+  "last_seen": "2026-11-30T01:44:12Z",
   "name": "MARBURG",
   "imo": 9387592,
   "dest": "DEHAM",
@@ -1001,13 +1001,13 @@
  },
  "440144000": {
   "first_seen": "2026-11-23T22:56:55Z",
-  "last_seen": "2026-11-30T01:32:45Z",
+  "last_seen": "2026-11-30T01:38:43Z",
   "name": "HMM TACOMA",
   "imo": 9385001,
   "dest": "NLRTM-DEHAM",
   "draught": 11.7,
   "len": 293,
-  "eta_utc": null
+  "eta_utc": "2026-11-28T23:15Z"
  },
  "440486000": {
   "first_seen": "2026-11-24T19:28:53Z",
@@ -1021,7 +1021,7 @@
  },
  "440487000": {
   "first_seen": "2026-11-24T19:04:30Z",
-  "last_seen": "2026-11-30T01:34:59Z",
+  "last_seen": "2026-11-30T01:41:00Z",
   "name": "HMM COPENHAGEN",
   "imo": 9863302,
   "dest": "BEANR>DEHAM",
@@ -1121,7 +1121,7 @@
  },
  "477949300": {
   "first_seen": "2026-11-28T03:01:10Z",
-  "last_seen": "2026-11-30T01:31:08Z",
+  "last_seen": "2026-11-30T01:43:11Z",
   "name": "OOCL SWEDEN",
   "imo": 9922603,
   "dest": "DEHAM",
@@ -1211,7 +1211,7 @@
  },
  "563051300": {
   "first_seen": "2026-11-26T23:01:24Z",
-  "last_seen": "2026-11-30T01:31:22Z",
+  "last_seen": "2026-11-30T01:43:23Z",
   "name": "MAERSK MONTE PASCOAL",
   "imo": 9283203,
   "dest": "DEHAM",
@@ -1251,17 +1251,17 @@
  },
  "563186600": {
   "first_seen": "2026-11-28T20:42:39Z",
-  "last_seen": "2026-11-30T01:30:41Z",
+  "last_seen": "2026-11-30T01:42:38Z",
   "name": "PL GERMANY",
   "imo": 9288394,
   "dest": "HAMBURG-DEHAM",
   "draught": 12.1,
   "len": 280,
-  "eta_utc": null
+  "eta_utc": "2026-11-28T14:00Z"
  },
  "563270400": {
   "first_seen": "2026-11-27T02:28:14Z",
-  "last_seen": "2026-11-30T01:34:14Z",
+  "last_seen": "2026-11-30T01:40:13Z",
   "name": "JUNIPER POINT",
   "imo": 1053937,
   "dest": "HAMBURG",
@@ -1441,7 +1441,7 @@
  },
  "636022873": {
   "first_seen": "2026-11-26T19:17:50Z",
-  "last_seen": "2026-11-30T01:35:53Z",
+  "last_seen": "2026-11-30T01:41:52Z",
   "name": "MSC ATHENS",
   "imo": 9618305,
   "dest": "HAMBURG",
@@ -1451,13 +1451,13 @@
  },
  "636023066": {
   "first_seen": "2026-11-18T01:19:28Z",
-  "last_seen": "2026-11-30T01:35:44Z",
+  "last_seen": "2026-11-30T01:41:42Z",
   "name": "BULK PRUDENCE",
   "imo": 9713478,
   "dest": "DEHAM",
   "draught": 11.9,
   "len": 199,
-  "eta_utc": null
+  "eta_utc": "2026-11-28T12:30Z"
  },
  "636023310": {
   "first_seen": "2026-11-17T00:52:44Z",
