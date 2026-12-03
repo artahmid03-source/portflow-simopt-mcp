@@ -41,7 +41,7 @@
  },
  "210568000": {
   "first_seen": "2026-11-23T11:18:09Z",
-  "last_seen": "2026-12-03T17:09:15Z",
+  "last_seen": "2026-12-03T17:21:19Z",
   "name": "ELBRUNNER",
   "imo": 9395563,
   "dest": "DEHAM",
@@ -51,7 +51,7 @@
  },
  "211120000": {
   "first_seen": "2026-12-03T09:26:52Z",
-  "last_seen": "2026-12-03T16:56:52Z",
+  "last_seen": "2026-12-03T17:20:53Z",
   "name": "HANOI EXPRESS",
   "imo": 9540132,
   "dest": "DEHAM",
@@ -81,7 +81,7 @@
  },
  "211281850": {
   "first_seen": "2026-11-29T18:21:08Z",
-  "last_seen": "2026-12-03T16:59:10Z",
+  "last_seen": "2026-12-03T17:23:08Z",
   "name": "ALICE OLDENDORFF",
   "imo": 9942720,
   "dest": "DEHAM E3",
@@ -221,7 +221,7 @@
  },
  "228394600": {
   "first_seen": "2026-11-26T14:05:56Z",
-  "last_seen": "2026-12-03T17:11:55Z",
+  "last_seen": "2026-12-03T17:23:55Z",
   "name": "CMA CGM PALAIS ROYAL",
   "imo": 9839181,
   "dest": "DEHAM",
@@ -441,13 +441,13 @@
  },
  "248160000": {
   "first_seen": "2026-12-02T11:27:15Z",
-  "last_seen": "2026-12-02T11:27:15Z",
+  "last_seen": "2026-12-03T17:22:38Z",
   "name": "SANTORINI EXPRESS",
   "imo": 1053561,
   "dest": "DEHAM",
-  "draught": 11.1,
+  "draught": 12.7,
   "len": 272,
-  "eta_utc": "2026-12-02T14:30Z"
+  "eta_utc": "2026-12-03T16:30Z"
  },
  "248247000": {
   "first_seen": "2026-11-27T05:09:32Z",
@@ -481,7 +481,7 @@
  },
  "249877000": {
   "first_seen": "2026-11-26T14:06:16Z",
-  "last_seen": "2026-12-03T16:51:39Z",
+  "last_seen": "2026-12-03T17:15:43Z",
   "name": "CMA CGM RODOLPHE",
   "imo": 9729075,
   "dest": "DEHAM",
@@ -521,7 +521,7 @@
  },
  "255805884": {
   "first_seen": "2026-11-15T17:07:00Z",
-  "last_seen": "2026-12-03T17:07:59Z",
+  "last_seen": "2026-12-03T17:25:35Z",
   "name": "ELBSUMMER",
   "imo": 9386718,
   "dest": "DEHAM VIA NOK",
@@ -571,7 +571,7 @@
  },
  "255806352": {
   "first_seen": "2026-11-19T00:22:48Z",
-  "last_seen": "2026-12-03T17:12:09Z",
+  "last_seen": "2026-12-03T17:24:10Z",
   "name": "FINE SCHEPERS",
   "imo": 9323467,
   "dest": "DEHAM",
@@ -731,7 +731,7 @@
  },
  "305313000": {
   "first_seen": "2026-11-17T18:33:04Z",
-  "last_seen": "2026-12-03T17:12:00Z",
+  "last_seen": "2026-12-03T17:24:01Z",
   "name": "ANNALISA P",
   "imo": 9437141,
   "dest": "DEHAM VIA NOK",
@@ -791,7 +791,7 @@
  },
  "305994000": {
   "first_seen": "2026-11-20T16:06:03Z",
-  "last_seen": "2026-12-03T16:31:37Z",
+  "last_seen": "2026-12-03T17:25:38Z",
   "name": "BF  PERCH",
   "imo": 9437218,
   "dest": "DEHAM",
@@ -861,17 +861,27 @@
  },
  "314580000": {
   "first_seen": "2026-12-03T15:04:47Z",
-  "last_seen": "2026-12-03T17:10:53Z",
+  "last_seen": "2026-12-03T17:22:50Z",
   "name": "ADNAN N",
   "imo": 9334973,
   "dest": "DEHAM",
   "draught": 5.5,
   "len": 114,
-  "eta_utc": null
+  "eta_utc": "2026-12-03T11:05Z"
+ },
+ "352004350": {
+  "first_seen": "2026-12-03T17:15:13Z",
+  "last_seen": "2026-12-03T17:15:13Z",
+  "name": "NORD ACE",
+  "imo": 1027330,
+  "dest": "HAMBURG GERMANY",
+  "draught": 14.1,
+  "len": 228,
+  "eta_utc": "2026-12-05T14:30Z"
  },
  "354394000": {
   "first_seen": "2026-12-02T05:03:20Z",
-  "last_seen": "2026-12-03T17:09:20Z",
+  "last_seen": "2026-12-03T17:21:20Z",
   "name": "NAVIOS SKY",
   "imo": 9724180,
   "dest": "HAMBURG",
@@ -911,7 +921,7 @@
  },
  "413063000": {
   "first_seen": "2026-12-02T13:37:01Z",
-  "last_seen": "2026-12-03T17:04:39Z",
+  "last_seen": "2026-12-03T17:22:38Z",
   "name": "XIN NAN TONG",
   "imo": 9262132,
   "dest": "DEHAM",
@@ -968,16 +978,6 @@
   "draught": 12.9,
   "len": 304,
   "eta_utc": "2026-11-22T08:00Z"
- },
- "477103800": {
-  "first_seen": "2026-11-17T00:50:36Z",
-  "last_seen": "2026-11-19T17:24:12Z",
-  "name": "OOCL UNITED KINGDOM",
-  "imo": 9776200,
-  "dest": "PLGDN>DEHAM",
-  "draught": 12.4,
-  "len": 400,
-  "eta_utc": "2026-11-17T23:30Z"
  },
  "477154700": {
   "first_seen": "2026-11-19T23:57:02Z",
@@ -1151,7 +1151,7 @@
  },
  "563272300": {
   "first_seen": "2026-11-30T01:27:50Z",
-  "last_seen": "2026-12-03T16:57:50Z",
+  "last_seen": "2026-12-03T17:21:50Z",
   "name": "EVER ALLY",
   "imo": 9975791,
   "dest": "NLRTM >> DEHAM",
@@ -1191,7 +1191,7 @@
  },
  "563289700": {
   "first_seen": "2026-12-01T12:18:17Z",
-  "last_seen": "2026-12-03T17:11:30Z",
+  "last_seen": "2026-12-03T17:17:29Z",
   "name": "ONE CONTINUITY",
   "imo": 9388352,
   "dest": "DEHAM",
@@ -1251,7 +1251,7 @@
  },
  "636016305": {
   "first_seen": "2026-11-26T06:29:39Z",
-  "last_seen": "2026-12-03T17:11:07Z",
+  "last_seen": "2026-12-03T17:23:08Z",
   "name": "MSC ALINA",
   "imo": 9695016,
   "dest": "DEHAM",
@@ -1281,7 +1281,7 @@
  },
  "636020945": {
   "first_seen": "2026-12-03T09:29:03Z",
-  "last_seen": "2026-12-03T17:11:04Z",
+  "last_seen": "2026-12-03T17:23:05Z",
   "name": "MY MIRA",
   "imo": 9559690,
   "dest": "DEHAM",
@@ -1351,7 +1351,7 @@
  },
  "636023348": {
   "first_seen": "2026-11-28T12:32:37Z",
-  "last_seen": "2026-12-03T17:08:37Z",
+  "last_seen": "2026-12-03T17:20:37Z",
   "name": "ONE INSPIRATION",
   "imo": 9939149,
   "dest": "DEHAM",
@@ -1371,13 +1371,13 @@
  },
  "636024134": {
   "first_seen": "2026-11-30T23:42:44Z",
-  "last_seen": "2026-12-03T17:13:23Z",
+  "last_seen": "2026-12-03T17:25:21Z",
   "name": "MSC PALERMO",
   "imo": 9964223,
   "dest": "DEHAM",
   "draught": 12.4,
   "len": 366,
-  "eta_utc": null
+  "eta_utc": "2026-12-02T14:30Z"
  },
  "636024513": {
   "first_seen": "2026-11-15T17:01:38Z",
