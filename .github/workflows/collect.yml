@@ -1,9 +1,10 @@
 name: Collect AIS
 
 # Listens to AISStream for 12 minutes and appends what it heard to the `data` branch, together with the Port of
-# Hamburg's list of expected ships. Scheduled every 15 minutes; GitHub runs far fewer under load, so the health
-# workflow also restarts it when the last run is more than 90 minutes old, and the plans workflow listens before
-# planning. For continuous collection run the same script in always-on mode on a server (see deploy/README.md).
+# Hamburg's list of expected ships. Each run starts the next one when it ends (tools/chain.py: the next collection,
+# or the plans workflow when the plan is 3 h 45 min old), so collection does not depend on GitHub's scheduler, which
+# can skip scheduled runs for most of a day. The cron schedule and the health workflow restart the chain if it stops.
+# For continuous collection run the same script in always-on mode on a server (see deploy/README.md).
 # Needs one repository secret: AISSTREAM_API_KEY (Settings > Secrets and variables > Actions).
 
 on:
@@ -17,6 +18,7 @@ on:
 
 permissions:
   contents: write
+  actions: write   # tools/chain.py starts the next run
 
 concurrency:
   group: collect
@@ -27,6 +29,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
+      - name: Note the start time
+        run: echo "RUN_STARTED_S=$(date +%s)" >> "$GITHUB_ENV"
       - uses: actions/checkout@v5
       - uses: actions/checkout@v5
         with:
@@ -49,3 +53,11 @@ jobs:
       - name: Save to the data branch
         if: always()
         run: bash tools/push_store.sh store "collect $(date -u +%Y-%m-%dT%H:%MZ)"
+      - name: Start the next run (GitHub skips scheduled runs on busy days)
+        if: always() && github.ref == 'refs/heads/main'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          PORTFLOW_CHAIN: ${{ vars.PORTFLOW_CHAIN }}
+        run: python3 tools/chain.py --store store

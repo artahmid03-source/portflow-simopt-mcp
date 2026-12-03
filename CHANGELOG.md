@@ -1,5 +1,9 @@
 # Changelog
 
+## 6.7.2 · 3 Dec 2026 · Runs no longer wait for GitHub's scheduler
+
+GitHub ran the "every 15 minutes" collector and the "every 4 hours" plans far less often than scheduled: on 2-3 Dec there was a 24-hour gap with no collection, no plan and no health check. Each collection or planning run now starts the next one when it ends (`tools/chain.py`): the plans workflow when the plan is 3 h 45 min old, otherwise another collection. It never starts a second run while one is queued or running, and never after a run that failed within 5 minutes, so a broken run cannot loop. The cron schedules and the health workflow stay as a backup that restarts the chain. Setting the repository variable `PORTFLOW_CHAIN` to `off` stops it. New test `tests/test_chain.py`.
+
 ## 6.7.1 · 29 Nov 2026 · Copilot fixes
 
 - The built-in command parser reads each part of a sentence on its own. "ANINA is 8 hours late and one quay crane is down" used to give the crane an 8-hour outage (the delay's hours); the crane now gets its own length (24 h by default). A reason after a comma ("fog in the German Bight") no longer delays the same ship twice, and "ANINA and EDITH are 6 hours late" delays both.

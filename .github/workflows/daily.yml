@@ -12,6 +12,7 @@ on:
 
 permissions:
   contents: write
+  actions: write   # tools/chain.py starts the next run
 
 concurrency:
   group: collect
@@ -22,6 +23,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
+      - name: Note the start time
+        run: echo "RUN_STARTED_S=$(date +%s)" >> "$GITHUB_ENV"
       - uses: actions/checkout@v5
       - uses: actions/checkout@v5
         with:
@@ -81,3 +84,11 @@ jobs:
             curl -s -m 120 -o /dev/null -w "$s %{http_code}\n" -X POST https://portflow-api.onrender.com/plan \
               -H 'Content-Type: application/json' -d "{\"site\":\"$s\",\"scenario\":{}}" || true
           done
+      - name: Start the next run (GitHub skips scheduled runs on busy days)
+        if: always() && github.ref == 'refs/heads/main'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          PORTFLOW_CHAIN: ${{ vars.PORTFLOW_CHAIN }}
+        run: python3 tools/chain.py --store store
