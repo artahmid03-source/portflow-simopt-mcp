@@ -1,5 +1,5 @@
 {
- "checked_utc": "2026-12-04T08:38:59+00:00",
+ "checked_utc": "2026-12-04T08:41:37+00:00",
  "overall": "warn",
  "checks": [
   {
@@ -24,7 +24,7 @@
    "name": "port_list",
    "state": "ok",
    "detail": "24 ships on the Port of Hamburg's expected list",
-   "age_h": 0.0
+   "age_h": 0.1
   },
   {
    "name": "planning_api",
