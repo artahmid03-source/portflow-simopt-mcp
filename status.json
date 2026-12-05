@@ -1,30 +1,30 @@
 {
- "checked_utc": "2026-12-05T13:19:20+00:00",
- "overall": "ok",
+ "checked_utc": "2026-12-05T17:13:05+00:00",
+ "overall": "warn",
  "checks": [
   {
    "name": "collector",
    "state": "ok",
-   "detail": "last AIS run ended 2026-12-05T12:45:38Z: 1561 messages near Hamburg, 167 ships tracked, 0 connection errors, 0 s offline",
-   "age_h": 0.6
+   "detail": "last AIS run ended 2026-12-05T17:12:43Z: 2122 messages near Hamburg, 170 ships tracked, 4 connection errors, 126 s offline",
+   "age_h": 0.0
   },
   {
    "name": "plan_hamburg",
-   "state": "ok",
-   "detail": "14 ships planned at 2026-12-05T12:55, 2.1 days average turnaround",
-   "age_h": 0.4
+   "state": "warn",
+   "detail": "no_plan: ; the page shows the last plan with ships, from 2026-12-05T12:55",
+   "age_h": 0.2
   },
   {
    "name": "tide_forecast",
    "state": "ok",
-   "detail": "Elbe tide forecast from 6 gauges, made 2026-12-05T12:45",
-   "age_h": 0.6
+   "detail": "Elbe tide forecast from 6 gauges, made 2026-12-05T16:57",
+   "age_h": 0.3
   },
   {
    "name": "port_list",
    "state": "ok",
-   "detail": "21 ships on the Port of Hamburg's expected list",
-   "age_h": 0.6
+   "detail": "17 ships on the Port of Hamburg's expected list",
+   "age_h": 0.0
   },
   {
    "name": "planning_api",
