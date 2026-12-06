@@ -101,7 +101,7 @@
  },
  "212302000": {
   "first_seen": "2026-11-21T12:37:30Z",
-  "last_seen": "2026-12-06T16:24:06Z",
+  "last_seen": "2026-12-06T16:30:09Z",
   "name": "HERCULES J",
   "imo": 9430193,
   "dest": "DEHAM VIA NOK",
@@ -421,7 +421,7 @@
  },
  "244742000": {
   "first_seen": "2026-11-22T07:29:56Z",
-  "last_seen": "2026-12-06T16:22:15Z",
+  "last_seen": "2026-12-06T16:34:16Z",
   "name": "EXPERT",
   "imo": 9412529,
   "dest": "DEHAM",
@@ -561,7 +561,7 @@
  },
  "255805260": {
   "first_seen": "2026-12-05T03:13:51Z",
-  "last_seen": "2026-12-06T16:25:41Z",
+  "last_seen": "2026-12-06T16:31:40Z",
   "name": "MSC AZRA",
   "imo": 9932919,
   "dest": "DE BRV>DE HAM",
@@ -671,7 +671,7 @@
  },
  "255916314": {
   "first_seen": "2026-11-17T00:56:56Z",
-  "last_seen": "2026-12-06T16:26:57Z",
+  "last_seen": "2026-12-06T16:32:56Z",
   "name": "DP WORLD LONDON",
   "imo": 1037206,
   "dest": "DEHAM",
@@ -771,7 +771,7 @@
  },
  "304577000": {
   "first_seen": "2026-12-04T19:56:30Z",
-  "last_seen": "2026-12-06T16:19:10Z",
+  "last_seen": "2026-12-06T16:31:11Z",
   "name": "ANNETTE",
   "imo": 9266554,
   "dest": "DEHAM",
@@ -841,7 +841,7 @@
  },
  "305375000": {
   "first_seen": "2026-12-05T05:13:09Z",
-  "last_seen": "2026-12-06T16:25:40Z",
+  "last_seen": "2026-12-06T16:31:44Z",
   "name": "ONEGO NEVA",
   "imo": 9438585,
   "dest": "DEHAM",
@@ -951,7 +951,7 @@
  },
  "314295000": {
   "first_seen": "2026-12-05T04:56:21Z",
-  "last_seen": "2026-12-06T16:26:18Z",
+  "last_seen": "2026-12-06T16:32:21Z",
   "name": "ZELADA DESGAGNES",
   "imo": 9402081,
   "dest": "DEHAM",
@@ -961,13 +961,13 @@
  },
  "314580000": {
   "first_seen": "2026-12-03T15:04:47Z",
-  "last_seen": "2026-12-06T16:22:51Z",
+  "last_seen": "2026-12-06T16:28:47Z",
   "name": "ADNAN N",
   "imo": 9334973,
   "dest": "DEHAM",
   "draught": 5.5,
   "len": 114,
-  "eta_utc": null
+  "eta_utc": "2026-12-03T13:00Z"
  },
  "352004350": {
   "first_seen": "2026-12-03T17:15:13Z",
@@ -1041,7 +1041,7 @@
  },
  "413146000": {
   "first_seen": "2026-12-05T18:06:44Z",
-  "last_seen": "2026-12-06T16:18:43Z",
+  "last_seen": "2026-12-06T16:30:45Z",
   "name": "XIN CHANG SHA",
   "imo": 9312559,
   "dest": "DEHAM",
@@ -1081,7 +1081,7 @@
  },
  "440486000": {
   "first_seen": "2026-11-24T19:28:53Z",
-  "last_seen": "2026-12-06T16:25:11Z",
+  "last_seen": "2026-12-06T16:31:13Z",
   "name": "HMM ST PETERSBURG",
   "imo": 9868364,
   "dest": "BEANR > DEHAM",
@@ -1101,7 +1101,7 @@
  },
  "477015400": {
   "first_seen": "2026-12-04T07:50:30Z",
-  "last_seen": "2026-12-06T16:26:30Z",
+  "last_seen": "2026-12-06T16:32:30Z",
   "name": "OOCL PORTUGAL",
   "imo": 9922615,
   "dest": "DEHAM",
@@ -1411,7 +1411,7 @@
  },
  "636018659": {
   "first_seen": "2026-12-06T11:41:21Z",
-  "last_seen": "2026-12-06T16:17:21Z",
+  "last_seen": "2026-12-06T16:29:20Z",
   "name": "MSC NOA",
   "imo": 9398228,
   "dest": "DEHAM",
@@ -1441,7 +1441,7 @@
  },
  "636020874": {
   "first_seen": "2026-11-30T10:31:00Z",
-  "last_seen": "2026-12-06T16:24:00Z",
+  "last_seen": "2026-12-06T16:30:00Z",
   "name": "FARMER",
   "imo": 9589267,
   "dest": "HAMBURG, GERMANY",
@@ -1451,13 +1451,13 @@
  },
  "636020945": {
   "first_seen": "2026-12-03T09:29:03Z",
-  "last_seen": "2026-12-06T16:20:15Z",
+  "last_seen": "2026-12-06T16:32:13Z",
   "name": "MY MIRA",
   "imo": 9559690,
   "dest": "DEHAM",
   "draught": 6.2,
   "len": 180,
-  "eta_utc": null
+  "eta_utc": "2026-12-03T06:30Z"
  },
  "636021386": {
   "first_seen": "2026-11-24T19:05:32Z",
@@ -1561,7 +1561,7 @@
  },
  "636024776": {
   "first_seen": "2026-12-03T16:39:10Z",
-  "last_seen": "2026-12-06T16:21:00Z",
+  "last_seen": "2026-12-06T16:33:01Z",
   "name": "BREMERHAVEN EXPRESS",
   "imo": 9723253,
   "dest": "DEHAM",
