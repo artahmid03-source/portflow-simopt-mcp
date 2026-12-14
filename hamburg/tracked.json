@@ -1,13 +1,13 @@
 {
  "209276000": {
   "first_seen": "2026-12-14T00:28:42Z",
-  "last_seen": "2026-12-14T15:08:41Z",
+  "last_seen": "2026-12-14T15:26:34Z",
   "name": "ELBWAVE",
   "imo": 9504035,
   "dest": "DEHAM",
   "draught": 8.5,
   "len": 153,
-  "eta_utc": "2026-12-14T00:00Z"
+  "eta_utc": null
  },
  "209659000": {
   "first_seen": "2026-12-08T12:00:58Z",
@@ -51,7 +51,7 @@
  },
  "210359000": {
   "first_seen": "2026-12-03T13:35:57Z",
-  "last_seen": "2026-12-14T15:06:24Z",
+  "last_seen": "2026-12-14T15:30:26Z",
   "name": "ELBWATER",
   "imo": 9504073,
   "dest": "DEHAM VIA NOK",
@@ -181,7 +181,7 @@
  },
  "215809000": {
   "first_seen": "2026-12-11T15:20:58Z",
-  "last_seen": "2026-12-14T15:13:22Z",
+  "last_seen": "2026-12-14T15:25:23Z",
   "name": "ATLANTIC SAIL",
   "imo": 9670585,
   "dest": "GB LIV>DE HAM",
@@ -201,7 +201,7 @@
  },
  "218441000": {
   "first_seen": "2026-12-11T03:48:36Z",
-  "last_seen": "2026-12-14T15:17:38Z",
+  "last_seen": "2026-12-14T15:23:58Z",
   "name": "MSC LIVORNO",
   "imo": 9461427,
   "dest": "DKAAR > DEHAM",
@@ -301,7 +301,7 @@
  },
  "228503600": {
   "first_seen": "2026-12-04T03:35:19Z",
-  "last_seen": "2026-12-14T15:17:11Z",
+  "last_seen": "2026-12-14T15:29:11Z",
   "name": "CMA CGM ORSAY",
   "imo": 1028059,
   "dest": "DEHAM",
@@ -441,7 +441,7 @@
  },
  "246745000": {
   "first_seen": "2026-12-14T13:14:14Z",
-  "last_seen": "2026-12-14T15:08:14Z",
+  "last_seen": "2026-12-14T15:20:14Z",
   "name": "ALEXIA",
   "imo": 9997282,
   "dest": "DEHAM",
@@ -481,7 +481,7 @@
  },
  "247416900": {
   "first_seen": "2026-12-14T11:35:37Z",
-  "last_seen": "2026-12-14T15:11:38Z",
+  "last_seen": "2026-12-14T15:23:56Z",
   "name": "GRANDE INGHILTERRA",
   "imo": 9992634,
   "dest": "BEANR>DEHAM",
@@ -581,7 +581,7 @@
  },
  "255803760": {
   "first_seen": "2026-12-12T01:22:09Z",
-  "last_seen": "2026-12-14T11:34:08Z",
+  "last_seen": "2026-12-14T15:22:09Z",
   "name": "MSC GREENWICH",
   "imo": 9286267,
   "dest": "DE HAM",
@@ -641,7 +641,7 @@
  },
  "255805899": {
   "first_seen": "2026-11-15T14:15:35Z",
-  "last_seen": "2026-12-14T15:12:37Z",
+  "last_seen": "2026-12-14T15:24:37Z",
   "name": "ANINA",
   "imo": 9354351,
   "dest": "DEHAM",
@@ -821,7 +821,7 @@
  },
  "305055000": {
   "first_seen": "2026-12-05T03:01:46Z",
-  "last_seen": "2026-12-14T15:16:37Z",
+  "last_seen": "2026-12-14T15:28:37Z",
   "name": "PAVO J",
   "imo": 9355458,
   "dest": "DEHAM",
@@ -831,7 +831,7 @@
  },
  "305287000": {
   "first_seen": "2026-11-19T23:55:42Z",
-  "last_seen": "2026-12-14T15:16:48Z",
+  "last_seen": "2026-12-14T15:28:48Z",
   "name": "NEUENFELDE",
   "imo": 9231846,
   "dest": "DEHAM",
@@ -861,7 +861,7 @@
  },
  "305375000": {
   "first_seen": "2026-12-05T05:13:09Z",
-  "last_seen": "2026-12-14T15:16:19Z",
+  "last_seen": "2026-12-14T15:28:18Z",
   "name": "ONEGO NEVA",
   "imo": 9438585,
   "dest": "DEHAM",
@@ -881,7 +881,7 @@
  },
  "305654000": {
   "first_seen": "2026-12-12T01:23:39Z",
-  "last_seen": "2026-12-14T15:16:44Z",
+  "last_seen": "2026-12-14T15:28:43Z",
   "name": "ALEXANDER B",
   "imo": 9328649,
   "dest": "DEHAM VIA NOK",
@@ -911,7 +911,7 @@
  },
  "310760000": {
   "first_seen": "2026-12-12T19:07:31Z",
-  "last_seen": "2026-12-14T15:16:45Z",
+  "last_seen": "2026-12-14T15:29:28Z",
   "name": "QUEBEC EXPRESS",
   "imo": 9294836,
   "dest": "DEHAM",
@@ -961,7 +961,7 @@
  },
  "352006821": {
   "first_seen": "2026-12-11T13:30:40Z",
-  "last_seen": "2026-12-14T15:06:38Z",
+  "last_seen": "2026-12-14T15:24:38Z",
   "name": "AQUAPEACE",
   "imo": 1020095,
   "dest": "DE HAM",
@@ -991,7 +991,7 @@
  },
  "371586000": {
   "first_seen": "2026-12-12T21:38:33Z",
-  "last_seen": "2026-12-14T11:32:31Z",
+  "last_seen": "2026-12-14T15:20:31Z",
   "name": "SIBONEY M",
   "imo": 9875018,
   "dest": "DE HAM",
@@ -1081,7 +1081,7 @@
  },
  "440328000": {
   "first_seen": "2026-12-07T17:02:35Z",
-  "last_seen": "2026-12-14T15:16:26Z",
+  "last_seen": "2026-12-14T15:28:27Z",
   "name": "HMM ROTTERDAM",
   "imo": 9868338,
   "dest": "BEANR > DEHAM",
@@ -1131,7 +1131,7 @@
  },
  "477160100": {
   "first_seen": "2026-12-14T02:04:54Z",
-  "last_seen": "2026-12-14T15:08:44Z",
+  "last_seen": "2026-12-14T15:20:44Z",
   "name": "CHIPOLBROK MOON",
   "imo": 9272216,
   "dest": "DE HAM",
@@ -1141,7 +1141,7 @@
  },
  "477168900": {
   "first_seen": "2026-12-11T05:04:46Z",
-  "last_seen": "2026-12-14T15:14:03Z",
+  "last_seen": "2026-12-14T15:26:02Z",
   "name": "COSCO CAPRICORN",
   "imo": 9783514,
   "dest": "HAMBURG",
@@ -1191,7 +1191,7 @@
  },
  "538009327": {
   "first_seen": "2026-12-12T01:19:42Z",
-  "last_seen": "2026-12-14T14:55:42Z",
+  "last_seen": "2026-12-14T15:25:41Z",
   "name": "NORDIC QINNGUA",
   "imo": 9884978,
   "dest": "DEHAM",
@@ -1371,7 +1371,7 @@
  },
  "636014956": {
   "first_seen": "2026-12-13T07:45:47Z",
-  "last_seen": "2026-12-14T14:29:02Z",
+  "last_seen": "2026-12-14T15:23:05Z",
   "name": "EM HYDRA",
   "imo": 9338967,
   "dest": "DEHAM",
@@ -1491,7 +1491,7 @@
  },
  "636022723": {
   "first_seen": "2026-12-09T15:41:31Z",
-  "last_seen": "2026-12-14T15:10:56Z",
+  "last_seen": "2026-12-14T15:22:55Z",
   "name": "MSC OLIVIA",
   "imo": 9954761,
   "dest": "HAMBURG",
@@ -1551,7 +1551,7 @@
  },
  "636025937": {
   "first_seen": "2026-12-13T23:56:09Z",
-  "last_seen": "2026-12-14T15:08:08Z",
+  "last_seen": "2026-12-14T15:21:29Z",
   "name": "SEAVENUS II",
   "imo": 1067641,
   "dest": "DE HAM",
