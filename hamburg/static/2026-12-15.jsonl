@@ -3281,3 +3281,23 @@
 {"t":"2026-12-15T19:50:11Z","mmsi":247489200,"imo":1022641,"name":"SOUTH ENABLER","type":70,"len":204,"beam":26,"draught":6.8,"dest":"EEPLS","eta_utc":"2026-12-18T07:00Z","bound":false,"src":"near"}
 {"t":"2026-12-15T19:51:21Z","mmsi":211126880,"imo":0,"name":"ALEX","type":52,"len":19,"beam":5,"draught":2,"dest":"HAMBURG","eta_utc":null,"bound":false,"src":"near"}
 {"t":"2026-12-15T19:52:10Z","mmsi":255804280,"imo":9473092,"name":"HARBOUR FEATURE","type":89,"len":144,"beam":24,"draught":9.3,"dest":"DKGFH > DEHAM","eta_utc":null,"bound":false,"src":"near"}
+{"t":"2026-12-15T19:53:13Z","mmsi":211751550,"imo":0,"name":"WS 23","type":99,"len":15,"beam":4,"draught":1.4,"dest":"HAMBURG","eta_utc":null,"bound":false,"src":"near"}
+{"t":"2026-12-15T19:59:46Z","mmsi":211589210,"imo":0,"name":"ILMENAU","type":99,"len":85,"beam":10,"draught":0,"dest":"HH","eta_utc":"2027-01-01T00:00Z","bound":false,"src":"near"}
+{"t":"2026-12-15T19:59:50Z","mmsi":211476540,"imo":0,"name":"LINAH","type":99,"len":null,"beam":null,"draught":2.4,"dest":"BRAKE","eta_utc":"2027-11-02T12:00Z","bound":false,"src":"near"}
+{"t":"2026-12-15T19:54:29Z","mmsi":245994000,"imo":5254151,"name":"LOTH LORIEN","type":60,"len":47,"beam":8,"draught":2.9,"dest":"DEHBU","eta_utc":"2027-10-01T12:30Z","bound":false,"src":"near"}
+{"t":"2026-12-15T20:00:54Z","mmsi":636014956,"imo":9338967,"name":"EM HYDRA","type":70,"len":174,"beam":27,"draught":8.8,"dest":"DEHAM","eta_utc":null,"bound":true,"src":"near"}
+{"t":"2026-12-15T20:01:02Z","mmsi":211180810,"imo":0,"name":"ATTILA","type":90,"len":38,"beam":15,"draught":0,"dest":"HAMBURG","eta_utc":"2027-08-13T13:00Z","bound":false,"src":"near"}
+{"t":"2026-12-15T19:55:30Z","mmsi":211559130,"imo":0,"name":"HAFENKAPITAEN","type":99,"len":20,"beam":4,"draught":1.5,"dest":"HAMBURG","eta_utc":null,"bound":false,"src":"near"}
+{"t":"2026-12-15T19:55:51Z","mmsi":211587740,"imo":0,"name":"DEEPENSCHRIEWER II","type":33,"len":28,"beam":9,"draught":0,"dest":"HAMBURG","eta_utc":"2027-02-02T09:30Z","bound":false,"src":"near"}
+{"t":"2026-12-15T19:56:53Z","mmsi":211669950,"imo":0,"name":"MODI","type":33,"len":35,"beam":13,"draught":1.6,"dest":"HAMBURG","eta_utc":"2027-01-15T10:00Z","bound":false,"src":"near"}
+{"t":"2026-12-15T19:57:08Z","mmsi":211710650,"imo":9763253,"name":"FAIRPLAY-94","type":52,"len":24,"beam":11,"draught":5.5,"dest":"HAMBURG","eta_utc":null,"bound":false,"src":"near"}
+{"t":"2026-12-15T19:57:23Z","mmsi":211126880,"imo":0,"name":"ALEX","type":52,"len":19,"beam":5,"draught":2,"dest":"HAMBURG","eta_utc":"2027-02-27T14:00Z","bound":false,"src":"near"}
+{"t":"2026-12-15T20:03:32Z","mmsi":211197670,"imo":1068023,"name":"BRGM NEVERMANN","type":99,"len":29,"beam":6,"draught":2.2,"dest":"DEHAM","eta_utc":null,"bound":false,"src":"near"}
+{"t":"2026-12-15T19:57:51Z","mmsi":211639300,"imo":0,"name":"HEINRICH HUEBBE","type":99,"len":22,"beam":7,"draught":3,"dest":"HAMBURG","eta_utc":null,"bound":false,"src":"near"}
+{"t":"2026-12-15T19:58:14Z","mmsi":211147880,"imo":0,"name":"WS31","type":99,"len":18,"beam":5,"draught":0,"dest":"HH","eta_utc":"2027-01-01T00:00Z","bound":false,"src":"near"}
+{"t":"2026-12-15T20:04:31Z","mmsi":211667590,"imo":9689081,"name":"MICHEL","type":52,"len":29,"beam":13,"draught":5.4,"dest":"DEHAM","eta_utc":null,"bound":false,"src":"near"}
+{"t":"2026-12-15T19:59:26Z","mmsi":211560830,"imo":0,"name":"DAT OLE LAND 2","type":60,"len":34,"beam":8,"draught":1.4,"dest":"LUEHE SCHULAU LUEHE","eta_utc":null,"bound":false,"src":"near"}
+{"t":"2026-12-15T20:00:51Z","mmsi":211145930,"imo":0,"name":"GOLIATH","type":99,"len":121,"beam":14,"draught":1.6,"dest":"HAMBURG","eta_utc":"2027-07-15T20:00Z","bound":false,"src":"near"}
+{"t":"2026-12-15T20:01:42Z","mmsi":538009327,"imo":9884978,"name":"NORDIC QINNGUA","type":70,"len":229,"beam":38,"draught":15,"dest":"DEHAM","eta_utc":null,"bound":true,"src":"near"}
+{"t":"2026-12-15T20:03:30Z","mmsi":211215180,"imo":0,"name":"NOBILE","type":36,"len":38,"beam":6,"draught":2.9,"dest":"HAMBURG-FINKENWERDER","eta_utc":"2027-09-06T14:00Z","bound":false,"src":"near"}
+{"t":"2026-12-15T20:04:17Z","mmsi":211196500,"imo":1050258,"name":"FAIRPLAY-87","type":52,"len":23,"beam":12,"draught":5.8,"dest":"DEHAM","eta_utc":null,"bound":false,"src":"near"}
