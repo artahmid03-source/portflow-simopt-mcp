@@ -751,3 +751,23 @@
 {"t":"2026-12-18T06:07:03Z","mmsi":211180810,"imo":0,"name":"ATTILA","type":90,"len":38,"beam":15,"draught":0,"dest":"HAMBURG","eta_utc":"2027-08-13T13:00Z","bound":false,"src":"near"}
 {"t":"2026-12-18T06:07:27Z","mmsi":211227580,"imo":0,"name":"JENS ALBRECHT 3","type":60,"len":26,"beam":6,"draught":1.2,"dest":"HARLESIEL","eta_utc":"2027-03-01T08:10Z","bound":false,"src":"near"}
 {"t":"2026-12-18T06:08:03Z","mmsi":211922000,"imo":0,"name":"GERMAN WARSHIP F224","type":35,"len":148,"beam":18,"draught":6.2,"dest":"UNDEFINED","eta_utc":null,"bound":false,"src":"near"}
+{"t":"2026-12-18T06:16:14Z","mmsi":211596250,"imo":0,"name":"CHICAGO","type":52,"len":28,"beam":10,"draught":2.6,"dest":"HAMBURG","eta_utc":null,"bound":false,"src":"near"}
+{"t":"2026-12-18T06:17:00Z","mmsi":211796540,"imo":0,"name":"BRUECKENPRUEFER","type":0,"len":14,"beam":5,"draught":0,"dest":"HAMBURG","eta_utc":"2027-04-04T13:00Z","bound":false,"src":"near"}
+{"t":"2026-12-18T06:17:46Z","mmsi":563637000,"imo":9403310,"name":"PIS PARAGON","type":0,"len":180,"beam":32,"draught":12,"dest":"DEHAM","eta_utc":null,"bound":false,"src":"near"}
+{"t":"2026-12-18T06:19:20Z","mmsi":211330130,"imo":0,"name":"MALTZAHN  HF294","type":36,"len":31,"beam":7,"draught":2.7,"dest":"HAMBURG MHOE","eta_utc":null,"bound":false,"src":"near"}
+{"t":"2026-12-18T06:19:52Z","mmsi":211626350,"imo":9647409,"name":"VB PROMPT","type":52,"len":25,"beam":12,"draught":5.6,"dest":"HAMBURG","eta_utc":"2027-04-08T12:30Z","bound":false,"src":"near"}
+{"t":"2026-12-18T06:14:14Z","mmsi":244710062,"imo":0,"name":"IBIS 4","type":33,"len":50,"beam":10,"draught":1.9,"dest":"HAMBURG","eta_utc":"2027-01-13T17:00Z","bound":false,"src":"near"}
+{"t":"2026-12-18T06:15:20Z","mmsi":211188880,"imo":0,"name":"DETTMER SCHUB 124","type":80,"len":80,"beam":9,"draught":1.6,"dest":"HAMBURG","eta_utc":"2027-03-26T12:14Z","bound":false,"src":"near"}
+{"t":"2026-12-18T06:21:33Z","mmsi":255714000,"imo":9191163,"name":"PHILIPP ESSBERGER","type":80,"len":100,"beam":17,"draught":5.3,"dest":"STADE","eta_utc":"2026-12-16T20:30Z","bound":false,"src":"near"}
+{"t":"2026-12-18T06:15:33Z","mmsi":211511440,"imo":0,"name":"PINNAU","type":99,"len":86,"beam":11,"draught":0.1,"dest":"BRAMSCHE","eta_utc":null,"bound":false,"src":"near"}
+{"t":"2026-12-18T06:16:54Z","mmsi":211536850,"imo":0,"name":"FELIX","type":90,"len":11,"beam":6,"draught":1.2,"dest":"HAMTRAVE","eta_utc":"2027-04-02T20:25Z","bound":false,"src":"near"}
+{"t":"2026-12-18T06:17:00Z","mmsi":636093117,"imo":9400095,"name":"KALAHARI EXPRESS","type":74,"len":305,"beam":40,"draught":11.8,"dest":"DEBRV>ESALG","eta_utc":"2026-12-22T19:00Z","bound":false,"src":"near"}
+{"t":"2026-12-18T06:17:58Z","mmsi":211468560,"imo":0,"name":"IMKE DEYMANN","type":99,"len":135,"beam":11,"draught":0.1,"dest":"SEEHAFEN 4","eta_utc":"2026-12-17T11:58Z","bound":false,"src":"near"}
+{"t":"2026-12-18T06:18:12Z","mmsi":563331100,"imo":1025241,"name":"EVER EMIT","type":74,"len":369,"beam":54,"draught":12.6,"dest":"DEHAM>>NLRTM","eta_utc":"2026-12-13T20:00Z","bound":false,"src":"near"}
+{"t":"2026-12-18T06:18:52Z","mmsi":211366340,"imo":6923888,"name":"LEVENSAU","type":52,"len":30,"beam":9,"draught":4.7,"dest":"DEHAM","eta_utc":"2026-11-24T17:40Z","bound":false,"src":"near"}
+{"t":"2026-12-18T06:19:02Z","mmsi":211180810,"imo":0,"name":"ATTILA","type":90,"len":38,"beam":15,"draught":0,"dest":"HAMBURG","eta_utc":null,"bound":false,"src":"near"}
+{"t":"2026-12-18T06:19:52Z","mmsi":244394136,"imo":0,"name":"TRIVENTO","type":89,"len":86,"beam":11,"draught":2.5,"dest":"HAMBURG  HOLBORN","eta_utc":null,"bound":false,"src":"near"}
+{"t":"2026-12-18T06:20:57Z","mmsi":255916314,"imo":1037206,"name":"DP WORLD LONDON","type":71,"len":148,"beam":27,"draught":7.9,"dest":"DKAAR VIA NOK","eta_utc":"2026-12-19T05:30Z","bound":false,"src":"near"}
+{"t":"2026-12-18T06:20:56Z","mmsi":218055750,"imo":0,"name":"GRASBROOK","type":69,"len":33,"beam":8,"draught":2,"dest":"HAMBURG","eta_utc":"2026-11-19T00:00Z","bound":false,"src":"near"}
+{"t":"2026-12-18T06:21:25Z","mmsi":211507200,"imo":0,"name":"FULDA<","type":20,"len":null,"beam":1,"draught":2.2,"dest":"","eta_utc":null,"bound":false,"src":"near"}
+{"t":"2026-12-18T06:13:18Z","mmsi":218839000,"imo":9777606,"name":"CALLAO EXPRESS","type":71,"len":333,"beam":48,"draught":11.2,"dest":"NLRTM>DEHAM","eta_utc":"2026-12-18T20:30Z","bound":true,"src":"feeder"}
