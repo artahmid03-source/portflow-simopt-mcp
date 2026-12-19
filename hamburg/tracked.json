@@ -101,7 +101,7 @@
  },
  "211855000": {
   "first_seen": "2026-12-15T20:41:38Z",
-  "last_seen": "2026-12-19T03:18:48Z",
+  "last_seen": "2026-12-19T03:30:47Z",
   "name": "CAP SAN DIEGO",
   "imo": 5060794,
   "dest": "DEHAM",
@@ -121,13 +121,13 @@
  },
  "212302000": {
   "first_seen": "2026-11-21T12:37:30Z",
-  "last_seen": "2026-12-19T03:21:24Z",
+  "last_seen": "2026-12-19T03:27:21Z",
   "name": "HERCULES J",
   "imo": 9430193,
   "dest": "DEHAM VIA NOK",
   "draught": 8,
   "len": 151,
-  "eta_utc": null
+  "eta_utc": "2026-12-17T16:00Z"
  },
  "212641000": {
   "first_seen": "2026-12-08T06:24:32Z",
@@ -181,7 +181,7 @@
  },
  "218098000": {
   "first_seen": "2026-11-15T14:18:18Z",
-  "last_seen": "2026-12-19T03:17:01Z",
+  "last_seen": "2026-12-19T03:23:02Z",
   "name": "IDA RAMBOW",
   "imo": 9354478,
   "dest": "DEHAM",
@@ -211,13 +211,13 @@
  },
  "218839000": {
   "first_seen": "2026-12-16T14:12:03Z",
-  "last_seen": "2026-12-19T03:09:03Z",
+  "last_seen": "2026-12-19T03:33:03Z",
   "name": "CALLAO EXPRESS",
   "imo": 9777606,
   "dest": "NLRTM>DEHAM",
   "draught": 11.1,
   "len": 333,
-  "eta_utc": "2026-12-18T19:15Z"
+  "eta_utc": null
  },
  "218851000": {
   "first_seen": "2026-12-05T23:23:33Z",
@@ -301,7 +301,7 @@
  },
  "228402900": {
   "first_seen": "2026-12-17T00:11:35Z",
-  "last_seen": "2026-12-19T02:49:19Z",
+  "last_seen": "2026-12-19T03:25:25Z",
   "name": "CMA CGM TROCADERO",
   "imo": 9839167,
   "dest": "NLRTM > DEHAM",
@@ -381,13 +381,13 @@
  },
  "232024278": {
   "first_seen": "2026-12-17T08:05:58Z",
-  "last_seen": "2026-12-19T03:11:58Z",
+  "last_seen": "2026-12-19T03:29:57Z",
   "name": "BERGE YOTEI",
   "imo": 9866691,
   "dest": "DEHAM",
   "draught": 6.4,
   "len": 199,
-  "eta_utc": null
+  "eta_utc": "2027-11-18T17:00Z"
  },
  "232061014": {
   "first_seen": "2026-12-18T20:18:29Z",
@@ -431,7 +431,7 @@
  },
  "244850968": {
   "first_seen": "2026-12-15T19:16:56Z",
-  "last_seen": "2026-12-19T03:21:09Z",
+  "last_seen": "2026-12-19T03:33:10Z",
   "name": "SPIRIT",
   "imo": 9302255,
   "dest": "DEHAM",
@@ -521,13 +521,13 @@
  },
  "247451600": {
   "first_seen": "2026-12-16T13:04:37Z",
-  "last_seen": "2026-12-19T03:16:40Z",
+  "last_seen": "2026-12-19T03:34:42Z",
   "name": "GREAT LAGOS",
   "imo": 9935026,
   "dest": "NL AMS>DE HAM",
   "draught": 8.9,
   "len": 249,
-  "eta_utc": "2026-12-17T06:00Z"
+  "eta_utc": null
  },
  "248160000": {
   "first_seen": "2026-12-02T11:27:15Z",
@@ -621,7 +621,7 @@
  },
  "255804860": {
   "first_seen": "2026-11-29T18:26:11Z",
-  "last_seen": "2026-12-19T01:48:23Z",
+  "last_seen": "2026-12-19T03:24:23Z",
   "name": "BG RED",
   "imo": 9976965,
   "dest": "DEHAM VIA KIEL",
@@ -871,7 +871,7 @@
  },
  "304688000": {
   "first_seen": "2026-11-20T22:46:45Z",
-  "last_seen": "2026-12-19T03:20:23Z",
+  "last_seen": "2026-12-19T03:26:24Z",
   "name": "ARCTIC TRADER",
   "imo": 9123324,
   "dest": "DEHAM",
@@ -1021,7 +1021,7 @@
  },
  "314296000": {
   "first_seen": "2026-12-17T10:18:13Z",
-  "last_seen": "2026-12-19T03:16:53Z",
+  "last_seen": "2026-12-19T03:22:53Z",
   "name": "SEDNA DESGAGNES",
   "imo": 9402093,
   "dest": "HAMBURG",
@@ -1061,13 +1061,13 @@
  },
  "352986146": {
   "first_seen": "2026-12-17T07:11:26Z",
-  "last_seen": "2026-12-19T03:17:29Z",
+  "last_seen": "2026-12-19T03:29:27Z",
   "name": "EVER ACE",
   "imo": 9893890,
   "dest": "GBFXT > DEHAM",
   "draught": 11.5,
   "len": 400,
-  "eta_utc": null
+  "eta_utc": "2026-12-18T14:00Z"
  },
  "354744000": {
   "first_seen": "2026-12-18T20:42:48Z",
@@ -1091,7 +1091,7 @@
  },
  "371586000": {
   "first_seen": "2026-12-12T21:38:33Z",
-  "last_seen": "2026-12-19T03:20:32Z",
+  "last_seen": "2026-12-19T03:32:32Z",
   "name": "SIBONEY M",
   "imo": 9875018,
   "dest": "DE HAM",
@@ -1151,7 +1151,7 @@
  },
  "431787000": {
   "first_seen": "2026-12-12T19:08:07Z",
-  "last_seen": "2026-12-19T03:17:04Z",
+  "last_seen": "2026-12-19T03:23:04Z",
   "name": "ONE TRIBUTE",
   "imo": 9769295,
   "dest": "DEHAM",
@@ -1271,7 +1271,7 @@
  },
  "538005879": {
   "first_seen": "2026-12-12T00:32:40Z",
-  "last_seen": "2026-12-19T03:08:40Z",
+  "last_seen": "2026-12-19T03:32:40Z",
   "name": "GENCO HORNET",
   "imo": 9721932,
   "dest": "DEHAM",
@@ -1281,7 +1281,7 @@
  },
  "538006206": {
   "first_seen": "2026-12-10T22:10:47Z",
-  "last_seen": "2026-12-19T03:16:48Z",
+  "last_seen": "2026-12-19T03:28:46Z",
   "name": "CENTURIUS",
   "imo": 9712618,
   "dest": "DE HAM",
@@ -1301,7 +1301,7 @@
  },
  "538007360": {
   "first_seen": "2026-12-19T00:36:22Z",
-  "last_seen": "2026-12-19T03:00:22Z",
+  "last_seen": "2026-12-19T03:24:23Z",
   "name": "ONE TRIUMPH",
   "imo": 9769271,
   "dest": "DE HAM",
@@ -1321,7 +1321,7 @@
  },
  "538008922": {
   "first_seen": "2026-12-14T09:51:05Z",
-  "last_seen": "2026-12-19T03:21:09Z",
+  "last_seen": "2026-12-19T03:33:09Z",
   "name": "BH XIBAIPO",
   "imo": 9875630,
   "dest": "DE HAM",
@@ -1421,7 +1421,7 @@
  },
  "563244800": {
   "first_seen": "2026-12-14T21:42:37Z",
-  "last_seen": "2026-12-19T03:18:10Z",
+  "last_seen": "2026-12-19T03:30:10Z",
   "name": "ONE HARBOUR",
   "imo": 9302152,
   "dest": "DEHAM",
@@ -1471,7 +1471,7 @@
  },
  "563318300": {
   "first_seen": "2026-12-13T17:05:23Z",
-  "last_seen": "2026-12-19T03:21:40Z",
+  "last_seen": "2026-12-19T03:33:41Z",
   "name": "CMA CGM GRAND PALAIS",
   "imo": 9987225,
   "dest": "DEHAM",
@@ -1491,13 +1491,13 @@
  },
  "563377000": {
   "first_seen": "2026-12-16T04:11:18Z",
-  "last_seen": "2026-12-19T03:17:17Z",
+  "last_seen": "2026-12-19T03:29:16Z",
   "name": "NORFOLK EXPRESS",
   "imo": 9665592,
   "dest": "DEWVN>>DEHAM",
   "draught": 11.2,
   "len": 368,
-  "eta_utc": "2026-12-18T14:00Z"
+  "eta_utc": null
  },
  "563514000": {
   "first_seen": "2026-12-17T14:59:26Z",
@@ -1511,7 +1511,7 @@
  },
  "563947000": {
   "first_seen": "2026-12-16T05:31:49Z",
-  "last_seen": "2026-12-19T03:16:24Z",
+  "last_seen": "2026-12-19T03:34:24Z",
   "name": "STRATEGIC UNITY",
   "imo": 9648099,
   "dest": "DE HAM",
@@ -1651,13 +1651,13 @@
  },
  "636022566": {
   "first_seen": "2026-12-14T18:27:10Z",
-  "last_seen": "2026-12-19T03:21:09Z",
+  "last_seen": "2026-12-19T03:33:10Z",
   "name": "PAROSHIP",
   "imo": 9614880,
   "dest": "DEHAM",
   "draught": 13.9,
   "len": 292,
-  "eta_utc": null
+  "eta_utc": "2026-12-15T17:00Z"
  },
  "636022723": {
   "first_seen": "2026-12-09T15:41:31Z",
@@ -1721,7 +1721,7 @@
  },
  "636025937": {
   "first_seen": "2026-12-13T23:56:09Z",
-  "last_seen": "2026-12-19T03:20:09Z",
+  "last_seen": "2026-12-19T03:32:10Z",
   "name": "SEAVENUS II",
   "imo": 1067641,
   "dest": "DE HAM",
@@ -1781,7 +1781,7 @@
  },
  "636093100": {
   "first_seen": "2026-12-16T07:27:58Z",
-  "last_seen": "2026-12-19T03:15:58Z",
+  "last_seen": "2026-12-19T03:33:59Z",
   "name": "SUAPE EXPRESS",
   "imo": 9332858,
   "dest": "NLRTM>DEHAM",
