@@ -289,16 +289,6 @@
   "len": 142,
   "eta_utc": "2026-12-12T11:00Z"
  },
- "228394600": {
-  "first_seen": "2026-11-26T14:05:56Z",
-  "last_seen": "2026-12-06T13:31:12Z",
-  "name": "CMA CGM PALAIS ROYAL",
-  "imo": 9839181,
-  "dest": "DEHAM",
-  "draught": 12.4,
-  "len": 400,
-  "eta_utc": "2026-12-02T13:30Z"
- },
  "228402900": {
   "first_seen": "2026-12-17T00:11:35Z",
   "last_seen": "2026-12-20T06:12:42Z",
@@ -1011,7 +1001,7 @@
  },
  "314292000": {
   "first_seen": "2026-12-20T10:44:53Z",
-  "last_seen": "2026-12-20T13:15:02Z",
+  "last_seen": "2026-12-20T13:27:04Z",
   "name": "ARCTIC COMMANDER",
   "imo": 9143829,
   "dest": "DEHAM",
