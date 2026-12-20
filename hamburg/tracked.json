@@ -789,6 +789,16 @@
   "len": 170,
   "eta_utc": "2026-12-15T14:30Z"
  },
+ "259468000": {
+  "first_seen": "2026-12-20T15:13:37Z",
+  "last_seen": "2026-12-20T15:13:37Z",
+  "name": "LYSVIK SEAWAYS",
+  "imo": 9144251,
+  "dest": "HAMBURG",
+  "draught": 5.7,
+  "len": 129,
+  "eta_utc": "2026-12-22T01:00Z"
+ },
  "266248000": {
   "first_seen": "2026-12-17T14:30:17Z",
   "last_seen": "2026-12-18T07:29:21Z",
@@ -1001,7 +1011,7 @@
  },
  "314292000": {
   "first_seen": "2026-12-20T10:44:53Z",
-  "last_seen": "2026-12-20T14:51:11Z",
+  "last_seen": "2026-12-20T15:15:13Z",
   "name": "ARCTIC COMMANDER",
   "imo": 9143829,
   "dest": "DEHAM",
