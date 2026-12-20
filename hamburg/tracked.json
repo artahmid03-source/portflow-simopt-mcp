@@ -31,7 +31,7 @@
  },
  "210332000": {
   "first_seen": "2026-12-19T13:11:40Z",
-  "last_seen": "2026-12-20T19:46:55Z",
+  "last_seen": "2026-12-20T19:58:57Z",
   "name": "DP WORLD LIMASSOL",
   "imo": 9432232,
   "dest": "DEHAM",
@@ -81,7 +81,7 @@
  },
  "211122000": {
   "first_seen": "2026-12-16T02:29:07Z",
-  "last_seen": "2026-12-20T19:45:18Z",
+  "last_seen": "2026-12-20T19:57:17Z",
   "name": "SINGAPORE EXPRESS",
   "imo": 9543093,
   "dest": "NLRTM>DEHAM",
@@ -101,7 +101,7 @@
  },
  "211855000": {
   "first_seen": "2026-12-15T20:41:38Z",
-  "last_seen": "2026-12-20T19:42:52Z",
+  "last_seen": "2026-12-20T19:54:51Z",
   "name": "CAP SAN DIEGO",
   "imo": 5060794,
   "dest": "DEHAM",
@@ -111,13 +111,13 @@
  },
  "212006000": {
   "first_seen": "2026-11-15T14:14:35Z",
-  "last_seen": "2026-12-20T19:46:17Z",
+  "last_seen": "2026-12-20T19:58:19Z",
   "name": "JUDITH",
   "imo": 9359260,
   "dest": "DEHAM",
   "draught": 8,
   "len": 170,
-  "eta_utc": null
+  "eta_utc": "2026-12-20T17:00Z"
  },
  "212302000": {
   "first_seen": "2026-11-21T12:37:30Z",
@@ -241,7 +241,7 @@
  },
  "219506000": {
   "first_seen": "2026-12-19T02:03:58Z",
-  "last_seen": "2026-12-20T19:39:58Z",
+  "last_seen": "2026-12-20T19:51:59Z",
   "name": "MAERSK LINS",
   "imo": 9527025,
   "dest": "NLRTM>DEHAM",
@@ -281,7 +281,7 @@
  },
  "220061000": {
   "first_seen": "2026-12-20T16:27:18Z",
-  "last_seen": "2026-12-20T19:39:33Z",
+  "last_seen": "2026-12-20T19:51:33Z",
   "name": "CORNELIA MAERSK",
   "imo": 9245756,
   "dest": "GBLGP<DEHAM",
@@ -381,13 +381,13 @@
  },
  "232024278": {
   "first_seen": "2026-12-17T08:05:58Z",
-  "last_seen": "2026-12-20T19:45:14Z",
+  "last_seen": "2026-12-20T19:57:14Z",
   "name": "BERGE YOTEI",
   "imo": 9866691,
   "dest": "DEHAM",
   "draught": 6.4,
   "len": 199,
-  "eta_utc": "2027-11-18T17:00Z"
+  "eta_utc": null
  },
  "232061014": {
   "first_seen": "2026-12-18T20:18:29Z",
@@ -611,7 +611,7 @@
  },
  "255804860": {
   "first_seen": "2026-11-29T18:26:11Z",
-  "last_seen": "2026-12-20T19:44:24Z",
+  "last_seen": "2026-12-20T19:56:25Z",
   "name": "BG RED",
   "imo": 9976965,
   "dest": "DEHAM VIA KIEL",
@@ -651,7 +651,7 @@
  },
  "255805899": {
   "first_seen": "2026-11-15T14:15:35Z",
-  "last_seen": "2026-12-20T19:42:45Z",
+  "last_seen": "2026-12-20T19:54:49Z",
   "name": "ANINA",
   "imo": 9354351,
   "dest": "DEHAM",
@@ -801,7 +801,7 @@
  },
  "259468000": {
   "first_seen": "2026-12-20T15:13:37Z",
-  "last_seen": "2026-12-20T15:49:41Z",
+  "last_seen": "2026-12-20T19:50:02Z",
   "name": "LYSVIK SEAWAYS",
   "imo": 9144251,
   "dest": "HAMBURG",
@@ -961,13 +961,13 @@
  },
  "305478000": {
   "first_seen": "2026-12-20T16:58:01Z",
-  "last_seen": "2026-12-20T16:58:01Z",
+  "last_seen": "2026-12-20T19:48:23Z",
   "name": "TIMMITIK",
   "imo": 9508380,
   "dest": "DEHAM",
-  "draught": 5.7,
+  "draught": 6,
   "len": 143,
-  "eta_utc": "2026-12-20T12:00Z"
+  "eta_utc": "2026-12-20T22:15Z"
  },
  "305654000": {
   "first_seen": "2026-12-12T01:23:39Z",
@@ -1001,7 +1001,7 @@
  },
  "310750000": {
   "first_seen": "2026-12-20T06:14:59Z",
-  "last_seen": "2026-12-20T19:39:00Z",
+  "last_seen": "2026-12-20T19:51:00Z",
   "name": "MONTREAL EXPRESS",
   "imo": 9253741,
   "dest": "DEHAM",
@@ -1091,17 +1091,17 @@
  },
  "352986146": {
   "first_seen": "2026-12-17T07:11:26Z",
-  "last_seen": "2026-12-20T19:39:04Z",
+  "last_seen": "2026-12-20T19:57:04Z",
   "name": "EVER ACE",
   "imo": 9893890,
   "dest": "GBFXT > DEHAM",
   "draught": 11.5,
   "len": 400,
-  "eta_utc": "2026-12-18T14:00Z"
+  "eta_utc": null
  },
  "354744000": {
   "first_seen": "2026-12-18T20:42:48Z",
-  "last_seen": "2026-12-20T19:42:35Z",
+  "last_seen": "2026-12-20T19:54:34Z",
   "name": "MSC ASYA",
   "imo": 9339296,
   "dest": "DEHAM",
@@ -1151,13 +1151,13 @@
  },
  "413058000": {
   "first_seen": "2026-12-17T10:47:58Z",
-  "last_seen": "2026-12-20T19:41:57Z",
+  "last_seen": "2026-12-20T19:53:57Z",
   "name": "XIN LIAN YUN GANG",
   "imo": 9234355,
   "dest": "DEHAM",
   "draught": 10.7,
   "len": 280,
-  "eta_utc": "2026-12-19T16:00Z"
+  "eta_utc": null
  },
  "413146000": {
   "first_seen": "2026-12-05T18:06:44Z",
@@ -1171,7 +1171,7 @@
  },
  "431787000": {
   "first_seen": "2026-12-12T19:08:07Z",
-  "last_seen": "2026-12-20T19:47:04Z",
+  "last_seen": "2026-12-20T19:53:04Z",
   "name": "ONE TRIBUTE",
   "imo": 9769295,
   "dest": "DEHAM",
@@ -1241,7 +1241,7 @@
  },
  "477100400": {
   "first_seen": "2026-12-20T16:17:54Z",
-  "last_seen": "2026-12-20T19:11:53Z",
+  "last_seen": "2026-12-20T19:53:54Z",
   "name": "OOCL JAPAN",
   "imo": 9776195,
   "dest": "NLRTM>DEHAM",
@@ -1281,7 +1281,7 @@
  },
  "477345900": {
   "first_seen": "2026-12-15T11:58:10Z",
-  "last_seen": "2026-12-20T19:44:06Z",
+  "last_seen": "2026-12-20T19:56:06Z",
   "name": "COSCO PLANET",
   "imo": 9795660,
   "dest": "DEHAM",
@@ -1301,7 +1301,7 @@
  },
  "538005879": {
   "first_seen": "2026-12-12T00:32:40Z",
-  "last_seen": "2026-12-20T19:44:40Z",
+  "last_seen": "2026-12-20T19:56:40Z",
   "name": "GENCO HORNET",
   "imo": 9721932,
   "dest": "DEHAM",
@@ -1431,7 +1431,7 @@
  },
  "563231100": {
   "first_seen": "2026-12-17T13:28:35Z",
-  "last_seen": "2026-12-20T19:46:35Z",
+  "last_seen": "2026-12-20T19:58:35Z",
   "name": "MAERSK FREDERICIA",
   "imo": 9969077,
   "dest": "DEHAM",
@@ -1511,7 +1511,7 @@
  },
  "563344600": {
   "first_seen": "2026-12-20T17:19:48Z",
-  "last_seen": "2026-12-20T18:49:48Z",
+  "last_seen": "2026-12-20T19:49:56Z",
   "name": "EVER EDUCE",
   "imo": 1025289,
   "dest": "GB FXT>DE HAM",
@@ -1691,7 +1691,7 @@
  },
  "636023265": {
   "first_seen": "2026-12-19T04:49:52Z",
-  "last_seen": "2026-12-20T19:29:28Z",
+  "last_seen": "2026-12-20T19:53:30Z",
   "name": "MSC ANITA",
   "imo": 9947146,
   "dest": "DEHAM",
@@ -1751,13 +1751,13 @@
  },
  "636025937": {
   "first_seen": "2026-12-13T23:56:09Z",
-  "last_seen": "2026-12-20T19:44:09Z",
+  "last_seen": "2026-12-20T19:50:10Z",
   "name": "SEAVENUS II",
   "imo": 1067641,
   "dest": "DE HAM",
   "draught": 7.3,
   "len": 229,
-  "eta_utc": "2026-12-15T13:30Z"
+  "eta_utc": null
  },
  "636026202": {
   "first_seen": "2026-12-11T04:05:21Z",
