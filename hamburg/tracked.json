@@ -101,7 +101,7 @@
  },
  "211855000": {
   "first_seen": "2026-12-15T20:41:38Z",
-  "last_seen": "2026-12-21T18:24:53Z",
+  "last_seen": "2026-12-21T18:30:53Z",
   "name": "CAP SAN DIEGO",
   "imo": 5060794,
   "dest": "DEHAM",
@@ -111,7 +111,7 @@
  },
  "212006000": {
   "first_seen": "2026-11-15T14:14:35Z",
-  "last_seen": "2026-12-21T18:26:25Z",
+  "last_seen": "2026-12-21T18:38:26Z",
   "name": "JUDITH",
   "imo": 9359260,
   "dest": "DEHAM",
@@ -279,16 +279,6 @@
   "len": 300,
   "eta_utc": "2026-12-17T04:00Z"
  },
- "219836000": {
-  "first_seen": "2026-12-04T19:01:01Z",
-  "last_seen": "2026-12-07T18:38:12Z",
-  "name": "MADRID MAERSK",
-  "imo": 9778791,
-  "dest": "DE HAM",
-  "draught": 14.2,
-  "len": 399,
-  "eta_utc": "2026-12-06T19:30Z"
- },
  "220061000": {
   "first_seen": "2026-12-20T16:27:18Z",
   "last_seen": "2026-12-21T04:00:06Z",
@@ -391,7 +381,7 @@
  },
  "232024278": {
   "first_seen": "2026-12-17T08:05:58Z",
-  "last_seen": "2026-12-21T18:27:14Z",
+  "last_seen": "2026-12-21T18:39:15Z",
   "name": "BERGE YOTEI",
   "imo": 9866691,
   "dest": "DEHAM",
@@ -401,7 +391,7 @@
  },
  "232061014": {
   "first_seen": "2026-12-18T20:18:29Z",
-  "last_seen": "2026-12-21T18:24:29Z",
+  "last_seen": "2026-12-21T18:36:29Z",
   "name": "CMA CGM HAMLET",
   "imo": 9763710,
   "dest": "DEHAM",
@@ -641,7 +631,7 @@
  },
  "255805555": {
   "first_seen": "2026-11-17T00:50:17Z",
-  "last_seen": "2026-12-21T18:24:49Z",
+  "last_seen": "2026-12-21T18:36:50Z",
   "name": "AKACIA",
   "imo": 9315020,
   "dest": "DEHAM",
@@ -661,13 +651,13 @@
  },
  "255805899": {
   "first_seen": "2026-11-15T14:15:35Z",
-  "last_seen": "2026-12-21T18:15:00Z",
+  "last_seen": "2026-12-21T18:33:02Z",
   "name": "ANINA",
   "imo": 9354351,
   "dest": "DEHAM",
   "draught": 7.8,
   "len": 149,
-  "eta_utc": "2026-12-20T02:00Z"
+  "eta_utc": null
  },
  "255806092": {
   "first_seen": "2026-12-21T10:30:42Z",
@@ -961,7 +951,7 @@
  },
  "305478000": {
   "first_seen": "2026-12-20T16:58:01Z",
-  "last_seen": "2026-12-21T18:26:30Z",
+  "last_seen": "2026-12-21T18:38:31Z",
   "name": "TIMMITIK",
   "imo": 9508380,
   "dest": "DEHAM",
@@ -1011,7 +1001,7 @@
  },
  "310750000": {
   "first_seen": "2026-12-20T06:14:59Z",
-  "last_seen": "2026-12-21T18:26:59Z",
+  "last_seen": "2026-12-21T18:38:59Z",
   "name": "MONTREAL EXPRESS",
   "imo": 9253741,
   "dest": "DEHAM",
@@ -1041,7 +1031,7 @@
  },
  "314292000": {
   "first_seen": "2026-12-20T10:44:53Z",
-  "last_seen": "2026-12-20T17:21:27Z",
+  "last_seen": "2026-12-21T18:35:31Z",
   "name": "ARCTIC COMMANDER",
   "imo": 9143829,
   "dest": "DEHAM",
@@ -1101,7 +1091,7 @@
  },
  "352986146": {
   "first_seen": "2026-12-17T07:11:26Z",
-  "last_seen": "2026-12-21T18:27:04Z",
+  "last_seen": "2026-12-21T18:39:04Z",
   "name": "EVER ACE",
   "imo": 9893890,
   "dest": "GBFXT > DEHAM",
@@ -1181,7 +1171,7 @@
  },
  "431787000": {
   "first_seen": "2026-12-12T19:08:07Z",
-  "last_seen": "2026-12-21T18:23:05Z",
+  "last_seen": "2026-12-21T18:35:05Z",
   "name": "ONE TRIBUTE",
   "imo": 9769295,
   "dest": "DEHAM",
@@ -1311,7 +1301,7 @@
  },
  "538005879": {
   "first_seen": "2026-12-12T00:32:40Z",
-  "last_seen": "2026-12-21T18:26:41Z",
+  "last_seen": "2026-12-21T18:32:40Z",
   "name": "GENCO HORNET",
   "imo": 9721932,
   "dest": "DEHAM",
@@ -1331,7 +1321,7 @@
  },
  "538006527": {
   "first_seen": "2026-12-17T02:24:45Z",
-  "last_seen": "2026-12-21T18:18:44Z",
+  "last_seen": "2026-12-21T18:36:45Z",
   "name": "LADY I",
   "imo": 9336610,
   "dest": "DEHAM",
@@ -1351,23 +1341,23 @@
  },
  "538007827": {
   "first_seen": "2026-12-16T05:20:07Z",
-  "last_seen": "2026-12-21T18:26:07Z",
+  "last_seen": "2026-12-21T18:32:07Z",
   "name": "FEDERAL DART",
   "imo": 9805245,
   "dest": "DEHAM",
   "draught": 6.5,
   "len": 200,
-  "eta_utc": "2026-12-21T14:54Z"
+  "eta_utc": null
  },
  "538008922": {
   "first_seen": "2026-12-14T09:51:05Z",
-  "last_seen": "2026-12-21T18:27:11Z",
+  "last_seen": "2026-12-21T18:33:11Z",
   "name": "BH XIBAIPO",
   "imo": 9875630,
   "dest": "DE HAM",
   "draught": 12,
   "len": 200,
-  "eta_utc": "2026-12-17T03:00Z"
+  "eta_utc": null
  },
  "538009327": {
   "first_seen": "2026-12-12T01:19:42Z",
@@ -1441,13 +1431,13 @@
  },
  "563231100": {
   "first_seen": "2026-12-17T13:28:35Z",
-  "last_seen": "2026-12-21T18:22:35Z",
+  "last_seen": "2026-12-21T18:34:35Z",
   "name": "MAERSK FREDERICIA",
   "imo": 9969077,
   "dest": "DEHAM",
   "draught": 12.6,
   "len": 255,
-  "eta_utc": null
+  "eta_utc": "2026-12-19T15:15Z"
  },
  "563233700": {
   "first_seen": "2026-12-05T08:05:39Z",
@@ -1481,7 +1471,7 @@
  },
  "563254800": {
   "first_seen": "2026-12-21T00:55:43Z",
-  "last_seen": "2026-12-21T18:27:04Z",
+  "last_seen": "2026-12-21T18:39:07Z",
   "name": "EMMA MAERSK",
   "imo": 9321483,
   "dest": "DEHAM",
@@ -1561,7 +1551,7 @@
  },
  "564575000": {
   "first_seen": "2026-12-21T15:42:24Z",
-  "last_seen": "2026-12-21T18:23:53Z",
+  "last_seen": "2026-12-21T18:29:49Z",
   "name": "LOS ANGELES EXPRESS",
   "imo": 9665633,
   "dest": "DEHAM",
@@ -1641,7 +1631,7 @@
  },
  "636020533": {
   "first_seen": "2026-12-07T23:19:04Z",
-  "last_seen": "2026-12-21T18:22:34Z",
+  "last_seen": "2026-12-21T18:34:36Z",
   "name": "TUNADAL",
   "imo": 9429235,
   "dest": "DEHAM (ELBE PS)",
@@ -1711,17 +1701,17 @@
  },
  "636023257": {
   "first_seen": "2026-12-21T07:01:54Z",
-  "last_seen": "2026-12-21T18:16:22Z",
+  "last_seen": "2026-12-21T18:39:23Z",
   "name": "SEA FIGHTER",
   "imo": 9799783,
   "dest": "DEHAM",
   "draught": 14.3,
   "len": 228,
-  "eta_utc": null
+  "eta_utc": "2026-12-21T00:50Z"
  },
  "636023265": {
   "first_seen": "2026-12-19T04:49:52Z",
-  "last_seen": "2026-12-21T18:23:30Z",
+  "last_seen": "2026-12-21T18:35:30Z",
   "name": "MSC ANITA",
   "imo": 9947146,
   "dest": "DEHAM",
@@ -1751,10 +1741,10 @@
  },
  "636024777": {
   "first_seen": "2026-12-20T18:58:38Z",
-  "last_seen": "2026-12-21T18:23:41Z",
+  "last_seen": "2026-12-21T18:35:09Z",
   "name": "CZECH",
   "imo": 9723241,
-  "dest": "DEHAM\"G",
+  "dest": "DEHAM",
   "draught": 11.1,
   "len": 298,
   "eta_utc": "2026-12-20T21:00Z"
