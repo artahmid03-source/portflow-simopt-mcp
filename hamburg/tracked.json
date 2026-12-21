@@ -391,13 +391,13 @@
  },
  "232024278": {
   "first_seen": "2026-12-17T08:05:58Z",
-  "last_seen": "2026-12-21T14:03:17Z",
+  "last_seen": "2026-12-21T14:15:14Z",
   "name": "BERGE YOTEI",
   "imo": 9866691,
   "dest": "DEHAM",
   "draught": 6.4,
   "len": 199,
-  "eta_utc": null
+  "eta_utc": "2027-11-18T17:00Z"
  },
  "232061014": {
   "first_seen": "2026-12-18T20:18:29Z",
@@ -431,7 +431,7 @@
  },
  "244742000": {
   "first_seen": "2026-11-22T07:29:56Z",
-  "last_seen": "2026-12-21T14:08:00Z",
+  "last_seen": "2026-12-21T14:14:52Z",
   "name": "EXPERT",
   "imo": 9412529,
   "dest": "DEHAM VIA NOK",
@@ -621,7 +621,7 @@
  },
  "255804860": {
   "first_seen": "2026-11-29T18:26:11Z",
-  "last_seen": "2026-12-21T14:08:24Z",
+  "last_seen": "2026-12-21T14:14:23Z",
   "name": "BG RED",
   "imo": 9976965,
   "dest": "DEHAM VIA KIEL",
@@ -971,13 +971,13 @@
  },
  "305478000": {
   "first_seen": "2026-12-20T16:58:01Z",
-  "last_seen": "2026-12-21T14:08:06Z",
+  "last_seen": "2026-12-21T14:14:07Z",
   "name": "TIMMITIK",
   "imo": 9508380,
   "dest": "DEHAM",
   "draught": 6,
   "len": 143,
-  "eta_utc": null
+  "eta_utc": "2026-12-20T22:15Z"
  },
  "305654000": {
   "first_seen": "2026-12-12T01:23:39Z",
@@ -1021,7 +1021,7 @@
  },
  "310750000": {
   "first_seen": "2026-12-20T06:14:59Z",
-  "last_seen": "2026-12-21T14:02:59Z",
+  "last_seen": "2026-12-21T14:15:00Z",
   "name": "MONTREAL EXPRESS",
   "imo": 9253741,
   "dest": "DEHAM",
@@ -1111,7 +1111,7 @@
  },
  "352986146": {
   "first_seen": "2026-12-17T07:11:26Z",
-  "last_seen": "2026-12-21T14:09:04Z",
+  "last_seen": "2026-12-21T14:15:04Z",
   "name": "EVER ACE",
   "imo": 9893890,
   "dest": "GBFXT > DEHAM",
@@ -1361,7 +1361,7 @@
  },
  "538007827": {
   "first_seen": "2026-12-16T05:20:07Z",
-  "last_seen": "2026-12-21T14:08:08Z",
+  "last_seen": "2026-12-21T14:14:07Z",
   "name": "FEDERAL DART",
   "imo": 9805245,
   "dest": "DEHAM",
@@ -1371,7 +1371,7 @@
  },
  "538008922": {
   "first_seen": "2026-12-14T09:51:05Z",
-  "last_seen": "2026-12-21T14:09:10Z",
+  "last_seen": "2026-12-21T14:15:11Z",
   "name": "BH XIBAIPO",
   "imo": 9875630,
   "dest": "DE HAM",
@@ -1651,7 +1651,7 @@
  },
  "636020533": {
   "first_seen": "2026-12-07T23:19:04Z",
-  "last_seen": "2026-12-21T14:10:08Z",
+  "last_seen": "2026-12-21T14:16:10Z",
   "name": "TUNADAL",
   "imo": 9429235,
   "dest": "DEHAM (ELBE PS)",
@@ -1721,7 +1721,7 @@
  },
  "636023257": {
   "first_seen": "2026-12-21T07:01:54Z",
-  "last_seen": "2026-12-21T14:10:20Z",
+  "last_seen": "2026-12-21T14:16:20Z",
   "name": "SEA FIGHTER",
   "imo": 9799783,
   "dest": "DEHAM",
