@@ -3771,3 +3771,22 @@
 {"t":"2026-12-21T23:23:12Z","mmsi":211796540,"imo":0,"name":"BRUECKENPRUEFER","type":0,"len":14,"beam":5,"draught":0,"dest":"HAMBURG","eta_utc":"2027-04-04T13:00Z","bound":false,"src":"near"}
 {"t":"2026-12-21T23:24:07Z","mmsi":636023265,"imo":9947146,"name":"MSC ANITA","type":71,"len":366,"beam":51,"draught":12,"dest":"DEHAM\"G","eta_utc":"2026-12-20T03:30Z","bound":true,"src":"near"}
 {"t":"2026-12-21T23:23:43Z","mmsi":211588230,"imo":0,"name":"CAPELLA","type":20,"len":85,"beam":10,"draught":0,"dest":"A","eta_utc":null,"bound":false,"src":"near"}
+{"t":"2026-12-21T23:25:38Z","mmsi":211227580,"imo":0,"name":"JENS ALBRECHT 3","type":60,"len":26,"beam":6,"draught":1.2,"dest":"HARLESIEL","eta_utc":"2027-03-01T08:10Z","bound":false,"src":"near"}
+{"t":"2026-12-21T23:31:46Z","mmsi":236111974,"imo":9341316,"name":"ATLANTIC WIND","type":89,"len":150,"beam":22,"draught":7.1,"dest":"BE ANR","eta_utc":"2026-12-23T08:00Z","bound":false,"src":"near"}
+{"t":"2026-12-21T23:25:50Z","mmsi":218321000,"imo":9429560,"name":"FAIRPLAY-38","type":52,"len":33,"beam":13,"draught":6.1,"dest":"ETV GERMAN BIGHT","eta_utc":"2026-12-09T08:00Z","bound":false,"src":"near"}
+{"t":"2026-12-21T23:32:13Z","mmsi":257635000,"imo":9314753,"name":"TRANS EXETER","type":82,"len":118,"beam":18,"draught":6.9,"dest":"ESTAR","eta_utc":"2026-12-28T19:00Z","bound":false,"src":"near"}
+{"t":"2026-12-21T23:26:39Z","mmsi":211184520,"imo":0,"name":"STOER","type":79,"len":98,"beam":10,"draught":0.1,"dest":"HAMBURG","eta_utc":"2026-12-19T16:00Z","bound":false,"src":"near"}
+{"t":"2026-12-21T23:33:00Z","mmsi":310750000,"imo":9253741,"name":"MONTREAL EXPRESS","type":70,"len":294,"beam":32,"draught":9.7,"dest":"DEHAM","eta_utc":"2026-12-21T10:00Z","bound":true,"src":"near"}
+{"t":"2026-12-21T23:33:02Z","mmsi":255805899,"imo":9354351,"name":"ANINA","type":71,"len":149,"beam":23,"draught":6.7,"dest":"SEGOT","eta_utc":"2026-12-24T04:00Z","bound":false,"src":"near"}
+{"t":"2026-12-21T23:33:11Z","mmsi":538008922,"imo":9875630,"name":"BH XIBAIPO","type":70,"len":200,"beam":32,"draught":12,"dest":"DE HAM","eta_utc":null,"bound":true,"src":"near"}
+{"t":"2026-12-21T23:27:17Z","mmsi":257344000,"imo":9780354,"name":"HOEGH ESPERANZA","type":80,"len":294,"beam":46,"draught":9.3,"dest":"FOR ORDER","eta_utc":"2027-04-10T17:00Z","bound":false,"src":"near"}
+{"t":"2026-12-21T23:33:52Z","mmsi":211888200,"imo":0,"name":"MICHAEL DEYMANN","type":80,"len":110,"beam":14,"draught":2,"dest":"HAMBURG","eta_utc":null,"bound":false,"src":"near"}
+{"t":"2026-12-21T23:34:11Z","mmsi":211783710,"imo":9763241,"name":"VB RASANT","type":52,"len":24,"beam":11,"draught":5.6,"dest":"HAMBURG","eta_utc":null,"bound":false,"src":"near"}
+{"t":"2026-12-21T23:34:35Z","mmsi":563231100,"imo":9969077,"name":"MAERSK FREDERICIA","type":74,"len":255,"beam":40,"draught":13.7,"dest":"DEWVN","eta_utc":"2026-12-22T01:30Z","bound":false,"src":"near"}
+{"t":"2026-12-21T23:35:30Z","mmsi":636023265,"imo":9947146,"name":"MSC ANITA","type":71,"len":366,"beam":51,"draught":12,"dest":"DEHAM","eta_utc":"2026-12-20T03:30Z","bound":true,"src":"near"}
+{"t":"2026-12-21T23:29:56Z","mmsi":244780387,"imo":0,"name":"AMBER","type":89,"len":86,"beam":12,"draught":0.4,"dest":"CUX","eta_utc":"2026-12-07T17:50Z","bound":false,"src":"near"}
+{"t":"2026-12-21T23:35:26Z","mmsi":219624000,"imo":9371804,"name":"MONA SWAN","type":89,"len":130,"beam":20,"draught":7.4,"dest":"SA_YNB => DE_HAM","eta_utc":null,"bound":false,"src":"near"}
+{"t":"2026-12-21T23:34:14Z","mmsi":211639300,"imo":0,"name":"HEINRICH HUEBBE","type":99,"len":22,"beam":7,"draught":3,"dest":"HAMBURG","eta_utc":null,"bound":false,"src":"near"}
+{"t":"2026-12-21T23:34:38Z","mmsi":253494000,"imo":9573062,"name":"VITUS BERING","type":33,"len":119,"beam":23,"draught":5.5,"dest":"DEHAM > E3","eta_utc":"2026-12-11T04:30Z","bound":false,"src":"near"}
+{"t":"2026-12-21T23:35:44Z","mmsi":211588230,"imo":0,"name":"CAPELLA","type":20,"len":85,"beam":10,"draught":0,"dest":"A","eta_utc":"2027-07-15T07:00Z","bound":false,"src":"near"}
+{"t":"2026-12-21T23:36:26Z","mmsi":538012341,"imo":9618862,"name":"DOROTHEA SCHULTE","type":84,"len":113,"beam":19,"draught":6.4,"dest":"NL TNZ","eta_utc":"2026-12-23T02:00Z","bound":false,"src":"near"}
