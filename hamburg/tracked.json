@@ -371,13 +371,13 @@
  },
  "232024278": {
   "first_seen": "2026-12-17T08:05:58Z",
-  "last_seen": "2026-12-22T06:28:36Z",
+  "last_seen": "2026-12-22T06:34:35Z",
   "name": "BERGE YOTEI",
   "imo": 9866691,
   "dest": "DEHAM",
   "draught": 6.4,
   "len": 199,
-  "eta_utc": "2027-11-18T17:00Z"
+  "eta_utc": null
  },
  "232061014": {
   "first_seen": "2026-12-18T20:18:29Z",
@@ -731,7 +731,7 @@
  },
  "255915667": {
   "first_seen": "2026-11-17T09:10:47Z",
-  "last_seen": "2026-12-22T06:28:47Z",
+  "last_seen": "2026-12-22T06:34:47Z",
   "name": "ELBINSEL",
   "imo": 9977426,
   "dest": "DEHAM",
@@ -791,7 +791,7 @@
  },
  "259468000": {
   "first_seen": "2026-12-20T15:13:37Z",
-  "last_seen": "2026-12-22T06:28:59Z",
+  "last_seen": "2026-12-22T06:34:59Z",
   "name": "LYSVIK SEAWAYS",
   "imo": 9144251,
   "dest": "HAMBURG",
@@ -911,7 +911,7 @@
  },
  "305313000": {
   "first_seen": "2026-11-17T18:33:04Z",
-  "last_seen": "2026-12-22T06:27:28Z",
+  "last_seen": "2026-12-22T06:31:25Z",
   "name": "ANNALISA P",
   "imo": 9437141,
   "dest": "HAMBURG",
@@ -941,13 +941,13 @@
  },
  "305478000": {
   "first_seen": "2026-12-20T16:58:01Z",
-  "last_seen": "2026-12-22T06:21:35Z",
+  "last_seen": "2026-12-22T06:33:36Z",
   "name": "TIMMITIK",
   "imo": 9508380,
   "dest": "DEHAM",
   "draught": 6,
   "len": 143,
-  "eta_utc": "2026-12-20T22:15Z"
+  "eta_utc": null
  },
  "305654000": {
   "first_seen": "2026-12-12T01:23:39Z",
@@ -991,7 +991,7 @@
  },
  "310750000": {
   "first_seen": "2026-12-20T06:14:59Z",
-  "last_seen": "2026-12-22T06:27:00Z",
+  "last_seen": "2026-12-22T06:32:59Z",
   "name": "MONTREAL EXPRESS",
   "imo": 9253741,
   "dest": "DEHAM",
@@ -1191,7 +1191,7 @@
  },
  "440348000": {
   "first_seen": "2026-12-18T15:58:14Z",
-  "last_seen": "2026-12-22T06:26:29Z",
+  "last_seen": "2026-12-22T06:32:29Z",
   "name": "HMM DUBLIN",
   "imo": 9863314,
   "dest": "BEANR > DEHAM",
@@ -1331,7 +1331,7 @@
  },
  "538007827": {
   "first_seen": "2026-12-16T05:20:07Z",
-  "last_seen": "2026-12-22T06:26:07Z",
+  "last_seen": "2026-12-22T06:32:07Z",
   "name": "FEDERAL DART",
   "imo": 9805245,
   "dest": "DEHAM",
@@ -1711,7 +1711,7 @@
  },
  "636024777": {
   "first_seen": "2026-12-20T18:58:38Z",
-  "last_seen": "2026-12-22T06:29:10Z",
+  "last_seen": "2026-12-22T06:35:11Z",
   "name": "CZECH",
   "imo": 9723241,
   "dest": "DEHAM",
