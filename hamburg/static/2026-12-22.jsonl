@@ -1610,3 +1610,11 @@
 {"t":"2026-12-22T23:20:10Z","mmsi":209275000,"imo":9819882,"name":"KAIROS","type":80,"len":117,"beam":20,"draught":4.7,"dest":"DE HAM","eta_utc":"2026-12-22T11:00Z","bound":false,"src":"near"}
 {"t":"2026-12-22T23:21:18Z","mmsi":257344000,"imo":9780354,"name":"HOEGH ESPERANZA","type":80,"len":294,"beam":46,"draught":9.3,"dest":"FOR ORDER","eta_utc":"2027-04-10T17:00Z","bound":false,"src":"near"}
 {"t":"2026-12-22T23:11:31Z","mmsi":636021040,"imo":9679555,"name":"SFL HAWAII","type":70,"len":270,"beam":42,"draught":10,"dest":"DEHAM","eta_utc":"2026-12-27T14:25Z","bound":true,"src":"feeder"}
+{"t":"2026-12-22T23:23:20Z","mmsi":249712000,"imo":9862669,"name":"MEIN SCHIFF FLOW","type":60,"len":333,"beam":48,"draught":8.6,"dest":"DEHAM","eta_utc":"2026-12-22T20:45Z","bound":false,"src":"near"}
+{"t":"2026-12-22T23:23:53Z","mmsi":211247350,"imo":8995067,"name":"HH 205","type":90,"len":59,"beam":9,"draught":1.4,"dest":"HAMBURG","eta_utc":"2027-09-18T17:00Z","bound":false,"src":"near"}
+{"t":"2026-12-22T23:24:44Z","mmsi":357175000,"imo":9416965,"name":"NYK REMUS","type":70,"len":293,"beam":32,"draught":10.3,"dest":"DEBRV","eta_utc":"2026-12-18T11:00Z","bound":false,"src":"near"}
+{"t":"2026-12-22T23:25:49Z","mmsi":218321000,"imo":9429560,"name":"FAIRPLAY-38","type":52,"len":33,"beam":13,"draught":6.2,"dest":"ETV GERMAN BIGHT","eta_utc":"2026-12-09T08:00Z","bound":false,"src":"near"}
+{"t":"2026-12-22T23:27:03Z","mmsi":211278240,"imo":9183398,"name":"FAIRPLAY-65","type":52,"len":30,"beam":11,"draught":5.2,"dest":"WHV","eta_utc":"2027-11-17T15:00Z","bound":false,"src":"near"}
+{"t":"2026-12-22T23:27:49Z","mmsi":305279000,"imo":9387310,"name":"ROVA STONES","type":70,"len":89,"beam":13,"draught":5.7,"dest":"DEWVN","eta_utc":"2026-12-23T06:00Z","bound":false,"src":"near"}
+{"t":"2026-12-22T23:28:16Z","mmsi":564726000,"imo":9694579,"name":"MAERSK DANUBE","type":79,"len":255,"beam":38,"draught":13.2,"dest":"DEWVN>MXVER","eta_utc":"2027-01-05T13:00Z","bound":false,"src":"near"}
+{"t":"2026-12-22T23:28:41Z","mmsi":211590150,"imo":0,"name":"PUMA","type":52,"len":21,"beam":6,"draught":2.7,"dest":"DEHAM","eta_utc":"2026-12-17T16:00Z","bound":false,"src":"near"}
