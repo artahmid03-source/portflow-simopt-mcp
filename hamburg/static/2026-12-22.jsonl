@@ -201,3 +201,14 @@
 {"t":"2026-12-22T02:25:14Z","mmsi":211505940,"imo":0,"name":"WERRA","type":79,"len":85,"beam":10,"draught":2.8,"dest":"HAMBURG","eta_utc":null,"bound":false,"src":"near"}
 {"t":"2026-12-22T02:26:08Z","mmsi":538007827,"imo":9805245,"name":"FEDERAL DART","type":70,"len":200,"beam":23,"draught":6.5,"dest":"DEHAM","eta_utc":"2026-12-21T14:54Z","bound":true,"src":"near"}
 {"t":"2026-12-22T02:29:28Z","mmsi":636022936,"imo":9985394,"name":"XIANG JIANG KOU","type":70,"len":200,"beam":38,"draught":9.2,"dest":"DRAMMEN","eta_utc":"2026-12-23T01:00Z","bound":false,"src":"near"}
+{"t":"2026-12-22T02:37:57Z","mmsi":218028060,"imo":9597355,"name":"VB SPIRIT","type":52,"len":24,"beam":12,"draught":5.8,"dest":"DEHAM","eta_utc":"2026-12-11T03:30Z","bound":false,"src":"near"}
+{"t":"2026-12-22T02:38:59Z","mmsi":310750000,"imo":9253741,"name":"MONTREAL EXPRESS","type":70,"len":294,"beam":32,"draught":9.7,"dest":"DEHAM","eta_utc":null,"bound":true,"src":"near"}
+{"t":"2026-12-22T02:33:41Z","mmsi":211922000,"imo":0,"name":"GERMAN WARSHIP F224","type":35,"len":148,"beam":18,"draught":6.2,"dest":"UNDEFINED","eta_utc":"2027-09-29T01:00Z","bound":false,"src":"near"}
+{"t":"2026-12-22T02:34:30Z","mmsi":211589210,"imo":0,"name":"ILMENAU","type":99,"len":85,"beam":10,"draught":0,"dest":"HH","eta_utc":"2027-01-01T00:00Z","bound":false,"src":"near"}
+{"t":"2026-12-22T02:42:57Z","mmsi":211147880,"imo":0,"name":"WS31","type":99,"len":18,"beam":5,"draught":0,"dest":"HH","eta_utc":null,"bound":false,"src":"near"}
+{"t":"2026-12-22T02:43:00Z","mmsi":211225410,"imo":5367685,"name":"BJOERN M","type":0,"len":48,"beam":9,"draught":2,"dest":"HAMBURG","eta_utc":null,"bound":false,"src":"near"}
+{"t":"2026-12-22T02:37:35Z","mmsi":211751550,"imo":0,"name":"WS 23","type":99,"len":15,"beam":4,"draught":1.4,"dest":"HAMBURG","eta_utc":"2027-03-06T10:00Z","bound":false,"src":"near"}
+{"t":"2026-12-22T02:39:37Z","mmsi":211500300,"imo":0,"name":"PANKGRAF","type":20,"len":86,"beam":10,"draught":2.1,"dest":"HAMBURG","eta_utc":"2026-12-15T13:00Z","bound":false,"src":"near"}
+{"t":"2026-12-22T02:40:07Z","mmsi":255915799,"imo":9541681,"name":"FAIRPLAY X","type":52,"len":25,"beam":12,"draught":5.4,"dest":"DEHAM","eta_utc":null,"bound":false,"src":"near"}
+{"t":"2026-12-22T02:40:28Z","mmsi":314654000,"imo":9163623,"name":"FLUVIUS AXE","type":70,"len":89,"beam":13,"draught":4.7,"dest":"DEHAM","eta_utc":"2026-12-18T19:00Z","bound":false,"src":"near"}
+{"t":"2026-12-22T02:42:45Z","mmsi":357175000,"imo":9416965,"name":"NYK REMUS","type":70,"len":293,"beam":32,"draught":10.3,"dest":"DEBRV","eta_utc":"2026-12-18T11:00Z","bound":false,"src":"near"}
