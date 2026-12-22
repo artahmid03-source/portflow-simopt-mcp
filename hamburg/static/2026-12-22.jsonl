@@ -878,3 +878,23 @@
 {"t":"2026-12-22T13:41:28Z","mmsi":229248000,"imo":9861811,"name":"ENERGOS FORCE","type":80,"len":294,"beam":47,"draught":9.3,"dest":"DESTA -> DESTA","eta_utc":"2027-10-30T22:30Z","bound":false,"src":"near"}
 {"t":"2026-12-22T13:32:55Z","mmsi":370341000,"imo":9461439,"name":"MSC VALERIA","type":71,"len":366,"beam":51,"draught":13.2,"dest":"DEHAM","eta_utc":"2026-12-22T19:00Z","bound":true,"src":"feeder"}
 {"t":"2026-12-22T13:35:49Z","mmsi":564575000,"imo":9665633,"name":"LOS ANGELES EXPRESS","type":74,"len":368,"beam":51,"draught":12.5,"dest":"DEHAM","eta_utc":"2026-12-26T22:00Z","bound":true,"src":"feeder"}
+{"t":"2026-12-22T13:48:43Z","mmsi":218055750,"imo":0,"name":"GRASBROOK","type":69,"len":33,"beam":8,"draught":2,"dest":"HAMBURG","eta_utc":null,"bound":false,"src":"near"}
+{"t":"2026-12-22T13:50:56Z","mmsi":244742000,"imo":9412529,"name":"EXPERT","type":71,"len":158,"beam":23,"draught":7.4,"dest":"PLSZZ VIA NOK","eta_utc":"2026-12-24T22:00Z","bound":false,"src":"near"}
+{"t":"2026-12-22T13:50:20Z","mmsi":211587740,"imo":0,"name":"DEEPENSCHRIEWER II","type":33,"len":28,"beam":9,"draught":0,"dest":"HAMBURG","eta_utc":null,"bound":false,"src":"near"}
+{"t":"2026-12-22T13:44:21Z","mmsi":305658000,"imo":9081306,"name":"MITIQ","type":70,"len":137,"beam":19,"draught":8.1,"dest":"HAMBURG","eta_utc":"2026-12-22T12:30Z","bound":true,"src":"near"}
+{"t":"2026-12-22T13:50:24Z","mmsi":244710062,"imo":0,"name":"IBIS 4","type":33,"len":50,"beam":10,"draught":1.9,"dest":"HAMBURG","eta_utc":null,"bound":false,"src":"near"}
+{"t":"2026-12-22T13:44:38Z","mmsi":211215340,"imo":7726902,"name":"ARION","type":52,"len":30,"beam":9,"draught":4.5,"dest":"DEHAM","eta_utc":"2026-12-19T23:00Z","bound":false,"src":"near"}
+{"t":"2026-12-22T13:50:40Z","mmsi":211184520,"imo":0,"name":"STOER","type":79,"len":98,"beam":10,"draught":0.1,"dest":"HAMBURG","eta_utc":null,"bound":false,"src":"near"}
+{"t":"2026-12-22T13:45:38Z","mmsi":211123490,"imo":0,"name":"HAMBURG PILOT 3","type":99,"len":17,"beam":5,"draught":1.6,"dest":"HAMBURG","eta_utc":"2027-03-03T12:00Z","bound":false,"src":"near"}
+{"t":"2026-12-22T13:51:56Z","mmsi":219136000,"imo":9778533,"name":"VILNIA MAERSK","type":79,"len":200,"beam":36,"draught":12.1,"dest":"FIKTK-DEBRV","eta_utc":"2026-12-22T13:30Z","bound":false,"src":"near"}
+{"t":"2026-12-22T13:52:07Z","mmsi":538005410,"imo":9706463,"name":"STI HAMMERSMITH","type":80,"len":184,"beam":27,"draught":7.6,"dest":"DEHAM","eta_utc":"2026-12-21T18:00Z","bound":false,"src":"near"}
+{"t":"2026-12-22T13:52:13Z","mmsi":211511440,"imo":0,"name":"PINNAU","type":99,"len":86,"beam":11,"draught":0.1,"dest":"BRAMSCHE","eta_utc":"2027-11-17T23:00Z","bound":false,"src":"near"}
+{"t":"2026-12-22T13:46:50Z","mmsi":211505940,"imo":0,"name":"WERRA","type":79,"len":85,"beam":10,"draught":2.8,"dest":"HAMBURG","eta_utc":"2027-10-19T16:00Z","bound":false,"src":"near"}
+{"t":"2026-12-22T13:47:16Z","mmsi":229248000,"imo":9861811,"name":"ENERGOS FORCE","type":80,"len":294,"beam":47,"draught":9.3,"dest":"DESTA","eta_utc":"2027-10-30T22:30Z","bound":false,"src":"near"}
+{"t":"2026-12-22T13:47:31Z","mmsi":211891330,"imo":0,"name":"NILS DEYMANN","type":80,"len":86,"beam":10,"draught":0.3,"dest":"HAMBURG","eta_utc":"2026-12-17T06:59Z","bound":false,"src":"near"}
+{"t":"2026-12-22T13:54:05Z","mmsi":211263850,"imo":0,"name":"ALTENWERDER","type":69,"len":30,"beam":8,"draught":1.8,"dest":"HAMBUP","eta_utc":"2027-11-19T00:00Z","bound":false,"src":"near"}
+{"t":"2026-12-22T13:54:09Z","mmsi":218029040,"imo":9701982,"name":"VB BEAR","type":52,"len":24,"beam":12,"draught":5.7,"dest":"HAMBURG","eta_utc":"2027-11-02T12:30Z","bound":false,"src":"near"}
+{"t":"2026-12-22T13:48:19Z","mmsi":231918000,"imo":9747273,"name":"YOKOHAMA PIONIER","type":80,"len":90,"beam":14,"draught":6.8,"dest":"DE HAM","eta_utc":null,"bound":false,"src":"near"}
+{"t":"2026-12-22T13:49:49Z","mmsi":218321000,"imo":9429560,"name":"FAIRPLAY-38","type":52,"len":33,"beam":13,"draught":6.2,"dest":"ETV GERMAN BIGHT","eta_utc":"2026-12-09T08:00Z","bound":false,"src":"near"}
+{"t":"2026-12-22T13:51:21Z","mmsi":259468000,"imo":9144251,"name":"LYSVIK SEAWAYS","type":70,"len":129,"beam":18,"draught":5.5,"dest":"SKOGN","eta_utc":"2026-12-25T15:00Z","bound":false,"src":"near"}
+{"t":"2026-12-22T13:51:45Z","mmsi":211366340,"imo":6923888,"name":"LEVENSAU","type":52,"len":30,"beam":9,"draught":4.7,"dest":"DEHAM","eta_utc":"2026-11-24T17:40Z","bound":false,"src":"near"}
