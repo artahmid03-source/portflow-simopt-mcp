@@ -101,7 +101,7 @@
  },
  "211855000": {
   "first_seen": "2026-12-15T20:41:38Z",
-  "last_seen": "2026-12-22T17:36:55Z",
+  "last_seen": "2026-12-22T17:48:54Z",
   "name": "CAP SAN DIEGO",
   "imo": 5060794,
   "dest": "DEHAM",
@@ -271,13 +271,13 @@
  },
  "220061000": {
   "first_seen": "2026-12-20T16:27:18Z",
-  "last_seen": "2026-12-22T17:38:40Z",
+  "last_seen": "2026-12-22T17:44:40Z",
   "name": "CORNELIA MAERSK",
   "imo": 9245756,
   "dest": "GBLGP<DEHAM",
   "draught": 14,
   "len": 347,
-  "eta_utc": null
+  "eta_utc": "2026-12-22T07:15Z"
  },
  "224876000": {
   "first_seen": "2026-12-11T00:26:41Z",
@@ -291,7 +291,7 @@
  },
  "228402900": {
   "first_seen": "2026-12-17T00:11:35Z",
-  "last_seen": "2026-12-22T17:36:38Z",
+  "last_seen": "2026-12-22T17:48:40Z",
   "name": "CMA CGM TROCADERO",
   "imo": 9839167,
   "dest": "NLRTM > DEHAM",
@@ -371,7 +371,7 @@
  },
  "232024278": {
   "first_seen": "2026-12-17T08:05:58Z",
-  "last_seen": "2026-12-22T17:40:36Z",
+  "last_seen": "2026-12-22T17:52:36Z",
   "name": "BERGE YOTEI",
   "imo": 9866691,
   "dest": "DEHAM",
@@ -621,7 +621,7 @@
  },
  "255805555": {
   "first_seen": "2026-11-17T00:50:17Z",
-  "last_seen": "2026-12-22T17:41:39Z",
+  "last_seen": "2026-12-22T17:53:40Z",
   "name": "AKACIA",
   "imo": 9315020,
   "dest": "DEHAM CTB",
@@ -651,7 +651,7 @@
  },
  "255806092": {
   "first_seen": "2026-12-21T10:30:42Z",
-  "last_seen": "2026-12-22T17:38:40Z",
+  "last_seen": "2026-12-22T17:44:40Z",
   "name": "AS CARELIA",
   "imo": 9309409,
   "dest": "DEHAM",
@@ -731,7 +731,7 @@
  },
  "255915667": {
   "first_seen": "2026-11-17T09:10:47Z",
-  "last_seen": "2026-12-22T17:34:47Z",
+  "last_seen": "2026-12-22T17:52:47Z",
   "name": "ELBINSEL",
   "imo": 9977426,
   "dest": "DEHAM",
@@ -961,7 +961,7 @@
  },
  "305658000": {
   "first_seen": "2026-12-20T20:01:17Z",
-  "last_seen": "2026-12-22T17:32:20Z",
+  "last_seen": "2026-12-22T17:50:20Z",
   "name": "MITIQ",
   "imo": 9081306,
   "dest": "HAMBURG",
@@ -991,7 +991,7 @@
  },
  "310750000": {
   "first_seen": "2026-12-20T06:14:59Z",
-  "last_seen": "2026-12-22T17:38:59Z",
+  "last_seen": "2026-12-22T17:51:00Z",
   "name": "MONTREAL EXPRESS",
   "imo": 9253741,
   "dest": "DEHAM",
@@ -1061,7 +1061,7 @@
  },
  "352986146": {
   "first_seen": "2026-12-17T07:11:26Z",
-  "last_seen": "2026-12-22T17:40:23Z",
+  "last_seen": "2026-12-22T17:52:23Z",
   "name": "EVER ACE",
   "imo": 9893890,
   "dest": "GBFXT > DEHAM",
@@ -1181,7 +1181,7 @@
  },
  "440348000": {
   "first_seen": "2026-12-18T15:58:14Z",
-  "last_seen": "2026-12-22T17:32:29Z",
+  "last_seen": "2026-12-22T17:50:29Z",
   "name": "HMM DUBLIN",
   "imo": 9863314,
   "dest": "BEANR > DEHAM",
@@ -1221,7 +1221,7 @@
  },
  "477100400": {
   "first_seen": "2026-12-20T16:17:54Z",
-  "last_seen": "2026-12-22T17:41:54Z",
+  "last_seen": "2026-12-22T17:53:53Z",
   "name": "OOCL JAPAN",
   "imo": 9776195,
   "dest": "NLRTM>DEHAM",
@@ -1301,13 +1301,13 @@
  },
  "538006527": {
   "first_seen": "2026-12-17T02:24:45Z",
-  "last_seen": "2026-12-22T17:30:44Z",
+  "last_seen": "2026-12-22T17:48:44Z",
   "name": "LADY I",
   "imo": 9336610,
   "dest": "DEHAM",
   "draught": 13.8,
   "len": 225,
-  "eta_utc": null
+  "eta_utc": "2026-12-20T22:30Z"
  },
  "538007360": {
   "first_seen": "2026-12-19T00:36:22Z",
@@ -1321,7 +1321,7 @@
  },
  "538007827": {
   "first_seen": "2026-12-16T05:20:07Z",
-  "last_seen": "2026-12-22T17:38:08Z",
+  "last_seen": "2026-12-22T17:50:07Z",
   "name": "FEDERAL DART",
   "imo": 9805245,
   "dest": "DEHAM",
@@ -1671,7 +1671,7 @@
  },
  "636023257": {
   "first_seen": "2026-12-21T07:01:54Z",
-  "last_seen": "2026-12-22T17:36:11Z",
+  "last_seen": "2026-12-22T17:54:11Z",
   "name": "SEA FIGHTER",
   "imo": 9799783,
   "dest": "DEHAM",
@@ -1701,7 +1701,7 @@
  },
  "636024777": {
   "first_seen": "2026-12-20T18:58:38Z",
-  "last_seen": "2026-12-22T17:35:12Z",
+  "last_seen": "2026-12-22T17:53:11Z",
   "name": "CZECH",
   "imo": 9723241,
   "dest": "DEHAM",
@@ -1751,7 +1751,7 @@
  },
  "636026645": {
   "first_seen": "2026-12-18T17:59:34Z",
-  "last_seen": "2026-12-22T17:41:32Z",
+  "last_seen": "2026-12-22T17:47:33Z",
   "name": "AL JURF",
   "imo": 9456549,
   "dest": "DEHAM",
@@ -1791,7 +1791,7 @@
  },
  "636093140": {
   "first_seen": "2026-12-22T16:08:57Z",
-  "last_seen": "2026-12-22T16:32:58Z",
+  "last_seen": "2026-12-22T17:44:58Z",
   "name": "AL MANAMAH",
   "imo": 9349538,
   "dest": "DEHAM",

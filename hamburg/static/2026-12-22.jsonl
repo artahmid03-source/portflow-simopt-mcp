@@ -1192,3 +1192,13 @@
 {"t":"2026-12-22T17:36:15Z","mmsi":211263850,"imo":0,"name":"ALTENWERDER","type":69,"len":30,"beam":8,"draught":1.8,"dest":"HAMBURG","eta_utc":"2027-11-19T00:00Z","bound":false,"src":"near"}
 {"t":"2026-12-22T17:38:40Z","mmsi":255806092,"imo":9309409,"name":"AS CARELIA","type":72,"len":221,"beam":30,"draught":11.1,"dest":"DEHAM","eta_utc":"2026-12-22T22:00Z","bound":true,"src":"near"}
 {"t":"2026-12-22T17:40:11Z","mmsi":211468870,"imo":0,"name":"ARCTURUS","type":79,"len":80,"beam":9,"draught":0.2,"dest":"HAMBURG","eta_utc":null,"bound":false,"src":"near"}
+{"t":"2026-12-22T17:48:44Z","mmsi":538006527,"imo":9336610,"name":"LADY I","type":70,"len":225,"beam":32,"draught":13.8,"dest":"DEHAM","eta_utc":"2026-12-20T22:30Z","bound":true,"src":"near"}
+{"t":"2026-12-22T17:54:27Z","mmsi":218172000,"imo":9510747,"name":"KUGELBAKE","type":70,"len":80,"beam":19,"draught":2.8,"dest":"DENHA","eta_utc":"2026-12-23T05:30Z","bound":false,"src":"near"}
+{"t":"2026-12-22T17:48:59Z","mmsi":218008830,"imo":9965875,"name":"VB MAGNUM","type":52,"len":28,"beam":13,"draught":5.8,"dest":"FIFI TUG EXCELSIOR","eta_utc":null,"bound":false,"src":"near"}
+{"t":"2026-12-22T17:44:20Z","mmsi":211518740,"imo":0,"name":"SCHUB 2636","type":79,"len":158,"beam":10,"draught":2.1,"dest":"HAMBUR.","eta_utc":"2027-05-11T19:56Z","bound":false,"src":"near"}
+{"t":"2026-12-22T17:44:40Z","mmsi":220061000,"imo":9245756,"name":"CORNELIA MAERSK","type":70,"len":347,"beam":42,"draught":14,"dest":"GBLGP<DEHAM","eta_utc":"2026-12-22T07:15Z","bound":true,"src":"near"}
+{"t":"2026-12-22T17:46:41Z","mmsi":211292270,"imo":0,"name":"MECKI","type":60,"len":20,"beam":5,"draught":1.1,"dest":"HOOKSIEL","eta_utc":"2027-09-29T01:00Z","bound":false,"src":"near"}
+{"t":"2026-12-22T17:53:34Z","mmsi":218019090,"imo":0,"name":"DETLEF","type":34,"len":19,"beam":5,"draught":1.5,"dest":"DIVE SPOT","eta_utc":"2027-09-29T00:00Z","bound":false,"src":"near"}
+{"t":"2026-12-22T17:48:00Z","mmsi":538008899,"imo":9845013,"name":"GLOBAL ENERGY","type":80,"len":295,"beam":46,"draught":11.4,"dest":"OPEN SEA FOR ORDERS","eta_utc":"2026-12-21T05:01Z","bound":false,"src":"near"}
+{"t":"2026-12-22T17:51:22Z","mmsi":211512080,"imo":0,"name":"EILTANK 68","type":80,"len":85,"beam":10,"draught":2,"dest":"LINGEN","eta_utc":"2026-12-25T08:36Z","bound":false,"src":"near"}
+{"t":"2026-12-22T17:52:10Z","mmsi":211468870,"imo":0,"name":"ARCTURUS","type":79,"len":80,"beam":9,"draught":0.2,"dest":"HAMBURG","eta_utc":"2026-11-28T07:00Z","bound":false,"src":"near"}
