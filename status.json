@@ -1,23 +1,31 @@
 {
- "checked_utc": "2026-12-23T11:06:48+00:00",
- "overall": "warn",
+ "checked_utc": "2026-12-23T12:33:33+00:00",
+ "overall": "fail",
  "checks": [
   {
    "name": "collector",
-   "state": "warn",
-   "detail": "last AIS run ended 2026-12-23T10:59:25Z: 0 messages near Hamburg, 181 ships tracked, 0 connection errors, 0 s offline",
+   "state": "ok",
+   "detail": "last AIS run ended 2026-12-23T12:29:14Z: 0 messages near Hamburg, 182 ships tracked, 0 connection errors, 0 s offline",
    "age_h": 0.1
   },
   {
+   "name": "ais_feed",
+   "state": "fail",
+   "detail": "AISStream has sent nothing from Hamburg since 2026-12-23T07:51Z, although the connection works. Earlier gaps ended on their own; plans meanwhile use the port's list and the last known positions",
+   "age_h": 4.7,
+   "silent": true,
+   "last_heard_utc": "2026-12-23T07:51Z"
+  },
+  {
    "name": "plan_hamburg",
-   "state": "ok",
-   "detail": "13 ships planned at 2026-12-23T11:01, 1.49 days average turnaround",
-   "age_h": 0.1
+   "state": "warn",
+   "detail": "13 ships planned at 2026-12-23T12:31, 1.44 days average turnaround; made with ship positions from 2026-12-23T07:51Z",
+   "age_h": 0.0
   },
   {
    "name": "tide_forecast",
    "state": "ok",
-   "detail": "Elbe tide forecast from 6 gauges, made 2026-12-23T10:59",
+   "detail": "Elbe tide forecast from 6 gauges, made 2026-12-23T12:29",
    "age_h": 0.1
   },
   {
@@ -29,7 +37,7 @@
   {
    "name": "planning_api",
    "state": "ok",
-   "detail": "HTTP 200 {\"ok\":true,\"engine_version\":\"6.7\",\"sites\":[\"hamburg\"],\"cpsat_time_s\":20.0}"
+   "detail": "HTTP 200 {\"ok\":true,\"engine_version\":\"6.8\",\"sites\":[\"hamburg\"],\"cpsat_time_s\":20.0}"
   },
   {
    "name": "page_hamburg",
