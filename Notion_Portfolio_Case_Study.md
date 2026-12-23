@@ -12,7 +12,7 @@
 
 **Try it:** [Hamburg control tower](https://artahmid03-source.github.io/portflow-simopt-mcp/tower/hamburg.html). Type a disruption into the copilot, for example "Take 4 quay cranes at Burchardkai offline for 24 hours".
 
-| −34% turnaround | 62% peak yard | every 4 h | ~2 s copilot |
+| −34% turnaround | 62% peak yard | every 4 h | copilot re-plans in seconds |
 |---|---|---|---|
 | Chattogram study, 3.04 → 2.01 days | from 95.5%, below the 80% cliff | live re-plan of Hamburg | server CP-SAT re-plan |
 
@@ -66,7 +66,7 @@ CP-SAT proposes a plan assuming the yard never slows the quay. The simulator mea
 - 109 automated tests plus browser tests in CI on every push, including Python/JavaScript parity for the yard ledger and a server copilot test.
 - A health workflow checks every source, the API and the pages after each run, restarts stale runs and opens a GitHub issue if a check fails twice.
 - Byte-reproducible snapshot pipeline, re-run and diffed in CI.
-- Crane limit rewritten as a cumulative constraint: 80 s → 24 s with the same optima; cached yard simulations make a copilot command on a free host answer in about 2 seconds.
+- Crane limit rewritten as a cumulative constraint: 80 s → 24 s with the same optima; cached yard simulations let most copilot commands on a free host answer in a few seconds (4 s on 23 Dec; up to a minute for the first after new data).
 
 ## Limitations
 

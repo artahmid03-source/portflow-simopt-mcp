@@ -1,5 +1,10 @@
 # Changelog
 
+## 6.8.1 · 23 Dec 2026 · Screenshots, and a flicker after copilot commands
+
+- README screenshots retaken with v6.8; new picture of the page during an AIS outage.
+- For one frame after a copilot command the tide lamp could read "NaN"; fixed.
+
 ## 6.8.0 · 23 Dec 2026 · Silent AIS feed, missing quay, and plans that no longer fail
 
 - **Silent feed.** AISStream sent nothing from Hamburg for 27 hours in all on 19-20 Dec, and for some hours on 22 and 23 Dec, while the collector ran on time without errors. `sites/ais_feed.py` detects this; the health check has a new `ais_feed` check (notice at once, failure and an alert issue after 3 h, at most one reminder every 12 h), a plan made on old positions is no longer "ok", and the page shows when ships were last heard, with a banner while the feed is silent.

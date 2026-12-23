@@ -19,6 +19,8 @@ The method was first built and validated on **Chattogram's New Mooring Container
 > **Live:** [Hamburg control tower](https://artahmid03-source.github.io/portflow-simopt-mcp/tower/hamburg.html) · [Hamburg live AIS and tide forecast](https://artahmid03-source.github.io/portflow-simopt-mcp/) · **Design file:** [Figma](https://www.figma.com/design/u2uDIWNSOxIM0IFEvztXZ8)
 >
 > ![Hamburg control tower on live data](docs/screenshots/hamburg_tower.png)
+>
+> *v6.8 on the live inputs of 23 Dec 2026, 07:52 UTC.*
 
 | | |
 |---|---|
@@ -26,6 +28,10 @@ The method was first built and validated on **Chattogram's New Mooring Container
 | **Copilot.** A typed crane outage re-planned by the CP-SAT engine on the server; the log shows each Benders iteration. | **Phone.** The same tower at phone width. |
 | ![Yard ledger](docs/screenshots/hamburg_yard_ledger.png) | ![Berth plan](docs/screenshots/hamburg_berth_plan.png) |
 | **Yard ledger.** Each terminal's yard carried hour by hour across the whole plan, with the 80% line above which yard cranes slow sharply. | **Berth plan.** Quay position against time per terminal, with the Elbe tide. |
+
+| ![The page during an AIS outage](docs/screenshots/hamburg_ais_outage.png) |
+|---|
+| **When the ship feed goes silent.** The live page on 23 Dec 2026, 13:50 UTC: AISStream had sent nothing from Hamburg for six hours. The lamps and the banner say so. |
 
 ![Queue table with cost, just-in-time advice, tide risk and the reason each ship waits](docs/screenshots/hamburg_queue_table.png)
 
@@ -36,6 +42,8 @@ The method was first built and validated on **Chattogram's New Mooring Container
 | Hamburg, 15 Nov 14:30 UTC | 11 | 1.42 → **1.22 days**, wait before the Elbe 75 → 30 h | the port's own list added five ships |
 | Hamburg, 16 Nov 18:56 UTC | 13 | 1.15 → 1.15 days; peak yard 81% → **58%**; queue cost 584k → 576k USD | a light day: the gain is in the yard, not in waiting |
 | Hamburg, 24 Nov 08:09 UTC | 14 | 1.18 → **1.08 days**, waiting before the Elbe 65 → 31 h, queue cost 497k → 467k USD | 11 ships alongside at the start (kept between sparse AIS reports since v6.6) |
+| Hamburg, 23 Dec 07:52 UTC (v6.8, pictured) | 13 | 1.32 → 1.31 days, waiting 32 → 29 h; peak yard 81% → **58%** | a light morning; ships already alongside leave at times learned from observed stays |
+| Hamburg, 23 Dec 12:31 UTC (v6.8) | 13 | 1.63 → **1.44 days**, waiting 131 → 78 h, queue cost 929k → 749k USD | planned on ship positions 4.6 h old (AIS outage) |
 
 The Chattogram snapshot study below (13 Nov 2026, one-off, with stated assumptions) is where the method was first validated.
 
