@@ -374,3 +374,15 @@
 {"t":"2026-12-23T04:19:50Z","mmsi":218321000,"imo":9429560,"name":"FAIRPLAY-38","type":52,"len":33,"beam":13,"draught":6.1,"dest":"ETV GERMAN BIGHT","eta_utc":"2026-12-09T08:00Z","bound":false,"src":"near"}
 {"t":"2026-12-23T04:21:21Z","mmsi":211710650,"imo":9763253,"name":"FAIRPLAY-94","type":52,"len":24,"beam":11,"draught":5.5,"dest":"HAMBURG","eta_utc":"2026-12-06T11:30Z","bound":false,"src":"near"}
 {"t":"2026-12-23T04:22:21Z","mmsi":538071095,"imo":1010222,"name":"LUNA","type":37,"len":114,"beam":20,"draught":5.6,"dest":"HAMBURG","eta_utc":"2027-01-11T23:00Z","bound":false,"src":"near"}
+{"t":"2026-12-23T04:24:06Z","mmsi":271042638,"imo":9569750,"name":"NURI BEY","type":70,"len":229,"beam":32,"draught":14.5,"dest":"DE HAM","eta_utc":"2026-12-19T12:00Z","bound":true,"src":"near"}
+{"t":"2026-12-23T04:24:28Z","mmsi":253678000,"imo":9327205,"name":"TROY","type":80,"len":93,"beam":14,"draught":4.7,"dest":"DEHAM>FRPJE","eta_utc":"2026-12-25T06:00Z","bound":false,"src":"near"}
+{"t":"2026-12-23T04:25:50Z","mmsi":211349680,"imo":0,"name":"TAUCHER 16","type":70,"len":16,"beam":5,"draught":1.3,"dest":"WILHELMSHAVEN","eta_utc":"2027-09-29T01:00Z","bound":false,"src":"near"}
+{"t":"2026-12-23T04:26:04Z","mmsi":211333700,"imo":9212345,"name":"FINJA","type":81,"len":68,"beam":12,"draught":3.2,"dest":"DEHAM","eta_utc":null,"bound":false,"src":"near"}
+{"t":"2026-12-23T04:32:23Z","mmsi":255804860,"imo":9976965,"name":"BG RED","type":70,"len":170,"beam":27,"draught":7.4,"dest":"PLGDY VIA KIEL","eta_utc":"2026-12-24T22:00Z","bound":false,"src":"near"}
+{"t":"2026-12-23T04:33:11Z","mmsi":211168930,"imo":0,"name":"WS35","type":99,"len":18,"beam":5,"draught":1.6,"dest":"HAMBURG","eta_utc":null,"bound":false,"src":"near"}
+{"t":"2026-12-23T04:33:24Z","mmsi":211781030,"imo":0,"name":"MARPOL-TAXI","type":80,"len":29,"beam":6,"draught":0,"dest":"","eta_utc":"2027-02-24T10:50Z","bound":false,"src":"near"}
+{"t":"2026-12-23T04:27:47Z","mmsi":305279000,"imo":9387310,"name":"ROVA STONES","type":70,"len":89,"beam":13,"draught":5.7,"dest":"DEWVN","eta_utc":"2026-12-23T06:00Z","bound":false,"src":"near"}
+{"t":"2026-12-23T04:27:57Z","mmsi":211888200,"imo":0,"name":"MICHAEL DEYMANN","type":80,"len":110,"beam":14,"draught":2,"dest":"HAMBURG","eta_utc":"2027-08-02T00:35Z","bound":false,"src":"near"}
+{"t":"2026-12-23T04:32:21Z","mmsi":211518740,"imo":0,"name":"SCHUB 2636","type":79,"len":158,"beam":10,"draught":2.1,"dest":"HAMBUR.","eta_utc":"2027-05-11T19:56Z","bound":false,"src":"near"}
+{"t":"2026-12-23T04:32:39Z","mmsi":211876190,"imo":9280110,"name":"CAPELLA","type":89,"len":69,"beam":10,"draught":0,"dest":"DEWVN","eta_utc":"2026-12-23T15:00Z","bound":false,"src":"near"}
+{"t":"2026-12-23T04:36:00Z","mmsi":244690311,"imo":0,"name":"SYNTHESE 16","type":80,"len":88,"beam":10,"draught":0,"dest":"DECGN03900DOCKX06991","eta_utc":"2027-09-07T17:00Z","bound":false,"src":"near"}
