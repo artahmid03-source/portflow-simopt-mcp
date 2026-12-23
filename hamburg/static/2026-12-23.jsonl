@@ -426,3 +426,23 @@
 {"t":"2026-12-23T04:57:18Z","mmsi":257344000,"imo":9780354,"name":"HOEGH ESPERANZA","type":80,"len":294,"beam":46,"draught":9.3,"dest":"FOR ORDER","eta_utc":"2027-04-10T17:00Z","bound":false,"src":"near"}
 {"t":"2026-12-23T04:58:51Z","mmsi":211505940,"imo":0,"name":"WERRA","type":79,"len":85,"beam":10,"draught":2.8,"dest":"HAMBURG","eta_utc":null,"bound":false,"src":"near"}
 {"t":"2026-12-23T04:53:38Z","mmsi":563291100,"imo":9937311,"name":"ONE ORINOCO","type":73,"len":330,"beam":48,"draught":12.5,"dest":"NLRTM>>DEHAM","eta_utc":"2026-12-23T04:50Z","bound":true,"src":"feeder"}
+{"t":"2026-12-23T05:07:37Z","mmsi":245709000,"imo":7737690,"name":"IJSSELDELTA","type":33,"len":99,"beam":15,"draught":4,"dest":"DEHAM","eta_utc":"2027-11-06T08:00Z","bound":false,"src":"near"}
+{"t":"2026-12-23T05:01:57Z","mmsi":211618730,"imo":0,"name":"OHRE","type":79,"len":80,"beam":8,"draught":0.3,"dest":"HAMBURG BILLE","eta_utc":null,"bound":false,"src":"near"}
+{"t":"2026-12-23T05:07:57Z","mmsi":218028060,"imo":9597355,"name":"VB SPIRIT","type":52,"len":24,"beam":12,"draught":5.8,"dest":"DEHAM","eta_utc":"2026-12-11T03:30Z","bound":false,"src":"near"}
+{"t":"2026-12-23T05:08:20Z","mmsi":211518740,"imo":0,"name":"SCHUB 2636","type":79,"len":158,"beam":10,"draught":2.1,"dest":"HAMBUR.","eta_utc":null,"bound":false,"src":"near"}
+{"t":"2026-12-23T05:08:29Z","mmsi":440348000,"imo":9863314,"name":"HMM DUBLIN","type":70,"len":400,"beam":61,"draught":12.6,"dest":"BEANR > DEHAM","eta_utc":"2026-12-21T16:00Z","bound":true,"src":"near"}
+{"t":"2026-12-23T05:08:59Z","mmsi":310750000,"imo":9253741,"name":"MONTREAL EXPRESS","type":70,"len":294,"beam":32,"draught":10.7,"dest":"CAMTR","eta_utc":"2027-01-12T05:00Z","bound":false,"src":"near"}
+{"t":"2026-12-23T05:03:04Z","mmsi":210340000,"imo":9909247,"name":"ARABELLA","type":80,"len":110,"beam":18,"draught":5.2,"dest":"ROTTERDAM","eta_utc":"2026-12-24T06:00Z","bound":false,"src":"near"}
+{"t":"2026-12-23T05:12:08Z","mmsi":305654000,"imo":9328649,"name":"ALEXANDER B","type":74,"len":155,"beam":25,"draught":8.6,"dest":"DEBRV","eta_utc":"2026-12-23T13:00Z","bound":false,"src":"near"}
+{"t":"2026-12-23T05:09:51Z","mmsi":305279000,"imo":9387310,"name":"ROVA STONES","type":70,"len":89,"beam":13,"draught":5.6,"dest":"DEWVN","eta_utc":"2026-12-23T06:00Z","bound":false,"src":"near"}
+{"t":"2026-12-23T05:11:41Z","mmsi":352986146,"imo":9893890,"name":"EVER ACE","type":74,"len":400,"beam":62,"draught":11.5,"dest":"GBFXT > DEHAM","eta_utc":null,"bound":true,"src":"near"}
+{"t":"2026-12-23T05:11:51Z","mmsi":255915799,"imo":9541681,"name":"FAIRPLAY X","type":52,"len":25,"beam":12,"draught":5.4,"dest":"DEHAM","eta_utc":"2026-12-21T23:59Z","bound":false,"src":"near"}
+{"t":"2026-12-23T05:12:11Z","mmsi":211596250,"imo":0,"name":"CHICAGO","type":52,"len":28,"beam":10,"draught":2.6,"dest":"HAMBURG","eta_utc":"2027-08-21T00:00Z","bound":false,"src":"near"}
+{"t":"2026-12-23T05:12:28Z","mmsi":218172000,"imo":9510747,"name":"KUGELBAKE","type":70,"len":80,"beam":19,"draught":2.8,"dest":"DENHA","eta_utc":"2026-12-23T05:30Z","bound":false,"src":"near"}
+{"t":"2026-12-23T05:07:01Z","mmsi":211217890,"imo":1093614,"name":"FAIRPLAY-99","type":52,"len":25,"beam":13,"draught":6.2,"dest":"DEHAM","eta_utc":null,"bound":false,"src":"near"}
+{"t":"2026-12-23T05:07:05Z","mmsi":211180810,"imo":0,"name":"ATTILA","type":90,"len":38,"beam":15,"draught":0,"dest":"HAMBURG","eta_utc":null,"bound":false,"src":"near"}
+{"t":"2026-12-23T05:07:28Z","mmsi":352006210,"imo":1078884,"name":"ASP MAPLE","type":80,"len":183,"beam":32,"draught":8.2,"dest":"AMSTERDAM NL","eta_utc":"2026-12-24T12:00Z","bound":false,"src":"near"}
+{"t":"2026-12-23T05:07:51Z","mmsi":255916486,"imo":9462794,"name":"ELBSPRING","type":71,"len":169,"beam":27,"draught":9.7,"dest":"DEHAM","eta_utc":null,"bound":true,"src":"near"}
+{"t":"2026-12-23T05:10:49Z","mmsi":211505940,"imo":0,"name":"WERRA","type":79,"len":85,"beam":10,"draught":2.8,"dest":"HAMBURG","eta_utc":"2027-10-19T16:00Z","bound":false,"src":"near"}
+{"t":"2026-12-23T05:13:05Z","mmsi":211711370,"imo":5046281,"name":"BLEICHEN","type":79,"len":93,"beam":12,"draught":4.4,"dest":"DEHAM","eta_utc":null,"bound":false,"src":"near"}
+{"t":"2026-12-23T05:05:05Z","mmsi":563291100,"imo":9937311,"name":"ONE ORINOCO","type":73,"len":330,"beam":48,"draught":12.5,"dest":"NLRTM>>DEHAM","eta_utc":"2026-12-23T22:00Z","bound":true,"src":"feeder"}
