@@ -388,7 +388,7 @@ def hours_left(stays: Dict[int, List[float]], loa: float, elapsed_h: float, mode
     if loa >= STAY_CLASSES[0] and len(stays.get(stay_class(loa), [])) >= MIN_STAYS and len(longer) >= 4:
         return float(longer[len(longer) // 2] - elapsed_h), f"median of {len(longer)} observed stays of ships this size that lasted longer than {elapsed_h:.0f} h"
     left = model_total_h - elapsed_h
-    return (left, "crane work estimate") if left > 0 else (0.25 * elapsed_h, f"already {elapsed_h:.0f} h alongside, longer than nearly all observed stays")
+    return (left, "crane work estimate") if left > 0 else (0.25 * elapsed_h, f"already {elapsed_h:.0f} h alongside, longer than expected; a quarter of that time added")
 
 
 def berthed_unseen(site: Path, now: datetime, heard: datetime) -> Dict[str, Dict[str, Any]]:
