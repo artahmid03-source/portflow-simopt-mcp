@@ -37,7 +37,7 @@ An optimiser that sees only the first two plans too many cranes into a yard that
 | Coupling | Logic-based Benders decomposition | One slowdown cut per crane mode and ship size; the master's objective is a lower bound that rises to the optimum |
 | Yard across days | Yard ledger | Hour-by-hour yard level over the whole plan, fed back into the planner until it settles |
 | Live data | Ingestion pipeline | AIS collector, the Port of Hamburg's expected-vessel list, Elbe gauge tide forecasts, wind |
-| Learning | Backtest and ridge regression | Every plan compared with AIS moorings; a cross-validated arrival-time correction used only once it beats declared ETAs |
+| Learning | Backtest and ridge regression | Every plan compared with AIS moorings; berth departures learned from observed stays (400 m class: error 28 → 21 h on held-out times); a learned arrival-time correction was tested on 654 ETAs and is switched off because it gained only 2% |
 | Service | GitHub Actions, Render | Re-plan every 4 hours; a planning API for the copilot; a health workflow with restarts and issue alerts; an MCP server with 13 tools |
 | Interface | React, Leaflet | A control tower on a real map, berth Gantt with tide, yard ledger, cost and tide-risk columns, a "why it waits" line per ship |
 

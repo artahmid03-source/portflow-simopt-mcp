@@ -80,3 +80,38 @@ def test_alert_needs_two_failing_checks_in_a_row_and_closes_when_clear(tmp_path)
     assert health.alert(bad, {"overall": "fail"}, g2) == "updated issue #7"
     good = health.check(_store(tmp_path / "g"), NOW, net=OK_NET)
     assert health.alert(good, {"overall": "fail"}, g2) == "closed 1 issue(s)"
+
+
+def _silent(tmp: Path, hours: float) -> Path:
+    s = _store(tmp)
+    rows = [{"t_end": (NOW - timedelta(hours=hours)).isoformat(), "near_msgs": 1800, "errors": []}] + \
+           [{"t_end": (NOW - timedelta(hours=h)).isoformat(), "near_msgs": 0, "tracked_total": 100, "errors": []} for h in (hours / 2, 0.1)]
+    (s / "hamburg" / "runs.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
+    return s
+
+
+def test_a_silent_ais_feed_is_a_notice_then_a_failure(tmp_path):
+    """The collector connects and runs on time but hears nothing near Hamburg (19-23 Dec 2026)."""
+    st = health.check(_silent(tmp_path / "a", 1.0), NOW, net=OK_NET)
+    assert _state(st, "collector") == "ok" and _state(st, "ais_feed") == "warn"
+    st = health.check(_silent(tmp_path / "b", 5.0), NOW, net=OK_NET)
+    c = next(c for c in st["checks"] if c["name"] == "ais_feed")
+    assert c["state"] == "fail" and c["silent"] and c["age_h"] == 5.0 and st["overall"] == "fail"
+    assert health.heal(st, None, NOW, FakeGh()) == []                      # restarting the collector would not help
+
+
+def test_a_fresh_plan_on_old_positions_is_not_ok(tmp_path):
+    s = _silent(tmp_path, 5.0)
+    t = json.loads((s / "hamburg" / "tower.json").read_text())
+    t["live"]["ais_feed"] = {"silent": True, "last_heard_utc": "2026-11-24T03:00Z", "silent_h": 5.0}
+    (s / "hamburg" / "tower.json").write_text(json.dumps(t))
+    assert _state(health.check(s, NOW, net=OK_NET), "plan_hamburg") == "warn"
+
+
+def test_open_alert_is_not_repeated_after_every_run(tmp_path):
+    bad = health.check(_silent(tmp_path, 5.0), NOW, net=OK_NET)
+    g = FakeGh(issues=[{"number": 7, "title": "PortFlow health alert: ais_feed"}])
+    recent = {"overall": "fail", "last_alert": (NOW - timedelta(hours=1)).isoformat()}
+    assert "next reminder" in health.alert(bad, recent, g) and not any(c[:2] == ("issue", "comment") for c in g.calls)
+    old = {"overall": "fail", "last_alert": (NOW - timedelta(hours=13)).isoformat()}
+    assert health.alert(bad, old, g) == "updated issue #7"

@@ -103,6 +103,29 @@ const send = async (page, text) => {
     assert.ok((await page.getAttribute('.pf-lamp[title*="port_list"]', 'title')).includes('9 h old'), 'lamp lists the notice'); n++;
     await page.close();
   }
+  // a silent AIS feed: the age of the ship positions is on the lamp and in a banner, and presumed ships are marked
+  {
+    const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
+    const errors = []; page.on('pageerror', (e) => errors.push(e.message));
+    await page.route(/tile\.openstreetmap|openseamap|fonts\.g/, (r) => r.abort());
+    const d = JSON.parse(fs.readFileSync(hamFile, 'utf8'));
+    d.live.ais_feed = { silent: true, last_heard_utc: '2026-12-23T07:51Z', silent_h: 4 };
+    d.live.fixed_occupants[0].presumed = true;
+    const s1 = { n: 20, mae_h: 6.9, bias_h: 5.4, p90_abs_h: 18.7, terminal_accuracy: 0.77 };
+    d.backtest = { ...(d.backtest || {}), plans_archived: 40, observed_calls: 300, plan: s1, port_list: s1, arrival_input: { port_list: s1, ais_eta: { n: 0 } }, plan_wait_mean_h: 7, resolution_note: '' };
+    const status = { checked_utc: '2026-12-23T12:00:00+00:00', overall: 'fail', checks: [{ name: 'ais_feed', state: 'fail', detail: 'silent', silent: true, last_heard_utc: '2026-12-23T07:51Z' }] };
+    await page.route(/raw\.githubusercontent\.com/, (r) => r.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' },
+      body: JSON.stringify(/status\.json/.test(r.request().url()) ? status : d) }));
+    await page.goto('file://' + path.join(docs, 'hamburg.html') + '?api=off');
+    await page.waitForSelector('.pf-silent', { timeout: 20000 }); await page.waitForTimeout(1200);
+    assert.ok((await page.textContent('.pf-lamps')).includes('NO AIS SINCE 12-23 07:51Z'), 'silent-feed lamp'); n++;
+    const b = await page.textContent('.pf-silent');
+    assert.ok(b.includes('sent nothing from Hamburg since 2026-12-23 07:51') && b.includes('1 ship is presumed alongside'), `silent-feed banner: ${b}`); n++;
+    assert.ok((await page.textContent('body')).includes('The plan is a proposal, not a forecast'), 'plan-against-reality note'); n++;
+    assert.deepStrictEqual(errors, [], 'no page errors'); n++;
+    if (process.env.SHOT) await page.screenshot({ path: process.env.SHOT });
+    await page.close();
+  }
   await browser.close();
   console.log(`OK: tower pages passed (${n} checks)`);
 })().catch((e) => { console.error(e); process.exit(1); });

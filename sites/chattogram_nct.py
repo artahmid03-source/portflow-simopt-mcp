@@ -250,7 +250,11 @@ def solve_nct_plan(
         vv[v["id"]] = dict(v=v, b=b_start, ts=t_start, done=t_done, td=t_depart, qc=qc, wait=wait, hold=hold)
 
     model.AddNoOverlap2D(xs, ys)
-    model.AddCumulative(transits, [1] * len(transits), K)
+    # the ships already alongside leave at fixed, estimated hours: if those alone exceed the pilot sets, that is a flaw of
+    # the estimates, not a reason for having no plan at all
+    rels = [int(o["release_hr"]) for o in live.get("fixed_occupants", [])]
+    K_eff = max([K] + [sum(1 for x in rels if h - T < x <= h) for h in rels])
+    model.AddCumulative(transits, [1] * len(transits), K_eff)
     if fcfs:                                   # baseline rule: berth strictly in order of arrival
         order = sorted(vessels, key=lambda x: (x["eta"], x["id"]))
         for a, b in zip(order, order[1:]):

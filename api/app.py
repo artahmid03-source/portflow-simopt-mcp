@@ -37,7 +37,7 @@ _cache: Dict[str, Tuple[float, Dict[str, Any]]] = {}
 _sims: Dict[str, Dict[str, Any]] = {}          # per site and data version: yard simulations already run (see run_nct_benders)
 REPS = int(os.environ.get("PORTFLOW_API_REPS", "4"))
 _busy = threading.Semaphore(int(os.environ.get("PORTFLOW_API_JOBS", "1")))
-VERSION = "6.7"
+VERSION = "6.8"
 
 
 def rules_for(site: str):

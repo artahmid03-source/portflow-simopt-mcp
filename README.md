@@ -384,7 +384,7 @@ A review of the running system and of the literature (16 Nov 2026) found two dat
 - **Yard simulation per ship size.** The discharge wave is now sized to the ship (500, 1,000, 2,000 or 3,000 boxes by size class) instead of always 750, gate pickups scale with it, and a yard full for 48 h sends boxes to overflow instead of stalling the simulation. Cuts are keyed by crane mode and size class.
 
 **Plan against reality**
-- Every plan is archived (`<site>/plans/DATE` + `Thh.json`; since v6.5 a new plan every 4 hours, and the backtest scores the first plan of each day). `run_backtest.py` matches each planned ship with the time AIS first saw it moored at a container quay, and reports the mean and 90th-percentile error, the bias and how often the terminal was right, for PortFlow's plan and for the port's own list. Once 12 calls are matched, the arrival-error model used for the tide-window risk is fitted from them. The page shows the table.
+- Every plan is archived (`<site>/plans/DATE` + `Thh.json`; since v6.5 a new plan every 4 hours, and the backtest scores the first plan of each day). `run_backtest.py` matches each planned ship with the time AIS first saw it moored at a container quay, and reports the mean and 90th-percentile error, the bias and how often the terminal was right, for PortFlow's plan and for the port's own list. Once 12 calls are matched, the arrival-error model used for the tide-window risk is fitted from them. The page shows the table. Since v6.8 the arrival times a plan starts from are scored separately from the waiting it adds, because the plan is a proposal the port does not follow: on 30 days to 23 Dec 2026, arrival times from the port's list were off by 5.5 h on average (median 2.3 h), those from the ship's own AIS ETA by 20 h, and the plan with its berth waits by 10.8 h.
 
 **Faster**
 - The crane limit is now a cumulative constraint over one optional working interval per crane option, instead of a yes/no variable per ship and hour. The Chattogram snapshot pipeline went from about 80 s to 24 s with the same optimal objective in every case (one alternative optimum for the plan-only case).
@@ -403,7 +403,14 @@ A review of the running system and of the literature (16 Nov 2026) found two dat
 
 **Yard ledger.** See *Benders loop and why it converges* above. The page draws the ledger for the plan on screen (per terminal at Hamburg) with the 80% line, and the "Why it waits" column says, per ship, whether it waits for the tide gate, for quay space, cranes or passage slots, and whether it is held after cargo for the outbound tide. Python and the page compute both identically; CI checks it.
 
-**Learned arrival times.** The collector now logs every ETA a ship declares on AIS with the time it was heard (`<site>/eta_log.jsonl`). `run_eta_model.py` (daily) matches each logged ETA with the call AIS later saw and fits a small ridge regression of the error on lead time, lead time squared and ship length, with 5-fold cross-validation. The Hamburg plan applies the correction only when the model has at least 20 matched calls and beats the declared ETAs by 10% or more out of sample; until then the ship's basis says "ETA declared on AIS", and afterwards it states the correction and the error before and after.
+**Learned arrival times.** The collector now logs every ETA a ship declares on AIS with the time it was heard (`<site>/eta_log.jsonl`). `run_eta_model.py` (daily) matches each logged ETA with the call AIS later saw and fits a small ridge regression of the error on lead time, lead time squared and ship length, with 5-fold cross-validation. The Hamburg plan applies the correction only when the model has at least 20 matched calls and beats the declared ETAs by 10% or more out of sample; until then the ship's basis says "ETA declared on AIS", and afterwards it states the correction and the error before and after. *Status, 23 Dec 2026: off. It looked useful on the first 47-100 matched ETAs, but on 654 it lowers the cross-validated error only from 11.2 h to 11.0 h.*
+
+## v6.8: what five weeks of data corrected
+
+- **A quay was missing.** 43 container ships moored on Burchardkai's Elbe front, which the terminal outline had not suggested; it replaces a segment no ship ever used.
+- **Departures are learned from observed stays.** Moored ships of 200 m and over are expected to stay as long as similar ships did in the last three weeks. Ships of 330 m and over: mean error 27.9 → 21.0 h on held-out plan times.
+- **Fewer failed plans.** In a replay of 36 plan times, runs without any plan fell from 16 to 1.
+- **Still optimistic.** Work times of *inbound* ships come from estimated box counts: about 48 h for a 400 m ship, against about 77 h observed.
 
 ## Keeping it running: health checks, self-healing and alerts
 
@@ -411,6 +418,7 @@ The live system has five moving parts (the AIS collector, the 4-hourly planning 
 
 | What can go wrong | What happens now |
 |---|---|
+| AIS goes silent for Hamburg although the connection works | Since v6.8 the health check reports it at once and raises an alert after 3 h; the page shows when ships were last heard; ships the port's list had due meanwhile are presumed alongside and marked so. |
 | A data source is down (port list, tide gauges, wind, carrier schedule) | Each input step may fail on its own; the plan uses the last good copy, and the health check reports the age of each source. |
 | AISStream times out a connection | The three connections start a few seconds apart, wait 30 s for the handshake and retry with jittered backoff; time offline is logged per run. |
 | GitHub skips scheduled runs | Since v6.7.2 each run starts the next one when it ends (`tools/chain.py`): another 12-minute collection, or the planning run when the plan is 3 h 45 min old. It never starts a second run while one is waiting and never after a run that failed within 5 minutes. The cron schedules and the health check (which restarts a collector more than 90 minutes stale or a plan more than 5 hours stale) are the backup if the chain stops. The repository variable `PORTFLOW_CHAIN=off` switches the chain off. |

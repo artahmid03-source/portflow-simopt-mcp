@@ -141,6 +141,9 @@ def plan_site(site: str, live: Dict[str, Any], cfg: Dict[str, Any], rules: Any, 
     reefer = eng._simulate_reefer_block(cfg["reefer_plugs"], seed=99)
 
     optimised = run(sim_replications=reps, hint=previous_hint(store, site, live))
+    if not optimised.get("schedule") and hasattr(rules, "relax_moored_meeting"):
+        live = rules.relax_moored_meeting(live)          # `run` reads this name, so every later run and the page use the same input
+        optimised = run(sim_replications=reps, hint=previous_hint(store, site, live))
     baseline = run(icd_ratio=0.0, fcfs=True, force_max_cranes=True, sim_replications=reps)
     baseline_rule = "arrival order, every crane each ship can take, no off-dock evacuation"
     if not baseline.get("kpis"):                      # strict FCFS with all cranes may not fit the horizon on a tight tide
@@ -166,7 +169,7 @@ def plan_site(site: str, live: Dict[str, Any], cfg: Dict[str, Any], rules: Any, 
     draught_check: list = []
 
     payload: Dict[str, Any] = {
-        "status": "ok" if optimised.get("schedule") else "no_plan", "site_kind": site, "engine_version": "6.7",
+        "status": "ok" if optimised.get("schedule") else "no_plan", "site_kind": site, "engine_version": "6.8",
         "site": "Port of Hamburg container terminals",
         "generated_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "config": {k: (list(v) if isinstance(v, tuple) else v) for k, v in cfg.items()}, "live": live, "tide_hourly": nct.tide_curve(live, H),
@@ -185,7 +188,7 @@ def plan_site(site: str, live: Dict[str, Any], cfg: Dict[str, Any], rules: Any, 
     bt = None
     if store is not None and (store / site / "backtest.json").exists():
         bt = json.loads((store / site / "backtest.json").read_text())
-        payload["backtest"] = {k: bt.get(k) for k in ("generated_utc", "window_days", "plans_archived", "observed_calls", "plan", "port_list", "eta_sigma_fit", "resolution_note")}
+        payload["backtest"] = {k: bt.get(k) for k in ("generated_utc", "window_days", "plans_archived", "observed_calls", "plan", "port_list", "arrival_input", "plan_wait_mean_h", "eta_sigma_fit", "resolution_note")}
     tide = nct.tide_curve(live, H)
     gates = {v["id"]: rules.gate_windows(live, tide, dict(v, eta=-cfg["transit_hrs"]), H, cfg["transit_hrs"])[0] for v in vs}
     dist = distances_nm(site, live)

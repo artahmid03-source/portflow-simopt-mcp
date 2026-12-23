@@ -7,7 +7,7 @@ terminal, and when it left. It does the same for the port's own expected-vessel 
     python run_backtest.py --store store         # -> <store>/hamburg/backtest.json
 
 Resolution: the collector logs a moored ship again only when it moves or every 6 hours, and GitHub runs the
-collector every 1-7 hours, so observed times are good to a few hours. The report states this.
+collector every 1-7 hours until 3 Dec 2026 (every 12 minutes since), so early times are good to a few hours. The report states this.
 """
 from __future__ import annotations
 
@@ -78,7 +78,7 @@ def summarise(recs: List[Dict[str, Any]]) -> Dict[str, Any]:
         return {"n": 0}
     e = np.array([r["berth_err_h"] for r in recs], dtype=float)
     out = {"n": len(recs), "mae_h": round(float(np.mean(np.abs(e))), 1), "bias_h": round(float(np.mean(e)), 1),
-           "p90_abs_h": round(float(np.percentile(np.abs(e), 90)), 1),
+           "median_abs_h": round(float(np.median(np.abs(e))), 1), "p90_abs_h": round(float(np.percentile(np.abs(e), 90)), 1),
            "terminal_accuracy": round(float(np.mean([r["terminal_ok"] for r in recs if r["terminal_ok"] is not None] or [np.nan])), 2)}
     dep = [r["depart_err_h"] for r in recs if r.get("depart_err_h") is not None]
     if dep:
@@ -93,7 +93,9 @@ def fit_sigma(recs: List[Dict[str, Any]]) -> Optional[Dict[str, float]]:
     x = np.array([r["lead_h"] for r in recs], dtype=float)
     y = np.abs(np.array([r["berth_err_h"] for r in recs], dtype=float)) * 1.2533   # mean |N(0,s)| = 0.798 s
     b, a = np.polyfit(x, y, 1)
-    return {"a": round(max(float(a), 0.5), 2), "b": round(max(float(b), 0.0), 3), "n": len(recs), "basis": "fitted to plan-vs-AIS berthing errors"}
+    if b < 0:                                    # no growth with lead time in the data: use the average error
+        a, b = float(np.mean(y)), 0.0
+    return {"a": round(max(float(a), 0.5), 2), "b": round(max(float(b), 0.0), 3), "n": len(recs), "basis": "fitted to the arrival times used in the plans against AIS moorings"}
 
 
 def run(store: Path, now: Optional[datetime] = None) -> Dict[str, Any]:
@@ -113,6 +115,9 @@ def run(store: Path, now: Optional[datetime] = None) -> Dict[str, Any]:
         if s.get("name"):
             by_name[hh._norm(s["name"])] = m
     plan_recs, hvcc_recs = [], []
+    arrivals: Dict[str, List[Dict[str, Any]]] = {"port_list": [], "ais_eta": []}
+    waits: List[float] = []
+    T = hh.HAM["transit_hrs"]
     for p in scored:
         doc = json.loads(p.read_text())
         made = _utc(doc["generated_utc"])
@@ -126,6 +131,14 @@ def run(store: Path, now: Optional[datetime] = None) -> Dict[str, Any]:
             c = _match(calls.get(m, []), planned, made=made)
             if not c:
                 continue
+            # A plan is a proposal: it can hold a ship back for a berth where the port brings it straight in. So the arrival
+            # time the plan started from is scored on its own, apart from the waiting the plan then adds.
+            if r.get("eta_utc"):
+                due = _utc(r["eta_utc"]) + timedelta(hours=T)
+                waits.append((planned - due).total_seconds() / 3600.0)
+                src = "port_list" if "expected-vessel list" in (r.get("terminal_basis") or "") else "ais_eta"
+                arrivals[src].append({"lead_h": round((due - made).total_seconds() / 3600.0, 1), "berth_err_h": round((_utc(c["alongside_utc"]) - due).total_seconds() / 3600.0, 1),
+                                      "terminal_ok": (r.get("terminal") == c["terminal"]) if r.get("terminal") else None})
             dep_err = None
             if c.get("left_utc") and r.get("depart_utc"):
                 dep_err = round((_utc(c["left_utc"]) - _utc(r["depart_utc"])).total_seconds() / 3600.0, 1)
@@ -159,8 +172,10 @@ def run(store: Path, now: Optional[datetime] = None) -> Dict[str, Any]:
                               "terminal_ok": e["terminal"] == c["terminal"]})
     doc = {"generated_utc": now.isoformat(timespec="seconds"), "window_days": 30, "plans_archived": len(plans), "expected_lists": len(exp),
            "observed_calls": sum(len(v) for v in calls.values()),
-           "resolution_note": "Observed times come from hourly-to-7-hourly AIS runs and 6-hourly heartbeats, so they are good to a few hours.",
-           "plan": summarise(plan_recs), "port_list": summarise(hvcc_recs), "eta_sigma_fit": fit_sigma(plan_recs),
+           "resolution_note": "Observed times come from AIS runs every 12 minutes since 3 Dec 2026 (before that every 1-7 hours), so early ones are good to a few hours.",
+           "plan": summarise(plan_recs), "port_list": summarise(hvcc_recs),
+           "arrival_input": {k: summarise(v) for k, v in arrivals.items()}, "plan_wait_mean_h": round(float(np.mean(waits)), 1) if waits else None,
+           "eta_sigma_fit": fit_sigma(arrivals["port_list"] + arrivals["ais_eta"]),
            "records": plan_recs[-200:], "port_list_records": hvcc_recs[-200:]}
     (site / "backtest.json").write_text(json.dumps(doc, separators=(",", ":"), ensure_ascii=False), encoding="utf-8")
     return doc
@@ -174,8 +189,8 @@ def main() -> int:
     md = (f"### Plan against reality (Hamburg, last {doc['window_days']} days)\n\n{doc['plans_archived']} plans archived, "
           f"{doc['observed_calls']} container-quay calls seen on AIS.\n\n| | Calls matched | Mean abs. error, alongside | Bias | 90th pct | Terminal right |\n"
           f"|---|---:|---:|---:|---:|---:|\n")
-    for k, lab in (("plan", "PortFlow plan"), ("port_list", "Port's expected-vessel list")):
-        s = doc[k]
+    for s, lab in ((doc["arrival_input"]["port_list"], "Arrival time used, from the port's list"), (doc["arrival_input"]["ais_eta"], "Arrival time used, from the ship's AIS ETA"),
+                   (doc["plan"], "PortFlow plan (adds berth waits)"), (doc["port_list"], "Port's expected-vessel list, last announcement")):
         md += f"| {lab} | {s['n']} | {s.get('mae_h', '—')} h | {s.get('bias_h', '—')} h | {s.get('p90_abs_h', '—')} h | {s.get('terminal_accuracy', '—')} |\n"
     print(md)
     if os.environ.get("GITHUB_STEP_SUMMARY"):

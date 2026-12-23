@@ -2,7 +2,7 @@
 PortFlow site model: the container terminals of the Port of Hamburg and the Lower Elbe.
 
 The same CP-SAT berth plan and Benders loop as Chattogram NCT (sites/chattogram_nct.py), with Hamburg's rules:
-  * five quay segments on four terminals (HHLA Burchardkai on two basins, Eurogate, HHLA Tollerort, HHLA Altenwerder),
+  * six quay segments on four terminals (HHLA Burchardkai on three water fronts, Eurogate, HHLA Tollerort, HHLA Altenwerder),
     their geometry taken from the OpenStreetMap terminal outlines, each terminal with its own quay-crane pool;
   * the Elbe fairway rule of the 2019-2022 deepening: a ship up to 13.80 m (13.10 m for the largest class) may sail
     at any state of tide; deeper ships ride the tide, up to 16.10 m inbound and 14.80 m outbound (15.40 / 14.10 m for
@@ -26,6 +26,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 import advice
+import ais_feed
 import chattogram_nct as nct
 
 UTC = timezone.utc
@@ -33,7 +34,11 @@ UTC = timezone.utc
 # Quay segments (lat, lon) along the water side of the OSM terminal polygons (Nominatim, read 16 Nov 2026).
 QUAY_GEOM: Dict[str, Dict[str, Any]] = {
     "CTB-W": {"terminal": "CTB", "name": "Burchardkai, Waltershofer Hafen", "line": [(53.5348, 9.9090), (53.5273, 9.9271)]},
-    "CTB-P": {"terminal": "CTB", "name": "Burchardkai, Parkhafen", "line": [(53.5259, 9.9291), (53.5276, 9.9312), (53.5301, 9.9316), (53.5327, 9.9310), (53.5355, 9.9295), (53.5367, 9.9282)]},
+# Burchardkai's Elbe front and its short west berth, placed from five weeks of AIS moorings (43 and 7 container ships,
+    # 15 Nov - 23 Dec 2026). They replace a "Parkhafen" segment read from the terminal outline, where no ship ever moored.
+    # With them Burchardkai measures 2,810 m; the port publishes 2,850 m.
+    "CTB-N": {"terminal": "CTB", "name": "Burchardkai, Elbe front", "line": [(53.5395, 9.9041), (53.5395, 9.9211)]},
+    "CTB-K": {"terminal": "CTB", "name": "Burchardkai, west berth", "line": [(53.5354, 9.9093), (53.5375, 9.9093)]},
     "CTH": {"terminal": "CTH", "name": "Eurogate Container Terminal Hamburg", "line": [(53.5247, 9.9268), (53.5352, 9.9007)]},
     "CTT": {"terminal": "CTT", "name": "Tollerort", "line": [(53.5284, 9.9536), (53.5349, 9.9504), (53.5388, 9.9472)]},
     "CTA": {"terminal": "CTA", "name": "Altenwerder", "line": [(53.4975, 9.9379), (53.5115, 9.9368)]},
@@ -46,7 +51,7 @@ AXIS_GAP_M = 200                                      # gap between segments on 
 # Fairway: Elbe-1 to Waltershof, and the approach legs inside the port (for the map)
 ELBE_ROUTE = [(54.00, 8.11), (53.93, 8.48), (53.89, 8.70), (53.89, 9.14), (53.80, 9.37), (53.70, 9.47), (53.63, 9.53),
               (53.575, 9.66), (53.556, 9.78), (53.545, 9.86), (53.541, 9.90)]
-APPROACH = {"CTB-W": [(53.536, 9.905)], "CTB-P": [(53.543, 9.928), (53.538, 9.934)], "CTH": [(53.536, 9.905)],
+APPROACH = {"CTB-W": [(53.536, 9.905)], "CTB-N": [(53.5412, 9.904)], "CTB-K": [(53.539, 9.903), (53.537, 9.907)], "CTH": [(53.536, 9.905)],
             "CTT": [(53.543, 9.935), (53.540, 9.958)], "CTA": [(53.543, 9.928), (53.530, 9.938), (53.515, 9.940)]}
 KM_SEA, KM_PORT = 755.0, 627.0                         # Elbe kilometre at Elbe-1 and at Waltershof
 BOX_KM = (636.0, 644.0)                                # passing box (Begegnungsbox) between Wedel and Blankenese, Elbe km (approximate)
@@ -105,6 +110,17 @@ def project(line: Sequence[Tuple[float, float]], p: Tuple[float, float]) -> Tupl
     return best
 
 
+def point_at(line: Sequence[Tuple[float, float]], s: float) -> Tuple[float, float]:
+    """The (lat, lon) point s metres along the quay line (the inverse of project)."""
+    for a, b in zip(line, line[1:]):
+        L = math.dist(_xy(a), _xy(b))
+        if s <= L:
+            u = max(0.0, s / L)
+            return round(a[0] + u * (b[0] - a[0]), 5), round(a[1] + u * (b[1] - a[1]), 5)
+        s -= L
+    return tuple(line[-1])
+
+
 def quays() -> Dict[str, Dict[str, Any]]:
     """Each segment's place on the planner's quay axis."""
     out, x = {}, 0
@@ -152,7 +168,8 @@ def meeting_rules(live: Dict[str, Any], vessels: List[Dict[str, Any]]) -> List[A
     """(inbound ship, outbound ship, allowed offsets) for every pair too wide to meet freely on the river."""
     T = HAM["transit_hrs"]
     beams = {v["id"]: float(v.get("beam") or 0) for v in vessels}
-    beams.update({o["name"]: float(o.get("beam_m") or 0) for o in live.get("fixed_occupants", []) if o["name"] not in beams})
+    if not live.get("moored_meeting_relaxed"):               # see relax_moored_meeting
+        beams.update({o["name"]: float(o.get("beam_m") or 0) for o in live.get("fixed_occupants", []) if o["name"] not in beams})
     out, box = [], box_deltas(T)
     for v in vessels:
         for b_id, bb in beams.items():
@@ -164,6 +181,13 @@ def meeting_rules(live: Dict[str, Any], vessels: List[Dict[str, Any]]) -> List[A
             elif cb > MEET_FREE_BEAM_M:
                 out.append((v["id"], b_id, box))
     return out
+
+
+def relax_moored_meeting(live: Dict[str, Any]) -> Dict[str, Any]:
+    """The live input without the passing rule against ships already alongside. Their departure times are estimates, held
+    fixed; when no plan fits around them, the estimates are at fault, and a pilot would simply shift such a departure."""
+    return {**live, "moored_meeting_relaxed": True, "what_is_not_live": live.get("what_is_not_live", "") +
+            " In this plan the rule on wide ships passing on the river is not applied to ships already alongside: their departure times are estimates, and no plan fitted around them."}
 
 
 # ----------------------------------------------------------------------------------------- ship figures
@@ -326,6 +350,80 @@ def eta_correction(model: Optional[Dict[str, Any]], lead_h: float, len_m: Option
     return round(min(max(y, lo), hi), 1)
 
 
+STAY_CLASSES = (200.0, 330.0)                          # ship length bounds (m): feeders, mid-size, large
+MIN_STAYS = 8
+
+
+def stay_class(loa: float) -> int:
+    return sum(1 for b in STAY_CLASSES if loa >= b)
+
+
+def observed_stays(hist: Dict[str, List[Dict[str, Any]]], length_of: Any) -> Dict[int, List[float]]:
+    """Completed berth stays (hours) seen on AIS, by ship-length class: first moored report to the first report under way.
+    Only gaps the collector really watched count: a stay whose end was seen more than 12 h after the last moored report is left out."""
+    out: Dict[int, List[float]] = {}
+    for m, rows in hist.items():
+        L = length_of(m)
+        if not L or L < 100:
+            continue
+        start = last = None
+        first_seen = _utc(rows[0]["t"])
+        for r in rows:
+            t, still = _utc(r["t"]), (r.get("sog") or 0) <= 0.6 and r.get("zone") == "PORT" and locate(r["lat"], r["lon"]) is not None
+            if still:
+                start, last = start or t, t
+            elif start and (r.get("sog") or 0) > 2.0:
+                if (t - last).total_seconds() <= 12 * 3600 and start > first_seen:      # the arrival itself was seen, not cut off
+                    out.setdefault(stay_class(L), []).append((t - start).total_seconds() / 3600.0)
+                start = last = None
+    return out
+
+
+def hours_left(stays: Dict[int, List[float]], loa: float, elapsed_h: float, model_total_h: float) -> Tuple[float, str]:
+    """Expected remaining stay of a ship that has been alongside for elapsed_h: the median over observed stays of its size
+    class that lasted longer than that. With too few of them, the crane-work estimate, and never less than a quarter of the
+    time already spent once that has run out (a ship overdue by a day does not leave within the hour)."""
+    longer = sorted(x for x in stays.get(stay_class(loa), []) if x > elapsed_h)
+    # feeders: on held-out days (4-21 Dec 2026) the crane-work estimate did better (5.2 h mean error against 6.2 h)
+    if loa >= STAY_CLASSES[0] and len(stays.get(stay_class(loa), [])) >= MIN_STAYS and len(longer) >= 4:
+        return float(longer[len(longer) // 2] - elapsed_h), f"median of {len(longer)} observed stays of ships this size that lasted longer than {elapsed_h:.0f} h"
+    left = model_total_h - elapsed_h
+    return (left, "crane work estimate") if left > 0 else (0.25 * elapsed_h, f"already {elapsed_h:.0f} h alongside, longer than nearly all observed stays")
+
+
+def berthed_unseen(site: Path, now: datetime, heard: datetime) -> Dict[str, Dict[str, Any]]:
+    """While the AIS feed is silent, nothing reports a ship coming alongside. The port's own lists do say when each ship
+    was due: the last announcement of every container ship due between the last AIS contact and now."""
+    last: Dict[str, Dict[str, Any]] = {}
+    for p in sorted((site / "expected").glob("20*.json")):
+        try:
+            made = datetime.strptime(p.stem, "%Y-%m-%dT%H%MZ").replace(tzinfo=UTC)
+        except ValueError:
+            continue
+        if not heard - timedelta(hours=36) <= made <= now:
+            continue
+        for e in json.loads(p.read_text(encoding="utf-8"))["ships"]:
+            if e.get("terminal") and ((e.get("length_m") or 0) >= 120 or (e.get("teu") or 0) >= 300):
+                last[_norm(e["name"])] = e                    # files are in time order: a later announcement replaces an earlier one
+    return {k: e for k, e in last.items() if heard - timedelta(hours=1) < _utc(e["time_utc"]) <= now}
+
+
+def free_berth(occupants: List[Dict[str, Any]], terminal: str, loa: float) -> Optional[Tuple[str, int]]:
+    """First free stretch at a terminal for a ship whose exact berth is not known: (quay segment, berth start on the axis)."""
+    L, gap = int(math.ceil(loa)), HAM["berth_gap_m"]
+    for qid, q in QUAYS.items():
+        if q["terminal"] != terminal:
+            continue
+        x = q["axis_lo"]
+        for o in sorted((o for o in occupants if o["quay"] == qid), key=lambda o: o["berth_start_m"]):
+            if x + L + gap <= o["berth_start_m"]:
+                break
+            x = max(x, o["berth_start_m"] + int(math.ceil(o["loa_m"])) + gap)
+        if x + L <= q["axis_hi"]:
+            return qid, x
+    return None
+
+
 def build_live(store: Path, now: Optional[datetime] = None, max_ships: int = 14) -> Dict[str, Any]:
     """Live input for the Hamburg plan from the collector store and the daily gauge forecast (store/hamburg/latest.json)."""
     now = now or datetime.now(UTC)
@@ -351,6 +449,7 @@ def build_live(store: Path, now: Optional[datetime] = None, max_ships: int = 14)
                 "beam": s.get("beam"), "draught": t.get("draught"), "dest": t.get("dest"), "eta_utc": t.get("eta_utc")}
 
     occupants, vessels, excluded, used = [], [], [], set()
+    stays = observed_stays(hist, lambda m: (ships.get(m) or {}).get("len") or (tracked.get(m) or {}).get("len"))
     recent_call: Dict[str, str] = {}                         # moored at a container quay in the last 48 h, estimated to have sailed
     for m, rows in hist.items():                              # ships moored at a container quay now
         last = rows[-1]
@@ -377,15 +476,17 @@ def build_live(store: Path, now: Optional[datetime] = None, max_ships: int = 14)
         teu = teu_estimate(s["len"], beam)
         moves = moves_estimate(s["len"], teu)
         work = moves / (HAM["qgc_gmph"] * nct.eng.crane_effect(min(4, max_cranes(s["len"], q["terminal"])), False))
+        elapsed = max(0.0, (now - _utc(since)).total_seconds() / 3600.0)
         rel = int(round((_utc(since) - epoch).total_seconds() / 3600.0 + work + 4))
+        left, basis = hours_left(stays, float(s["len"]), elapsed, work + 4)
         if age_h > 8 and rel <= 0:                         # not heard for a while and its estimated working time is over
             recent_call[m] = f"moored at {q['name']} from {since[:16].replace('T', ' ')}Z; estimated to have sailed"
             continue
         L = int(math.ceil(s["len"]))
         b0 = int(max(q["axis_lo"], min(q["axis_hi"] - L, q["axis_lo"] + along - L / 2)))
         occupants.append({"name": s["name"], "imo": s["imo"], "mmsi": int(m), "loa_m": float(s["len"]), "beam_m": beam, "terminal": q["terminal"], "quay": qid,
-                          "berth_start_m": b0, "release_hr": max(2, rel), "status": f"moored at {q['name']} since {since[:16].replace('T', ' ')}Z (AIS)",
-                          "release_basis": f"arrival + {work:.0f} h for ~{moves:,} estimated moves + 4 h, an estimate", "lat": last["lat"], "lon": last["lon"],
+                          "berth_start_m": b0, "release_hr": max(2, int(round((now - epoch).total_seconds() / 3600.0 + left))), "status": f"moored at {q['name']} since {since[:16].replace('T', ' ')}Z (AIS)",
+                          "release_basis": f"{left:.0f} h more, an estimate: {basis}", "lat": last["lat"], "lon": last["lon"],
                           "draught_reported_m": s["draught"]})
         used.add(m)
 
@@ -410,6 +511,46 @@ def build_live(store: Path, now: Optional[datetime] = None, max_ships: int = 14)
                 excluded.append({"name": o["name"], "mmsi": o["mmsi"], "reason": f"reported at {q['name']}, which is full in the model"})
             elif o["berth_start_m"] != o["ais_berth_start_m"]:
                 o["status"] += f"; placed {abs(o['berth_start_m'] - o['ais_berth_start_m'])} m from its AIS position to keep the berth gap"
+
+    feed = ais_feed.feed_state(site, now)
+    presumed = 0
+    if feed and feed["silent"] and feed["last_heard_utc"]:    # ships the port's list had due since the feed fell silent
+        by_name = {_norm(v.get("name") or ""): k for k, v in ships.items()}
+        aboard = {_norm(o["name"]) for o in occupants}
+        for key, e in berthed_unseen(site, now, _utc(feed["last_heard_utc"])).items():
+            m = by_name.get(key)
+            if key in aboard:
+                continue
+            loa = float(e.get("length_m") or (e.get("beam_m") or 20) * 7.0)
+            beam = e.get("beam_m") or round(loa / 7.0, 1)
+            moves = moves_estimate(loa, teu_estimate(loa, beam))
+            work = moves / (HAM["qgc_gmph"] * nct.eng.crane_effect(min(4, max_cranes(loa, e["terminal"])), False))
+            elapsed = (now - _utc(e["time_utc"])).total_seconds() / 3600.0
+            left, basis = hours_left(stays, loa, elapsed, work + 4)
+            rel = int(round((now - epoch).total_seconds() / 3600.0 + left)) if elapsed < work + 4 else 0
+            when = f"{e['time_utc'][5:16].replace('T', ' ')}Z"
+            spot = free_berth(occupants, e["terminal"], loa) if rel > 0 else None
+            if not spot:
+                why = "estimated to have sailed" if rel <= 0 else "no free berth for it in the model"
+                excluded.append({"name": e["name"].upper(), "mmsi": int(m) if m else None, "reason": f"due at {e['terminal']} {when} per the port's list while the AIS feed was silent; {why}"})
+                if m:
+                    used.add(m)
+                aboard.add(key)
+                continue
+            qid, b0 = spot
+            lat, lon = point_at(QUAY_GEOM[qid]["line"], b0 - QUAYS[qid]["axis_lo"] + loa / 2)
+            occupants.append({"name": e["name"].upper(), "imo": e.get("imo"), "mmsi": int(m) if m else None, "loa_m": loa, "beam_m": beam, "terminal": e["terminal"], "quay": qid,
+                              "berth_start_m": b0, "ais_berth_start_m": b0, "release_hr": max(2, rel), "presumed": True,
+                              "status": f"presumed alongside at {QUAYS[qid]['name']}: due {when} per the port's list, not confirmed because the AIS feed is silent; position along the quay assumed",
+                              "release_basis": f"{left:.0f} h more, an estimate: {basis}", "lat": lat, "lon": lon,
+                              "draught_reported_m": e.get("draught_m")})
+            presumed += 1
+            aboard.add(key)
+            if m:
+                used.add(m)
+        gone = aboard - {_norm(o["name"]) for o in occupants}
+    else:
+        gone = set()
 
     seen_at: Dict[str, str] = {}                              # terminal a ship was seen moored at in the last three weeks
     for m, rows in hist.items():
@@ -446,7 +587,7 @@ def build_live(store: Path, now: Optional[datetime] = None, max_ships: int = 14)
             "sog_kn": (last or {}).get("sog"), "cog_deg": (last or {}).get("cog"), "ais_time_utc": (last or {}).get("t"),
         })
 
-    done_names = {_norm(o["name"]) for o in occupants}
+    done_names = {_norm(o["name"]) for o in occupants} | gone
     for m, t in tracked.items():                               # ships declaring Hamburg on AIS
         if m in used:
             continue
@@ -508,9 +649,22 @@ def build_live(store: Path, now: Optional[datetime] = None, max_ships: int = 14)
                 wind[h] = wb["speed_ms"][h + off]
     stpauli = next((g for g in gauges if "PAULI" in g["name"]), gauges[-1] if gauges else None)
     tide_hourly = [x if x is not None else 0.0 for x in (stpauli["above_mlw_m"] if stpauli else [0.0] * (H + 3))]
+    # a ship with no tide or wind window inside the horizon would leave everyone without a plan: leave that ship out, and say so
+    probe = {"gauges": gauges, "wind_ms_hourly": wind, "forecast_rmse_m_by_lead": rmse}
+    open_v = []
+    for v in vessels:
+        a_in, a_out = gate_windows(probe, [], {"loa": v["loa_m"], "beam": v["beam_m"], "draft": v["draught_used_m"], "eta": v["eta_hr"]}, H, T)
+        if a_in and a_out:
+            open_v.append(v)
+        else:
+            windy = v["big_ship"] and any((w or 0) >= HAM["wind_limit_ms"] for w in wind)
+            excluded.insert(0, {"name": v["name"], "mmsi": v["mmsi"], "reason": f"no {'inbound' if not a_in else 'outbound'} passage in the next {H} h: too deep for the forecast tide" + (" or too windy for a ship this size" if windy else "")})
+    vessels = open_v
     return {
         "port": "Hamburg (DEHAM)", "retrieved": now.strftime("%Y-%m-%d %H:%MZ"), "plan_epoch_local": epoch.isoformat(), "plan_clock": "UTC",
-        "what_is_live": f"{len(vessels)} container ships declaring Hamburg on AIS and {len(occupants)} moored at a container quay (position along the quay from AIS); "
+        "what_is_live": f"{len(vessels)} container ships declaring Hamburg on AIS and {len(occupants) - presumed} moored at a container quay (position along the quay from AIS)"
+                        + (f", {presumed} more presumed alongside from the port's list" if presumed else "") + "; "
+                        + (f"no AIS from Hamburg since {feed['last_heard_utc'][:16].replace('T', ' ')}Z, so ship positions are that old; " if feed and feed["silent"] and feed["last_heard_utc"] else "") +
                         f"water-level forecasts for {len(gauges)} Elbe gauges from PEGELONLINE.",
         "what_is_not_live": "Terminal assignments of inbound ships, crane allocations, box counts per call and yard levels are not published; "
                             "they are estimated or assumed. AIS does not say whether a cargo ship carries containers; ships without a carrier name "
@@ -518,10 +672,11 @@ def build_live(store: Path, now: Optional[datetime] = None, max_ships: int = 14)
         "sources": {"ais": "AISStream.io websocket, collected in 12-minute runs through the day (GitHub Actions) and before every plan", "tide": "PEGELONLINE (WSV) gauges, harmonic + surge forecast (sites/tides.py)",
                     "terminals": "OpenStreetMap terminal outlines via Nominatim (quay lines)", "fairway": "Elbe fairway adjustment: tide-independent and tide-dependent draughts"},
         "estimates": {"teu_capacity": f"{HAM['teu_a']} x (LOA x beam)^{HAM['teu_b']}", "moves_per_call": "TEU / 1.6 x 35% (300 m and over) or 70%",
-                      "terminal": "seen on AIS, else carrier-to-terminal assumption", "release_of_moored_ships": "arrival + estimated working time + 4 h"},
+                      "terminal": "seen on AIS, else carrier-to-terminal assumption", "release_of_moored_ships": "ships of 200 m and over: median remaining stay of ships that size seen on AIS in the last three weeks; feeders, and until enough stays are seen: crane work + 4 h",
+                      "observed_stays_by_class": {k: len(v) for k, v in stays.items()}},
         "quays": QUAYS, "terminals": TERMINALS, "elbe_route": [list(p) for p in ELBE_ROUTE],
         "fixed_occupants": sorted(occupants, key=lambda o: o["berth_start_m"]), "also_in_port_not_modelled": [], "excluded": excluded[:40],
-        "vessels": vessels, "gauges": gauges, "wind_ms_hourly": wind, "wind_source": wb.get("source"),
+        "ais_feed": feed, "vessels": vessels, "gauges": gauges, "wind_ms_hourly": wind, "wind_source": wb.get("source"),
         "expected_list": {"fetched_utc": exp_doc.get("fetched_utc"), "ships_at_container_terminals": len(expected)} if exp_doc else None, "forecast_rmse_m_by_lead": rmse, "tide_hourly_m": tide_hourly, "tides": [],
         "tide_note": "Tide strip: forecast water level at Hamburg St. Pauli above its mean low water. A tide-dependent ship needs, at every hour it "
                      "spends between Waltershof and Brunsbuettel, the level at its position (interpolated between the six gauges by Elbe kilometre) above mean low water by its draught "

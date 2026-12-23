@@ -22,8 +22,8 @@ def live():
 
 def test_quay_lengths_match_published_figures():
     q = hh.QUAYS
-    ctb = q["CTB-W"]["length_m"] + q["CTB-P"]["length_m"]
-    assert 2500 < ctb < 3100                    # HHLA: Burchardkai about 2,850 m
+    ctb = sum(x["length_m"] for x in q.values() if x["terminal"] == "CTB")
+    assert 2700 < ctb < 3000                    # HHLA: Burchardkai about 2,850 m
     assert 1300 < q["CTA"]["length_m"] < 1700   # Altenwerder about 1,400 m
     assert 1100 < q["CTT"]["length_m"] < 1400   # Tollerort about 1,240 m
     assert 1900 < q["CTH"]["length_m"] < 2300   # Eurogate Predoehlkai about 2,100 m
@@ -31,6 +31,8 @@ def test_quay_lengths_match_published_figures():
 
 def test_moored_ships_are_placed_at_the_right_terminal():
     assert hh.locate(53.53091, 9.91705)[0] == "CTB-W"      # EVER APEX
+    assert hh.locate(53.53992, 9.90687)[0] == "CTB-N"      # SCI DELHI, on Burchardkai's Elbe front (missing before v6.8)
+    assert hh.locate(53.5364, 9.9097)[0] == "CTB-K"        # NEUENFELDE
     assert hh.locate(53.5309, 9.95278)[0] == "CTT"         # COSCO SHIPPING LEO
     assert hh.locate(53.5027, 9.93797)[0] == "CTA"         # LAEM CHABANG EXPRESS
     assert hh.locate(53.52566, 9.92557)[0] == "CTH"        # MAERSK MONTE LINZOR

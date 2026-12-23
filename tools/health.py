@@ -25,11 +25,16 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional, Tuple
 
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "sites"))
+from ais_feed import feed_state  # noqa: E402
+
 UTC = timezone.utc
 PAGES = "https://artahmid03-source.github.io/portflow-simopt-mcp/"
 API = os.environ.get("PORTFLOW_API_URL", "https://portflow-api.onrender.com")
 # hours: (ok up to, warn up to); beyond is a failure
 LIMITS = {"collector": (3, 8), "plans": (6, 12), "tide": (6, 14), "port_list": (6, 14)}
+SILENT_FAIL_H = 3.0    # hours without a ship heard near Hamburg before it counts as a failure
+REMIND_H = 12          # while an alert issue is open, comment on it at most this often (health runs after every collection)
 WORKFLOWS = {"collector": "collect.yml", "plans": "daily.yml"}
 ISSUE_TITLE = "PortFlow health alert"
 
@@ -75,20 +80,26 @@ def grade(age_h: Optional[float], limits: Tuple[float, float]) -> str:
 def check(store: Path, now: datetime, net: Callable[[str], Tuple[bool, str]] = http_ok) -> Dict[str, Any]:
     checks: List[Dict[str, Any]] = []
 
-    def add(name: str, state: str, detail: str, age_h: Optional[float] = None) -> None:
-        checks.append({"name": name, "state": state, "detail": detail, **({"age_h": round(age_h, 1)} if age_h is not None else {})})
+    def add(name: str, state: str, detail: str, age_h: Optional[float] = None, **extra: Any) -> None:
+        checks.append({"name": name, "state": state, "detail": detail, **({"age_h": round(age_h, 1)} if age_h is not None else {}), **extra})
 
     run = _last_jsonl(store / "hamburg" / "runs.jsonl")
     if run:
         age = (now - _utc(run["t_end"])).total_seconds() / 3600.0
         st = grade(age, LIMITS["collector"])
-        if st == "ok" and run.get("near_msgs", 0) < 100:
-            st = "warn"                                        # the run happened but heard almost nothing
         off = sum((run.get("offline_s") or {}).values()) if isinstance(run.get("offline_s"), dict) else 0
         add("collector", st, f"last AIS run ended {run['t_end']}: {run.get('near_msgs', 0)} messages near Hamburg, "
                              f"{run.get('tracked_total', 0)} ships tracked, {len(run.get('errors') or [])} connection errors, {off:.0f} s offline", age)
     else:
         add("collector", "fail", "no collector run recorded")
+    feed = feed_state(store / "hamburg", now)                  # a run can succeed and still hear nothing near the port
+    if feed:
+        if not feed["silent"]:
+            add("ais_feed", "ok", f"ships near Hamburg last heard {feed['last_heard_utc']}", feed["silent_h"], silent=False, last_heard_utc=feed["last_heard_utc"])
+        else:
+            add("ais_feed", "fail" if feed["silent_h"] is None or feed["silent_h"] > SILENT_FAIL_H else "warn",
+                f"AISStream has sent nothing from Hamburg since {feed['last_heard_utc'] or 'the first run'}, although the connection works. Earlier gaps ended on their own; "
+                "plans meanwhile use the port's list and the last known positions", feed["silent_h"], silent=True, last_heard_utc=feed["last_heard_utc"])
 
     for site in ("hamburg",):
         t = _load(store / site / "tower.json")
@@ -99,7 +110,11 @@ def check(store: Path, now: datetime, net: Callable[[str], Tuple[bool, str]] = h
         st = grade(age, LIMITS["plans"])
         if t.get("status") == "ok":
             k = t["optimised"]["kpis"]
-            add(f"plan_{site}", st, f"{len(t['live']['vessels'])} ships planned at {t['generated_utc'][:16]}, {k['avg_turnaround_days']} days average turnaround", age)
+            pf = t["live"].get("ais_feed") or {}
+            old = f"; made with ship positions from {pf['last_heard_utc']}" if pf.get("silent") else ""
+            if st == "ok" and old and (pf.get("silent_h") or 99) > SILENT_FAIL_H:
+                st = "warn"                                    # a fresh plan on old positions is not a fresh plan
+            add(f"plan_{site}", st, f"{len(t['live']['vessels'])} ships planned at {t['generated_utc'][:16]}, {k['avg_turnaround_days']} days average turnaround{old}", age)
         else:
             last = _load(store / site / "tower_last_ok.json")
             st = "warn" if st == "ok" else st                     # an empty queue is reported, not an outage of the system
@@ -186,10 +201,16 @@ def alert(st: Dict[str, Any], prev: Optional[Dict[str, Any]], run_gh: Callable[.
         owner = os.environ.get("GITHUB_REPOSITORY_OWNER", "")
         body = (f"@{owner} " if owner else "") + "a check has failed twice in a row.\n\n" + markdown(st) + \
             "\n\nThis issue is opened by the health workflow and closed by it when every check passes again."
+        last, now = (prev or {}).get("last_alert"), _utc(st["checked_utc"])
+        st["last_alert"] = last or st["checked_utc"]
         if issues:
+            if last and now - _utc(last) < timedelta(hours=REMIND_H):
+                return f"issue #{issues[0]['number']} is open; next reminder after {REMIND_H} h"
+            st["last_alert"] = st["checked_utc"]
             run_gh("issue", "comment", str(issues[0]["number"]), "--body", body)
             return f"updated issue #{issues[0]['number']}"
         run_gh("label", "create", "health-alert", "--color", "D93F0B", "--force")
+        st["last_alert"] = st["checked_utc"]
         code, out = run_gh("issue", "create", "--title", f"{ISSUE_TITLE}: " + ", ".join(c["name"] for c in failing), "--label", "health-alert", "--body", body)
         return f"opened issue: {out[-80:]}" if code == 0 else f"could not open an issue: {out[:120]}"
     if not failing and issues:

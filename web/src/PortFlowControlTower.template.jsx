@@ -443,7 +443,7 @@ const Gantt = React.memo(function Gantt({ data, site, schedule, ghost, t, sel, o
           <rect x={x(0)} y={y(cfg.quay_ocean_m)} width={H * px} height={y(1000) - y(cfg.quay_ocean_m)} fill="#0b141c" /><text x={x(0) + 6} y={y(910) + 4} fontSize="10" fill={C.muted}>barge berth 820–1000 m: river barges, not planned here</text>
           {[0, 205, 410, 615, 820, 1000].map((m) => <g key={m}><line x1={x(0)} x2={x(H)} y1={y(m)} y2={y(m)} stroke={C.line} /><text x={G.L - 6} y={y(m) + 3} fontSize="9.5" fill={C.muted} textAnchor="end">{m} m</text></g>)}
         </>}
-        {(data.live.fixed_occupants || []).map((fx) => <g key={fx.name}><rect x={x(0)} y={y(fx.berth_start_m)} width={Math.max(0, Math.min(fx.release_hr, H)) * px} height={hgt(fx.loa_m)} fill="#27333e" stroke="#3a4b5b" />
+        {(data.live.fixed_occupants || []).map((fx) => <g key={fx.name}><rect x={x(0)} y={y(fx.berth_start_m)} width={Math.max(0, Math.min(fx.release_hr, H)) * px} height={hgt(fx.loa_m)} fill="#27333e" stroke={fx.presumed ? C.amber : '#3a4b5b'} strokeDasharray={fx.presumed ? '4 3' : undefined} />
           <text x={x(0) + 4} y={y(fx.berth_start_m) + Math.min(13, hgt(fx.loa_m) - 2)} fontSize="9.5" fill={C.muted}>{fx.name} (alongside)</text><title>{`${fx.name}: ${fx.status}${fx.release_basis ? `; leaves about hour ${fx.release_hr} (${fx.release_basis})` : ''}`}</title></g>)}
         {ghost && ghost.map((r) => <rect key={`g${r.vessel_id}`} x={x(r.berth_start_hr)} y={y(r.berth_start_m)} width={(r.tidal_depart_hr - r.berth_start_hr) * px} height={hgt(r.berth_end_m - r.berth_start_m)} fill="none" stroke={C.red} strokeDasharray="4 3" opacity=".8" />)}
         {schedule.map((r) => { const w = (r.tidal_depart_hr - r.berth_start_hr) * px, cw = (r.cargo_done_hr - r.berth_start_hr) * px, h = hgt(r.berth_end_m - r.berth_start_m), on = r.vessel_id === sel;
@@ -738,6 +738,15 @@ function Tower({ data, feed }) {
   const ledgerRows = useMemo(() => { const ks = Object.keys(ledger.pools), n = ledger.pools[ks[0]].length, out = []; for (let h = 0; h < n; h += 2) { const row = { h }; ks.forEach((k) => { row[k] = ledger.pools[k][h]; }); out.push(row); } return out; }, [ledger]);
   const windNow = HH && data.live.wind_ms_hourly ? data.live.wind_ms_hourly[Math.min(Math.floor(t), data.live.wind_ms_hourly.length - 1)] : null;
   const trace = useMemo(() => (plan.yardTrace || traces.nominal).map((p, i) => ({ h: +(p[0] / 60).toFixed(2), now: p[1], none: traces.none[i] ? traces.none[i][1] : null })), [plan, traces]);
+  // how old the ship positions really are: the health check runs after every collection, so it knows more than the plan
+  const seaFeed = useMemo(() => {
+    const p = data.live.ais_feed, chk = feed && feed.health && feed.src !== 'embedded' ? feed.health.checks.find((c) => c.name === 'ais_feed') : null;
+    const now = chk && chk.last_heard_utc ? { at: chk.last_heard_utc, silent: !!chk.silent } : p && p.last_heard_utc ? { at: p.last_heard_utc, silent: p.silent } : null;
+    if (!now) return null;
+    const txt = (x) => x.slice(0, 16).replace('T', ' ');
+    return { at: txt(now.at), silent: now.silent, age: (Date.now() - Date.parse(now.at)) / 3600e3, planSilent: !!(p && p.silent), planAt: p && p.last_heard_utc ? txt(p.last_heard_utc) : '' };
+  }, [data, feed]);
+  const presumed = (data.live.fixed_occupants || []).filter((o) => o.presumed).length;
   const vmap = useMemo(() => Object.fromEntries(data.live.vessels.map((v) => [v.name, v])), [data]);
 
   return (
@@ -752,6 +761,7 @@ function Tower({ data, feed }) {
             return <span className="pf-lamp" title={bad.length ? bad.map((c) => `${c.name}: ${c.detail}`).join('\n') : `all checks passed at ${feed.health.checked_utc.slice(0, 16)} UTC`}
               style={{ '--c': f === 'ok' ? C.ok : f === 'warn' ? C.amber : C.red }}><i />{f === 'ok' ? 'PIPELINE OK' : `PIPELINE: ${bad.length} ${f === 'fail' ? 'FAULT' : 'NOTICE'}${bad.length > 1 ? 'S' : ''}`}</span>; })()}
           <span className="pf-lamp" style={{ '--c': isLive && !(feed && feed.src === 'embedded') && !(data.generated_utc && Date.now() - Date.parse(data.generated_utc) > 8 * 3600e3) ? C.ok : C.amber }}><i />{feed && feed.src === 'embedded' ? `SAVED PLAN ${data.live.retrieved}` : isLive ? `LIVE DATA ${data.live.retrieved}` : `SNAPSHOT ${data.live.retrieved}`}</span>
+          {seaFeed && <span className="pf-lamp" title={seaFeed.silent ? `AISStream has sent no message from Hamburg since ${seaFeed.at} UTC` : 'when ships near Hamburg were last heard'} style={{ '--c': seaFeed.silent ? C.red : seaFeed.age > 6 ? C.amber : C.ok }}><i />{seaFeed.silent ? `NO AIS SINCE ${seaFeed.at.slice(5)}Z` : `SHIPS HEARD ${seaFeed.at.slice(5)}Z`}</span>}
           <span className="pf-lamp" style={{ '--c': C.blue }}><i />{HH ? `ST. PAULI ${tideNow >= 0 ? '+' : '−'}${fmt(Math.abs(tideNow), 2)} m MLW` : `TIDE ${fmt(tideNow, 2)} m`}</span>
           {!HH && <span className="pf-lamp" style={{ '--c': night ? C.amber : C.ok }}><i />{night ? 'NIGHT RULE ON' : 'DAYLIGHT'}</span>}
           {windNow != null && <span className="pf-lamp" style={{ '--c': windNow >= cfg.wind_limit_ms ? C.red : C.ok }}><i />WIND {fmt(windNow)} m/s{windNow >= cfg.wind_limit_ms ? ': BIG SHIPS HOLD' : ''}</span>}
@@ -763,6 +773,10 @@ function Tower({ data, feed }) {
         <a href="hamburg.html" className={HH ? 'on' : ''}>Hamburg control tower</a><a href="../index.html">Hamburg live AIS and tide</a>
         <a href="https://github.com/artahmid03-source/portflow-simopt-mcp">Source on GitHub</a>
       </nav>}
+      {seaFeed && (seaFeed.silent || seaFeed.planSilent) && <div className="pf-banner pf-silent" role="status">{seaFeed.silent
+        ? `The ship-tracking feed (AISStream) has sent nothing from Hamburg since ${seaFeed.at} UTC${seaFeed.age >= 1 ? `, ${fmt(seaFeed.age, 0)} h ago` : ''}. `
+        : `This plan was made while the ship-tracking feed was silent (from ${seaFeed.planAt} UTC). The feed is back, and the next plan will use it. `}
+        Ship positions shown are the last ones heard{presumed ? `, and ${presumed} ship${presumed > 1 ? 's are' : ' is'} presumed alongside from the port's own list` : ''}.</div>}
       {feed && feed.note && <div className={`pf-banner${feed.info ? ' ok' : ''}`} role="status">{feed.note}</div>}
 
       <div className="pf-scrub">
@@ -818,7 +832,7 @@ function Tower({ data, feed }) {
             <div className="pf-seg"><button className={`pf-btn${ghost ? ' on' : ''}`} onClick={() => setGhost(!ghost)}>{ghost ? 'Hide' : 'Show'} FCFS baseline</button></div></div>
           <Gantt data={data} site={site} schedule={plan.schedule} ghost={ghost ? data.baseline.schedule : null} t={t} sel={sel} onSel={setSel} tMax={tMax} />
           <p className="pf-note">{HH
-            ? `One axis for five quay segments (left labels; the colour strip is the terminal). Solid bar: working cargo. Hatched: cargo finished, ship held until the tide lets it sail. Teal stubs: the ${cfg.transit_hrs}-hour Elbe passage in and out. Grey: ships already alongside, leaving at an estimated hour. Tide strip: forecast level at St. Pauli above mean low water. Green ticks: hours the selected ship may come alongside under the tide rule.`
+            ? `One axis for ${Object.keys(data.live.quays || {}).length} quay segments (left labels; the colour strip is the terminal). Solid bar: working cargo. Hatched: cargo finished, ship held until the tide lets it sail. Teal stubs: the ${cfg.transit_hrs}-hour Elbe passage in and out. Grey: ships already alongside, leaving at an estimated hour (dashed outline: presumed from the port's list while AIS was silent). Tide strip: forecast level at St. Pauli above mean low water. Green ticks: hours the selected ship may come alongside under the tide rule.`
             : `Solid bar: working cargo. Hatched: cargo finished, ship held until the tide and daylight allow it to sail. Teal stubs: the ${cfg.transit_hrs}-hour pilotage in and out. Dark bands: night, when ships over ${cfg.night_max_loa_m} m or deeper than ${fmt(cfg.night_max_draught_m)} m may not move. Green ticks: hours when the selected ship may transit.`}</p>
         </section>
 
@@ -881,9 +895,10 @@ function Tower({ data, feed }) {
       {(HH || data.backtest) && <section className="pf-panel" style={{ marginTop: 10 }}>
         <div className="pf-head"><div><div className="pf-tag">Plan against reality</div><h2>How close yesterday's plans came</h2></div></div>
         {data.backtest && (data.backtest.plan.n || data.backtest.port_list.n) ? <div className="pf-scroll"><table className="pf-table" style={{ minWidth: 640 }}><thead><tr><th>Source</th><th>Calls matched</th><th>Mean error, alongside</th><th>Bias</th><th>90th percentile</th><th>Right terminal</th></tr></thead><tbody>
-          {[['PortFlow plan', data.backtest.plan], ["Port's expected-vessel list (HVCC)", data.backtest.port_list]].map(([l, x]) => <tr key={l}><td>{l}</td><td>{x.n}</td><td>{x.n ? `${fmt(x.mae_h)} h` : '—'}</td><td>{x.n ? `${x.bias_h > 0 ? '+' : ''}${fmt(x.bias_h)} h` : '—'}</td><td>{x.n ? `${fmt(x.p90_abs_h)} h` : '—'}</td><td>{x.terminal_accuracy != null && !Number.isNaN(x.terminal_accuracy) ? `${fmt(x.terminal_accuracy * 100, 0)}%` : '—'}</td></tr>)}
+          {[...(data.backtest.arrival_input ? [["Arrival time used, from the port's list", data.backtest.arrival_input.port_list], ["Arrival time used, from the ship's own AIS ETA", data.backtest.arrival_input.ais_eta]] : []),
+            ['PortFlow plan, berth waits included', data.backtest.plan], ["Port's list, last announcement", data.backtest.port_list]].map(([l, x]) => <tr key={l}><td>{l}</td><td>{x.n}</td><td>{x.n ? `${fmt(x.mae_h)} h` : '—'}</td><td>{x.n ? `${x.bias_h > 0 ? '+' : ''}${fmt(x.bias_h)} h` : '—'}</td><td>{x.n ? `${fmt(x.p90_abs_h)} h` : '—'}</td><td>{x.terminal_accuracy != null && !Number.isNaN(x.terminal_accuracy) ? `${fmt(x.terminal_accuracy * 100, 0)}%` : '—'}</td></tr>)}
         </tbody></table></div> : <div className="pf-read">Collecting: every plan is archived (the first of each day is scored), and once the planned ships have berthed, AIS mooring times are compared with the plan here. {data.backtest ? `${data.backtest.plans_archived} plans archived, ${data.backtest.observed_calls} container-quay calls seen so far.` : ''}</div>}
-        <p className="pf-note">Positive bias: ships berth later than planned. {data.backtest ? data.backtest.resolution_note : ''} The tide-window risk uses an arrival error of {data.backtest && data.backtest.eta_sigma_fit ? `${data.backtest.eta_sigma_fit.a} h + ${data.backtest.eta_sigma_fit.b} × lead time (fitted)` : '2 h + 0.06 × lead time (assumed until enough calls are matched)'}.</p>
+        <p className="pf-note">{data.backtest && data.backtest.plan_wait_mean_h != null ? `The plan is a proposal, not a forecast: it holds ships back ${fmt(data.backtest.plan_wait_mean_h)} h on average for a berth, cranes or the river, and the port does not follow it, so its row measures that difference as well. ` : ''}Positive bias: ships berth later than planned. {data.backtest ? data.backtest.resolution_note : ''} The tide-window risk uses an arrival error of {data.backtest && data.backtest.eta_sigma_fit ? `${data.backtest.eta_sigma_fit.a} h + ${data.backtest.eta_sigma_fit.b} × lead time (fitted)` : '2 h + 0.06 × lead time (assumed until enough calls are matched)'}.</p>
       </section>}
 
       <details className="pf-foot"><summary>What is measured, what is assumed</summary><ul>
