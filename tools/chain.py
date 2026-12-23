@@ -9,6 +9,9 @@ Called as the last step of collect.yml and daily.yml:
   * this run lasted under 5 minutes (it failed early) -> do nothing, so a broken run cannot loop quickly;
     the hourly health check and the cron schedules restart the chain later.
 
+It also starts the health check when the last one is more than 50 minutes old: GitHub does not fire health.yml's
+"after every run" trigger for runs that a workflow started, which since v6.7.2 is nearly all of them.
+
 Both workflows share the concurrency group "collect", so only one runs at a time. Stop the chain by setting the
 repository variable PORTFLOW_CHAIN to "off" (Settings > Secrets and variables > Actions > Variables).
 
@@ -28,6 +31,7 @@ from typing import Callable, Optional, Tuple
 
 PLAN_EVERY_H = 3.75
 MIN_RUN_S = 300
+HEALTH_EVERY_MIN = 50
 WORKFLOWS = ("collect.yml", "daily.yml")
 WAITING = ("queued", "in_progress", "waiting", "pending", "requested")
 
@@ -43,6 +47,14 @@ def plan_age_h(store: Path, now: datetime) -> Optional[float]:
         return (now - datetime.fromisoformat(str(t).replace("Z", "+00:00"))).total_seconds() / 3600.0
     except (OSError, ValueError, KeyError, TypeError):
         return None
+
+
+def health_due(store: Path, now: datetime) -> bool:
+    try:
+        t = json.loads((store / "status.json").read_text(encoding="utf-8"))["checked_utc"]
+        return (now - datetime.fromisoformat(str(t).replace("Z", "+00:00"))).total_seconds() / 60.0 > HEALTH_EVERY_MIN
+    except (OSError, ValueError, KeyError, TypeError):
+        return True
 
 
 def others_waiting(run_gh: Callable[..., Tuple[int, str]], self_id: str) -> Optional[bool]:
@@ -72,10 +84,13 @@ def main() -> int:
     ap.add_argument("--store", default="store")
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
+    now = datetime.now(timezone.utc)
+    if health_due(Path(a.store), now):
+        code, out = (0, "dry run") if a.dry_run else gh("workflow", "run", "health.yml", "--ref", "main")
+        print(f"chain: {'started' if code == 0 else 'could not start'} health.yml {out[:200]}")
     if os.environ.get("PORTFLOW_CHAIN", "").lower() == "off":
         print("chain: switched off by the PORTFLOW_CHAIN variable")
         return 0
-    now = datetime.now(timezone.utc)
     started = float(os.environ.get("RUN_STARTED_S") or time.time())
     ran_s, age = time.time() - started, plan_age_h(Path(a.store), now)
     waiting = others_waiting(gh, os.environ.get("GITHUB_RUN_ID", ""))

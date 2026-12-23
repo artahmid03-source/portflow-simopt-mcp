@@ -34,3 +34,10 @@ def test_others_waiting_ignores_this_run():
     assert chain.others_waiting(gh, "7") is False                 # the only running one is this run
     assert chain.others_waiting(gh, "8") is True
     assert chain.others_waiting(lambda *a: (1, "no token"), "7") is None
+
+
+def test_health_check_is_started_when_the_last_one_is_old(tmp_path):
+    assert chain.health_due(tmp_path, NOW)                        # never checked
+    for minutes, due in ((20, False), (75, True)):
+        (tmp_path / "status.json").write_text(json.dumps({"checked_utc": (NOW - timedelta(minutes=minutes)).isoformat()}))
+        assert chain.health_due(tmp_path, NOW) is due
