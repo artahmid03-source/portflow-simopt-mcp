@@ -386,3 +386,19 @@
 {"t":"2026-12-23T04:32:21Z","mmsi":211518740,"imo":0,"name":"SCHUB 2636","type":79,"len":158,"beam":10,"draught":2.1,"dest":"HAMBUR.","eta_utc":"2027-05-11T19:56Z","bound":false,"src":"near"}
 {"t":"2026-12-23T04:32:39Z","mmsi":211876190,"imo":9280110,"name":"CAPELLA","type":89,"len":69,"beam":10,"draught":0,"dest":"DEWVN","eta_utc":"2026-12-23T15:00Z","bound":false,"src":"near"}
 {"t":"2026-12-23T04:36:00Z","mmsi":244690311,"imo":0,"name":"SYNTHESE 16","type":80,"len":88,"beam":10,"draught":0,"dest":"DECGN03900DOCKX06991","eta_utc":"2027-09-07T17:00Z","bound":false,"src":"near"}
+{"t":"2026-12-23T04:43:35Z","mmsi":211751550,"imo":0,"name":"WS 23","type":99,"len":15,"beam":4,"draught":1.4,"dest":"HAMBURG","eta_utc":null,"bound":false,"src":"near"}
+{"t":"2026-12-23T04:44:09Z","mmsi":211589210,"imo":0,"name":"ILMENAU","type":99,"len":85,"beam":10,"draught":0,"dest":"HH","eta_utc":null,"bound":false,"src":"near"}
+{"t":"2026-12-23T04:44:48Z","mmsi":218025480,"imo":0,"name":"QUEEN","type":69,"len":63,"beam":12,"draught":0,"dest":"","eta_utc":null,"bound":false,"src":"near"}
+{"t":"2026-12-23T04:44:52Z","mmsi":211366340,"imo":6923888,"name":"LEVENSAU","type":52,"len":30,"beam":9,"draught":4.7,"dest":"DEHAM","eta_utc":null,"bound":false,"src":"near"}
+{"t":"2026-12-23T04:39:14Z","mmsi":211168930,"imo":0,"name":"WS35","type":99,"len":18,"beam":5,"draught":1.6,"dest":"HAMBURG","eta_utc":"2026-12-31T23:59Z","bound":false,"src":"near"}
+{"t":"2026-12-23T04:40:41Z","mmsi":211590150,"imo":0,"name":"PUMA","type":52,"len":21,"beam":6,"draught":2.7,"dest":"DEHAM","eta_utc":null,"bound":false,"src":"near"}
+{"t":"2026-12-23T04:47:32Z","mmsi":636026645,"imo":9456549,"name":"AL JURF","type":70,"len":190,"beam":32,"draught":6.4,"dest":"DEHAM","eta_utc":"2026-12-20T21:00Z","bound":true,"src":"near"}
+{"t":"2026-12-23T04:47:34Z","mmsi":370341000,"imo":9461439,"name":"MSC VALERIA","type":71,"len":366,"beam":51,"draught":13.2,"dest":"DEHAM","eta_utc":null,"bound":true,"src":"near"}
+{"t":"2026-12-23T04:47:53Z","mmsi":477100400,"imo":9776195,"name":"OOCL JAPAN","type":71,"len":400,"beam":59,"draught":14.1,"dest":"NLRTM>DEHAM","eta_utc":null,"bound":true,"src":"near"}
+{"t":"2026-12-23T04:42:10Z","mmsi":211596250,"imo":0,"name":"CHICAGO","type":52,"len":28,"beam":10,"draught":2.6,"dest":"HAMBURG","eta_utc":null,"bound":false,"src":"near"}
+{"t":"2026-12-23T04:43:31Z","mmsi":477895500,"imo":9908140,"name":"OOCL ZEEBRUGGE","type":71,"len":399,"beam":61,"draught":12.8,"dest":"DE WVN>EG PSD","eta_utc":"2026-12-31T20:00Z","bound":false,"src":"near"}
+{"t":"2026-12-23T04:43:12Z","mmsi":245994000,"imo":5254151,"name":"LOTH LORIEN","type":60,"len":47,"beam":8,"draught":2.9,"dest":"DEHBU","eta_utc":"2027-10-01T12:30Z","bound":false,"src":"near"}
+{"t":"2026-12-23T04:44:03Z","mmsi":211333700,"imo":9212345,"name":"FINJA","type":81,"len":68,"beam":12,"draught":3.2,"dest":"DEHAM","eta_utc":"2026-12-23T06:00Z","bound":false,"src":"near"}
+{"t":"2026-12-23T04:45:21Z","mmsi":257344000,"imo":9780354,"name":"HOEGH ESPERANZA","type":80,"len":294,"beam":46,"draught":9.2,"dest":"FOR ORDER","eta_utc":"2027-04-10T17:00Z","bound":false,"src":"near"}
+{"t":"2026-12-23T04:46:58Z","mmsi":211314590,"imo":0,"name":"DIRK","type":99,"len":16,"beam":4,"draught":0,"dest":"","eta_utc":null,"bound":false,"src":"near"}
+{"t":"2026-12-23T04:47:16Z","mmsi":211796540,"imo":0,"name":"BRUECKENPRUEFER","type":0,"len":14,"beam":5,"draught":0,"dest":"HAMBURG","eta_utc":null,"bound":false,"src":"near"}
