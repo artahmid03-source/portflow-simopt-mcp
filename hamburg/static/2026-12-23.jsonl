@@ -669,3 +669,4 @@
 {"t":"2026-12-23T07:49:43Z","mmsi":211796530,"imo":0,"name":"FLEETENKIEKER","type":99,"len":10,"beam":3,"draught":1,"dest":"SCHAARTOOR","eta_utc":null,"bound":false,"src":"near"}
 {"t":"2026-12-23T07:50:42Z","mmsi":246168000,"imo":9148178,"name":"MARRY-S","type":70,"len":89,"beam":12,"draught":5.2,"dest":"ZAANDAM","eta_utc":"2026-12-24T20:00Z","bound":false,"src":"near"}
 {"t":"2026-12-23T11:06:50Z","mmsi":636092818,"imo":9463669,"name":"REDMER OLDENDORFF","type":79,"len":260,"beam":43,"draught":14.5,"dest":"DE HAM","eta_utc":"2026-12-25T02:30Z","bound":true,"src":"feeder"}
+{"t":"2026-12-23T22:13:50Z","mmsi":304783000,"imo":9306029,"name":"SANDNES","type":70,"len":166,"beam":24,"draught":10.5,"dest":"DEHAM","eta_utc":"2026-12-25T04:00Z","bound":true,"src":"feeder"}
