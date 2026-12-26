@@ -1,18 +1,18 @@
 {
- "checked_utc": "2026-12-26T12:00:14+00:00",
+ "checked_utc": "2026-12-26T13:02:39+00:00",
  "overall": "fail",
  "checks": [
   {
    "name": "collector",
    "state": "ok",
-   "detail": "last AIS run ended 2026-12-26T11:59:55Z: 0 messages near Hamburg, 149 ships tracked, 0 connection errors, 0 s offline",
+   "detail": "last AIS run ended 2026-12-26T13:02:20Z: 0 messages near Hamburg, 149 ships tracked, 0 connection errors, 0 s offline",
    "age_h": 0.0
   },
   {
    "name": "ais_feed",
    "state": "fail",
    "detail": "AISStream has sent nothing from Hamburg since 2026-12-23T07:51Z, although the connection works. Earlier gaps ended on their own; plans meanwhile use the port's list and the last known positions",
-   "age_h": 76.1,
+   "age_h": 77.2,
    "silent": true,
    "last_heard_utc": "2026-12-23T07:51Z"
   },
@@ -20,13 +20,13 @@
    "name": "plan_hamburg",
    "state": "warn",
    "detail": "14 ships planned at 2026-12-26T10:54, 1.06 days average turnaround; made with ship positions from 2026-12-23T07:51Z",
-   "age_h": 1.1
+   "age_h": 2.1
   },
   {
    "name": "tide_forecast",
    "state": "ok",
    "detail": "Elbe tide forecast from 6 gauges, made 2026-12-26T10:52",
-   "age_h": 1.1
+   "age_h": 2.2
   },
   {
    "name": "port_list",
@@ -36,8 +36,8 @@
   },
   {
    "name": "planning_api",
-   "state": "warn",
-   "detail": "HTTPError: HTTP Error 429: Too Many Requests"
+   "state": "ok",
+   "detail": "HTTP 200 {\"ok\":true,\"engine_version\":\"6.8\",\"sites\":[\"hamburg\"],\"cpsat_time_s\":20.0}"
   },
   {
    "name": "page_hamburg",
