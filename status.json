@@ -1,5 +1,5 @@
 {
- "checked_utc": "2026-12-26T18:18:30+00:00",
+ "checked_utc": "2026-12-26T18:19:25+00:00",
  "overall": "fail",
  "checks": [
   {
@@ -26,7 +26,7 @@
    "name": "tide_forecast",
    "state": "ok",
    "detail": "Elbe tide forecast from 6 gauges, made 2026-12-26T17:09",
-   "age_h": 1.1
+   "age_h": 1.2
   },
   {
    "name": "port_list",
