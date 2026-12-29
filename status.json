@@ -1,5 +1,5 @@
 {
- "checked_utc": "2026-12-29T04:52:15+00:00",
+ "checked_utc": "2026-12-29T04:55:20+00:00",
  "overall": "fail",
  "checks": [
   {
@@ -12,7 +12,7 @@
    "name": "ais_feed",
    "state": "fail",
    "detail": "AISStream has sent nothing from Hamburg since 2026-12-23T07:51Z, although the connection works. Earlier gaps ended on their own; plans meanwhile use the port's list and the last known positions",
-   "age_h": 141.0,
+   "age_h": 141.1,
    "silent": true,
    "last_heard_utc": "2026-12-23T07:51Z"
   },
@@ -20,7 +20,7 @@
    "name": "plan_hamburg",
    "state": "warn",
    "detail": "14 ships planned at 2026-12-29T04:49, 1.19 days average turnaround; made with ship positions from 2026-12-23T07:51Z",
-   "age_h": 0.0
+   "age_h": 0.1
   },
   {
    "name": "tide_forecast",
