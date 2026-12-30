@@ -1,5 +1,5 @@
 {
- "checked_utc": "2026-12-30T15:44:34+00:00",
+ "checked_utc": "2026-12-30T15:44:55+00:00",
  "overall": "fail",
  "checks": [
   {
@@ -20,7 +20,7 @@
    "name": "plan_hamburg",
    "state": "warn",
    "detail": "11 ships planned at 2026-12-30T15:29, 1.23 days average turnaround; made with ship positions from 2026-12-23T07:51Z",
-   "age_h": 0.2
+   "age_h": 0.3
   },
   {
    "name": "tide_forecast",
