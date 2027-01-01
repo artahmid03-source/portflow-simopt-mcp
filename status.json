@@ -1,5 +1,5 @@
 {
- "checked_utc": "2027-01-01T19:12:39+00:00",
+ "checked_utc": "2027-01-01T19:13:23+00:00",
  "overall": "fail",
  "checks": [
   {
@@ -26,7 +26,7 @@
    "name": "tide_forecast",
    "state": "ok",
    "detail": "Elbe tide forecast from 6 gauges, made 2027-01-01T16:03",
-   "age_h": 3.1
+   "age_h": 3.2
   },
   {
    "name": "port_list",
