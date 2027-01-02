@@ -69,16 +69,6 @@
   "len": 170,
   "eta_utc": "2026-12-20T17:00Z"
  },
- "212302000": {
-  "first_seen": "2026-11-21T12:37:30Z",
-  "last_seen": "2026-12-19T08:09:44Z",
-  "name": "HERCULES J",
-  "imo": 9430193,
-  "dest": "DEHAM VIA NOK",
-  "draught": 8,
-  "len": 151,
-  "eta_utc": "2026-12-17T16:00Z"
- },
  "215797000": {
   "first_seen": "2026-12-21T03:20:51Z",
   "last_seen": "2026-12-23T06:53:46Z",
@@ -488,16 +478,6 @@
   "draught": 5.7,
   "len": 101,
   "eta_utc": "2026-12-21T13:00Z"
- },
- "314296000": {
-  "first_seen": "2026-12-17T10:18:13Z",
-  "last_seen": "2026-12-19T08:05:01Z",
-  "name": "SEDNA DESGAGNES",
-  "imo": 9402093,
-  "dest": "HAMBURG",
-  "draught": 6,
-  "len": 139,
-  "eta_utc": null
  },
  "352001434": {
   "first_seen": "2026-12-26T17:44:33Z",
