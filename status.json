@@ -1,12 +1,12 @@
 {
- "checked_utc": "2027-01-02T17:51:14+00:00",
+ "checked_utc": "2027-01-02T17:51:30+00:00",
  "overall": "fail",
  "checks": [
   {
    "name": "collector",
    "state": "ok",
    "detail": "last AIS run ended 2027-01-02T17:48:27Z: 0 messages near Hamburg, 86 ships tracked, 10 connection errors, 955 s offline",
-   "age_h": 0.0
+   "age_h": 0.1
   },
   {
    "name": "ais_feed",
@@ -26,7 +26,7 @@
    "name": "tide_forecast",
    "state": "ok",
    "detail": "Elbe tide forecast from 6 gauges, made 2027-01-02T17:48",
-   "age_h": 0.0
+   "age_h": 0.1
   },
   {
    "name": "port_list",
