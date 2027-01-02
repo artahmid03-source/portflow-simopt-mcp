@@ -1,18 +1,18 @@
 {
- "checked_utc": "2027-01-02T09:26:07+00:00",
+ "checked_utc": "2027-01-02T10:28:13+00:00",
  "overall": "fail",
  "checks": [
   {
    "name": "collector",
    "state": "ok",
-   "detail": "last AIS run ended 2027-01-02T09:25:53Z: 0 messages near Hamburg, 91 ships tracked, 10 connection errors, 1435 s offline",
+   "detail": "last AIS run ended 2027-01-02T10:27:53Z: 0 messages near Hamburg, 91 ships tracked, 10 connection errors, 1435 s offline",
    "age_h": 0.0
   },
   {
    "name": "ais_feed",
    "state": "fail",
    "detail": "AISStream has sent nothing from Hamburg since 2026-12-23T07:51Z, although the connection works. Earlier gaps ended on their own; plans meanwhile use the port's list and the last known positions",
-   "age_h": 241.6,
+   "age_h": 242.6,
    "silent": true,
    "last_heard_utc": "2026-12-23T07:51Z"
   },
@@ -20,13 +20,13 @@
    "name": "plan_hamburg",
    "state": "warn",
    "detail": "12 ships planned at 2027-01-02T07:57, 0.93 days average turnaround; made with ship positions from 2026-12-23T07:51Z",
-   "age_h": 1.5
+   "age_h": 2.5
   },
   {
    "name": "tide_forecast",
    "state": "ok",
    "detail": "Elbe tide forecast from 6 gauges, made 2027-01-02T07:56",
-   "age_h": 1.5
+   "age_h": 2.5
   },
   {
    "name": "port_list",
@@ -55,6 +55,6 @@
   "collector": "2026-12-07T23:15:27+00:00"
  },
  "actions": [],
- "last_alert": "2027-01-01T22:05:01+00:00",
- "alert": "issue #1 is open; next reminder after 12 h"
+ "last_alert": "2027-01-02T10:28:13+00:00",
+ "alert": "updated issue #1"
 }
